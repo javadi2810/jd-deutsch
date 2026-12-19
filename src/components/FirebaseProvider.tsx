@@ -133,9 +133,11 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
           'مرورگر فعلی ذخیره کوکی/حافظه را مسدود کرده است. سایت را در Chrome یا Safari باز کنید.'
         );
       } else {
+        const msg = (err as { message?: string })?.message || '';
+        const detail = code || msg;
         setAuthError(
-          code
-            ? `ورود با گوگل انجام نشد (${code}). لطفاً دوباره تلاش کنید.`
+          detail
+            ? `ورود با گوگل انجام نشد (${detail}). لطفاً دوباره تلاش کنید.`
             : 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.'
         );
       }

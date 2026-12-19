@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { and, asc, eq, type SQL } from 'drizzle-orm';
-import { db } from '@/db/index.ts';
+import { db, isDatabaseConfigured } from '@/db/index.ts';
 import { catalogBooks, catalogLessons } from '@/db/schema.ts';
 import {
   clampInt,
@@ -31,6 +31,13 @@ function normalizeLevel(raw: unknown): string {
 }
 
 export async function GET(req: Request) {
+  if (!isDatabaseConfigured()) {
+    return NextResponse.json({
+      items: [],
+      lastDoc: null,
+      hasMore: false,
+    });
+  }
   try {
     const url = new URL(req.url);
     const pageSize = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 20));
