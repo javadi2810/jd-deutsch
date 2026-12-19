@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    --font-de: "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+  }
+
+  .dark {
+    --accent: #7c83f7;
+    --accent-hover: #6366f1;
+  }
+
+  html {
+    font-family: var(--font-fa);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-fa);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .font-de {
+    font-family: var(--font-de);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Live typography scaling driven by SettingsView */
+  html[data-de-size="large"] .font-de {
+    font-size: 1.08em;
+  }
+  html[data-de-size="xlarge"] .font-de {
+    font-size: 1.18em;
+  }
+  html[data-fa-size="large"] body {
+    font-size: 17px;
+  }
+
+  /* Accent themes driven by SettingsView */
+  html[data-accent="sky"] {
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+  }
+  html.dark[data-accent="sky"] {
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+  }
+  html[data-accent="emerald"] {
+    --accent: #059669;
+    --accent-hover: #047857;
+  }
+  html.dark[data-accent="emerald"] {
+    --accent: #34d399;
+    --accent-hover: #10b981;
+  }
+  html[data-accent="violet"] {
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+  }
+  html.dark[data-accent="violet"] {
+    --accent: #a78bfa;
+    --accent-hover: #8b5cf6;
+  }
+  html[data-accent="rose"] {
+    --accent: #e11d48;
+    --accent-hover: #be123c;
+  }
+  html.dark[data-accent="rose"] {
+    --accent: #fb7185;
+    --accent-hover: #f43f5e;
+  }
+
+  .btn-accent {
+    background-color: var(--accent);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background-color: var(--accent-hover);
+  }
+  .text-accent {
+    color: var(--accent);
+  }
+  .border-accent {
+    border-color: var(--accent);
+  }
+}
+
+/* Subtle atmospheric dot grid for authentic chat & study canvases */
+.chat-wallpaper {
+  background-image: radial-gradient(rgba(124, 131, 247, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .chat-wallpaper {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Tactile 3D flashcard flip (compositor-only transform) */
+.fc-perspective {
+  perspective: 1400px;
+}
+
+.fc-inner {
+  transform-style: preserve-3d;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.fc-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.fc-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle card lift */
+.card-lift {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+/* Gentle drawer entrance */
+@keyframes drawerIn {
+  from {
+    transform: translateX(-28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-inner,
+  .animate-drawer-in,
+  .card-lift {
+    transition: none;
+    animation: none;
+  }
+}

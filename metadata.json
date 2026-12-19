@@ -1,0 +1,6 @@
+{
+  "name": "JD Deutsch",
+  "description": "اپلیکیشن جامع یادگیری لغات آلمانی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

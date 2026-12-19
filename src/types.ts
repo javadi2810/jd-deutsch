@@ -1,0 +1,386 @@
+export interface WordByWordItem {
+  word: string;
+  role?: string;
+  fa: string;
+  type?: string;
+  article?: string | null;
+  case?: string | null;
+  form?: string | null;
+}
+
+export interface SentenceStructure {
+  type?: string;
+  subject?: string;
+  verb?: string;
+  object?: string;
+  wordOrder?: string;
+}
+
+export interface RichSentenceAnalysis {
+  wordByWord?: WordByWordItem[];
+  structure?: string | SentenceStructure | null;
+  grammarPoints?: string[];
+  grammarLevel?: string | null;
+  lessonIntroduced?: string | null;
+}
+
+export interface SentenceObj extends RichSentenceAnalysis {
+  id: string;
+  de: string;
+  fa: string;
+  audio?: string;
+  speaker?: string;
+  sender?: string;
+  time?: number;
+  type?: string;
+  heart?: boolean;
+  star?: boolean;
+  fire?: boolean;
+}
+
+export interface SrsState {
+  box: number;
+  nextReview: number;
+  correctCount: number;
+  wrongCount: number;
+  streak: number;
+  easeFactor?: number;
+  intervalDays?: number;
+  lapses?: number;
+  lastRating?: string;
+  lastReview?: number;
+  repetitions?: number;
+}
+
+export type WordStatus = 'new' | 'learning' | 'bad' | 'medium' | 'good' | 'mastered';
+
+export interface WordItem {
+  id: string;
+  de: string;
+  art: string;
+  plural: string;
+  fa: string;
+  ipa?: string;
+  image?: string;
+  audioUrl?: string;
+  category?: string;
+  tags?: string[];
+  difficulty?: string;
+  ex?: string;
+  exMean?: string;
+  exAudio?: string;
+  exAnalysis?: RichSentenceAnalysis | null;
+  note?: string;
+  notes?: string[];
+  collocations?: string[];
+  synonyms?: string[];
+  related?: string[];
+  forms?: Record<string, string>;
+  contextExamples?: SentenceObj[];
+  extraExamples?: SentenceObj[];
+  commonMistakes?: string[];
+  speak?: string;
+  status: WordStatus;
+  srs: SrsState;
+  heart?: boolean;
+  star?: boolean;
+  fire?: boolean;
+  videos?: Array<{ title?: string; url?: string }>;
+  audios?: Array<{ title?: string; url?: string }>;
+}
+
+export interface StoryItem {
+  id: string;
+  title: string;
+  type: 'story' | 'letter-formal' | 'letter-informal' | 'dialogue';
+  audio?: string;
+  coverImage?: string;
+  coverColor?: string;
+  wordIds?: string[];
+  grammarIds?: string[];
+  sentences: SentenceObj[];
+}
+
+export interface DialogueItem {
+  id: string;
+  title: string;
+  type: string;
+  audio?: string;
+  coverImage?: string;
+  coverColor?: string;
+  wordIds?: string[];
+  grammarIds?: string[];
+  lines: SentenceObj[];
+}
+
+export interface ChatItem {
+  id: string;
+  title: string;
+  type: string;
+  description?: string;
+  audio?: string;
+  coverImage?: string;
+  coverColor?: string;
+  wordIds?: string[];
+  grammarIds?: string[];
+  lines: SentenceObj[];
+}
+
+export interface LetterItem {
+  id: string;
+  title: string;
+  type: 'letter-formal' | 'letter-informal';
+  topic?: string;
+  audio?: string;
+  coverImage?: string;
+  coverColor?: string;
+  wordIds?: string[];
+  grammarIds?: string[];
+  de: string;
+  fa: string;
+  sentences?: SentenceObj[];
+}
+
+export interface GrammarItem {
+  id: string;
+  title: string;
+  priority?: number;
+  explanation: string;
+  rules: string[];
+  examples: SentenceObj[];
+  commonMistakes?: string[];
+}
+
+export interface VerbItem {
+  id: string;
+  infinitive: string;
+  fa: string;
+  type?: string;
+  isSeparable?: boolean;
+  present?: Record<string, string>;
+  past?: Record<string, string>;
+  perfect?: string;
+  note?: string;
+  examples: SentenceObj[];
+}
+
+export interface ExerciseItem {
+  id: string;
+  type: string;
+  grammarId?: string;
+  question: string;
+  options?: string[];
+  answer: string;
+  explanation?: string;
+}
+
+export interface QuizObj {
+  id?: string;
+  title?: string;
+  passScore?: number;
+  questions: ExerciseItem[];
+}
+
+export interface MediaEpisode {
+  id: string;
+  title: string;
+  description?: string;
+  type?: string;
+  url?: string;
+  audioUrl?: string;
+  poster?: string;
+  coverImage?: string;
+  coverColor?: string;
+  duration?: string;
+  artist?: string;
+  dialogues?: SentenceObj[];
+}
+
+export interface VideoCollection {
+  id: string;
+  title: string;
+  description?: string;
+  isCollection?: boolean;
+  url?: string;
+  poster?: string;
+  coverImage?: string;
+  coverColor?: string;
+  episodes?: MediaEpisode[];
+  dialogues?: SentenceObj[];
+}
+
+export interface AudioCollection {
+  id: string;
+  title: string;
+  description?: string;
+  coverImage?: string;
+  coverColor?: string;
+  episodes: MediaEpisode[];
+}
+
+export interface LessonData {
+  id: string;
+  title: string;
+  isSample?: boolean;
+  metadata?: Record<string, unknown>;
+  words: WordItem[];
+  stories: StoryItem[];
+  dialogues: DialogueItem[];
+  chats: ChatItem[];
+  letters: LetterItem[];
+  grammar: GrammarItem[];
+  verbs: VerbItem[];
+  exercises: ExerciseItem[];
+  quiz?: QuizObj | null;
+  genderTest?: Record<string, unknown> | null;
+  conjugationTest?: Record<string, unknown> | null;
+  videos?: VideoCollection[];
+  audioCollections?: AudioCollection[];
+}
+
+export interface BookData {
+  id: string;
+  name: string;
+  level: string;
+  description?: string;
+  coverImage?: string;
+  coverColor?: string;
+  lessons: LessonData[];
+}
+
+export interface SavedBookmarkItem {
+  key: string;
+  type: 'word' | 'sentence' | 'example';
+  refId?: string;
+  bookId: string;
+  lessonId: string;
+  lessonTitle?: string;
+  source?: string;
+  de: string;
+  fa: string;
+  art?: string;
+  plural?: string;
+  ex?: string;
+  exMean?: string;
+}
+
+export interface CustomFolder {
+  id: string;
+  name: string;
+  color: string;
+  items: SavedBookmarkItem[];
+}
+
+export interface QuizHistoryEntry {
+  id: string;
+  date: number;
+  bookId: string;
+  lessonId: string;
+  mode: string;
+  correct: number;
+  total: number;
+  pct: number;
+}
+
+export interface GlobalMediaItem {
+  id: string;
+  kind: 'video' | 'series' | 'audio' | 'podcast';
+  title: string;
+  level: string;
+  description?: string;
+  url?: string;
+  poster?: string;
+  coverColor?: string;
+  artist?: string;
+  duration?: string;
+  tags?: string[];
+  favorite?: boolean;
+  fire?: boolean;
+  episodes?: MediaEpisode[];
+  subtitles?: SentenceObj[];
+  createdAt: number;
+}
+
+export interface MediaPlaylistItem {
+  id: string;
+  kind: 'video' | 'audio';
+  refId: string;
+  title: string;
+  url?: string;
+  poster?: string;
+  duration?: string;
+  artist?: string;
+  description?: string;
+}
+
+export interface MediaPlaylist {
+  id: string;
+  name: string;
+  description?: string;
+  color: string;
+  items: MediaPlaylistItem[];
+  createdAt: number;
+}
+
+export interface UserProfile {
+  id: string;
+  name: string;
+  role: 'admin' | 'learner';
+  avatarColor: string;
+  initials: string;
+  email?: string;
+  createdAt: number;
+  lastActiveAt: number;
+}
+
+export type AccentColor = 'indigo' | 'sky' | 'emerald' | 'violet' | 'rose';
+export type DeFontSize = 'normal' | 'large' | 'xlarge';
+export type FaFontSize = 'normal' | 'large';
+
+export interface UserSettings {
+  accentColor: AccentColor;
+  deFontSize: DeFontSize;
+  faFontSize: FaFontSize;
+  showPlural: boolean;
+  showIpa: boolean;
+  showTranslationByDefault: boolean;
+  autoPlayFlashcard: boolean;
+  speechRate: number;
+  voiceName: string;
+  readPersianInAutoPlay: boolean;
+  defaultRepeat: 1 | 2;
+  defaultDelayMs: number;
+  dailyGoal: number;
+  defaultCardDirection: 'de-fa' | 'fa-de' | 'mixed';
+}
+
+export interface AppState {
+  books: BookData[];
+  activeBookId: string | null;
+  activeLessonId: string | null;
+  folders: CustomFolder[];
+  grammarSeen: Record<string, boolean>;
+  quizHistory: QuizHistoryEntry[];
+  theme: 'light' | 'dark';
+  settings: UserSettings;
+  globalMedia: GlobalMediaItem[];
+  playlists: MediaPlaylist[];
+  profiles: UserProfile[];
+  activeProfileId: string;
+}
+
+export type ActiveRoute =
+  | 'overview'
+  | 'library'
+  | 'words'
+  | 'flashcards'
+  | 'practice'
+  | 'reading'
+  | 'grammar'
+  | 'verbs'
+  | 'quiz'
+  | 'media'
+  | 'saved'
+  | 'json'
+  | 'admin'
+  | 'settings';
