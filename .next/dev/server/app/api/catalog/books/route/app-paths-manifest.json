@@ -1,0 +1,3 @@
+{
+  "/api/catalog/books/route": "app/api/catalog/books/route.js"
+}

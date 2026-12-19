@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  serverExternalPackages: ['pg', 'firebase-admin'],
 };
 
 export default nextConfig;

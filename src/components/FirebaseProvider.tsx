@@ -7,11 +7,8 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { auth, db, googleProvider, PRIMARY_ADMIN_EMAIL } from '@/lib/firebase';
-import { handleFirestoreError, OperationType } from '@/lib/firestoreErrors';
+import { auth, authFetch, googleProvider, PRIMARY_ADMIN_EMAIL } from '@/lib/firebase';
 import { getUserSubscription } from '@/lib/cloudCatalog';
-import { makeInitials } from '@/lib/storage';
 import type { UserSubscription } from '@/types';
 
 interface FirebaseContextValue {
@@ -42,14 +39,6 @@ const FirebaseContext = createContext<FirebaseContextValue>({
   clearAuthError: () => {},
 });
 
-const AVATAR_PALETTE = ['#4f46e5', '#0284c7', '#059669', '#7c3aed', '#e11d48'];
-
-function pickAvatarColor(uid: string): string {
-  let sum = 0;
-  for (let i = 0; i < uid.length; i++) sum += uid.charCodeAt(i);
-  return AVATAR_PALETTE[sum % AVATAR_PALETTE.length];
-}
-
 export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -63,46 +52,21 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     setSubscriptionInfo(sub);
   }, []);
 
-  const ensureUserDocs = useCallback(async (fbUser: User) => {
-    if (!fbUser.email || !fbUser.emailVerified) return;
-    const displayName = (fbUser.displayName || fbUser.email.split('@')[0] || 'کاربر').slice(0, 120);
-    const userPath = `users/${fbUser.uid}`;
-    const pubPath = `users/${fbUser.uid}/public/profile`;
-
+  const syncUserWithBackend = useCallback(async (fbUser: User) => {
     try {
-      const userRef = doc(db, 'users', fbUser.uid);
-      const snap = await getDoc(userRef);
-      if (!snap.exists()) {
-        await setDoc(userRef, {
-          uid: fbUser.uid,
-          email: fbUser.email.slice(0, 200),
-          displayName,
-          photoURL: (fbUser.photoURL || '').slice(0, 600),
-          role: 'learner',
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
-        });
-      }
+      const res = await authFetch('/api/auth/me', { method: 'POST' });
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        isAdmin?: boolean;
+        subscription?: UserSubscription | null;
+      };
+      setIsAdmin(Boolean(data.isAdmin));
+      setSubscriptionInfo(data.subscription ?? null);
     } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, userPath);
-    }
-
-    try {
-      const pubRef = doc(db, 'users', fbUser.uid, 'public', 'profile');
-      const pubSnap = await getDoc(pubRef);
-      if (!pubSnap.exists()) {
-        await setDoc(pubRef, {
-          uid: fbUser.uid,
-          displayName,
-          initials: makeInitials(displayName).slice(0, 4),
-          avatarColor: pickAvatarColor(fbUser.uid),
-          xp: 0,
-          streak: 0,
-          updatedAt: serverTimestamp(),
-        });
-      }
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, pubPath);
+      console.warn('Backend user sync skipped:', error);
+      setIsAdmin(
+        fbUser.emailVerified === true && fbUser.email === PRIMARY_ADMIN_EMAIL
+      );
     }
   }, []);
 
@@ -110,22 +74,10 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
       setUser(nextUser);
       if (nextUser) {
-        let adminFlag =
-          nextUser.emailVerified === true && nextUser.email === PRIMARY_ADMIN_EMAIL;
-        if (!adminFlag && nextUser.emailVerified) {
-          try {
-            const adminDoc = await getDoc(doc(db, 'admins', nextUser.uid));
-            adminFlag = adminDoc.exists();
-          } catch {
-            adminFlag = false;
-          }
-        }
-        setIsAdmin(adminFlag);
-        // Fire non-blocking profile & subscription provisioning
-        void ensureUserDocs(nextUser).catch((e) => {
-          console.warn('User profile sync skipped:', e);
-        });
-        void loadSubscription(nextUser.uid);
+        setIsAdmin(
+          nextUser.emailVerified === true && nextUser.email === PRIMARY_ADMIN_EMAIL
+        );
+        void syncUserWithBackend(nextUser);
       } else {
         setIsAdmin(false);
         setSubscriptionInfo(null);
@@ -133,7 +85,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       setAuthReady(true);
     });
     return unsubscribe;
-  }, [ensureUserDocs, loadSubscription]);
+  }, [syncUserWithBackend]);
 
   const refreshSubscription = useCallback(async () => {
     if (user?.uid) {

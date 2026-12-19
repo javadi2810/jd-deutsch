@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
-import type { QueryDocumentSnapshot } from 'firebase/firestore';
 import {
   LayoutGrid,
   Languages,
@@ -171,7 +170,7 @@ export function JDDeutschWorkspace() {
 
   // Scalable Cloud Catalog state
   const [cloudBooks, setCloudBooks] = useState<CatalogBookMeta[]>([]);
-  const [cloudCursor, setCloudCursor] = useState<QueryDocumentSnapshot | null>(null);
+  const [cloudCursor, setCloudCursor] = useState<string | null>(null);
   const [cloudHasMore, setCloudHasMore] = useState(false);
   const [cloudLoading, setCloudLoading] = useState(false);
   const [cloudMedia, setCloudMedia] = useState<GlobalMediaItem[]>([]);

@@ -1,0 +1,293 @@
+import { NextResponse } from 'next/server';
+import { and, asc, eq, type SQL } from 'drizzle-orm';
+import { db } from '@/db/index.ts';
+import { catalogBooks, catalogLessons } from '@/db/schema.ts';
+import {
+  clampInt,
+  clampStr,
+  isTokenAdmin,
+  sanitizeId,
+  verifyBearerRequest,
+} from '@/lib/auth-server.ts';
+
+export const runtime = 'nodejs';
+
+const VALID_BOOK_LEVELS = new Set([
+  'A1.1',
+  'A1.2',
+  'A2.1',
+  'A2.2',
+  'B1.1',
+  'B1.2',
+  'B2',
+  'C1',
+  'C2',
+  'Other',
+]);
+
+function normalizeLevel(raw: unknown): string {
+  const s = String(raw || '').trim();
+  return VALID_BOOK_LEVELS.has(s) ? s : 'Other';
+}
+
+export async function GET(req: Request) {
+  try {
+    const url = new URL(req.url);
+    const pageSize = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 20));
+    const offset = Math.max(0, Number(url.searchParams.get('cursor')) || 0);
+    const level = url.searchParams.get('level');
+    const wantUnpublished = url.searchParams.get('includeUnpublished') === '1';
+
+    let allowUnpublished = false;
+    if (wantUnpublished) {
+      const decoded = await verifyBearerRequest(req);
+      if (decoded && (await isTokenAdmin(decoded))) {
+        allowUnpublished = true;
+      }
+    }
+
+    const conditions: SQL[] = [];
+    if (!allowUnpublished) {
+      conditions.push(eq(catalogBooks.isPublished, true));
+    }
+    if (level && level !== 'all') {
+      conditions.push(eq(catalogBooks.level, normalizeLevel(level)));
+    }
+
+    const rows = await db
+      .select()
+      .from(catalogBooks)
+      .where(conditions.length ? and(...conditions) : undefined)
+      .orderBy(asc(catalogBooks.name), asc(catalogBooks.id))
+      .limit(pageSize + 1)
+      .offset(offset);
+
+    const hasMore = rows.length > pageSize;
+    const sliced = hasMore ? rows.slice(0, pageSize) : rows;
+    const items = sliced.map((b) => ({
+      id: b.id,
+      name: b.name,
+      level: b.level,
+      category: b.category,
+      description: b.description || undefined,
+      coverImage: b.coverImage || undefined,
+      coverColor: b.coverColor || '#4f46e5',
+      lessonCount: b.lessonCount,
+      wordCount: b.wordCount,
+      isPublished: b.isPublished,
+      authorUid: b.authorUid,
+      authorName: b.authorName || undefined,
+      accessTier:
+        b.accessTier === 'subscription' || b.accessTier === 'paid' ? b.accessTier : 'free',
+      priceToman: Math.max(0, Number(b.priceToman || 0)),
+      isOfficial: Boolean(b.isOfficial),
+    }));
+
+    return NextResponse.json({
+      items,
+      lastDoc: hasMore ? String(offset + pageSize) : null,
+      hasMore,
+    });
+  } catch (error) {
+    console.error('GET /api/catalog/books error:', error);
+    return NextResponse.json({ error: 'Database query failed.' }, { status: 500 });
+  }
+}
+
+export async function POST(req: Request) {
+  const decoded = await verifyBearerRequest(req);
+  if (!decoded || !decoded.email_verified) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  try {
+    const body = (await req.json()) as {
+      book?: {
+        id?: string;
+        cloudBookId?: string;
+        name?: string;
+        level?: string;
+        category?: string;
+        description?: string;
+        coverImage?: string;
+        coverColor?: string;
+        author?: string;
+        lessons?: Array<Record<string, unknown>>;
+      };
+      opts?: {
+        category?: string;
+        isPublished?: boolean;
+        authorName?: string;
+        accessTier?: string;
+        priceToman?: number;
+        isOfficial?: boolean;
+        description?: string;
+      };
+    };
+
+    const book = body.book;
+    const opts = body.opts || {};
+    if (!book) {
+      return NextResponse.json({ error: 'Missing book payload.' }, { status: 400 });
+    }
+
+    const isAdmin = await isTokenAdmin(decoded);
+    const safeBookId = sanitizeId(book.cloudBookId || book.id || '', 'book');
+
+    const [existing] = await db
+      .select()
+      .from(catalogBooks)
+      .where(eq(catalogBooks.id, safeBookId))
+      .limit(1);
+
+    if (existing && !isAdmin && existing.authorUid !== decoded.uid) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    const rawTier = String(opts.accessTier || 'free');
+    const accessTier =
+      rawTier === 'paid'
+        ? 'paid'
+        : rawTier === 'subscription' && isAdmin
+          ? 'subscription'
+          : 'free';
+    const priceToman = accessTier === 'paid' ? clampInt(opts.priceToman ?? 0, 0, 500000000) : 0;
+    const isOfficial = isAdmin
+      ? Boolean(opts.isOfficial)
+      : Boolean(existing?.isOfficial ?? false);
+
+    const lessons = Array.isArray(book.lessons) ? book.lessons : [];
+    const totalWords = lessons.reduce((sum, l) => {
+      const w = Array.isArray(l.words) ? l.words.length : 0;
+      return sum + w;
+    }, 0);
+
+    const now = new Date();
+    const record = {
+      id: safeBookId,
+      name: clampStr((book.name || 'کتاب آلمانی').trim(), 160),
+      level: normalizeLevel(book.level),
+      category: clampStr((opts.category || book.category || 'کتاب درسی').trim() || 'عمومی', 80),
+      description: clampStr(opts.description ?? book.description ?? '', 800),
+      coverImage: clampStr(book.coverImage || '', 500),
+      coverColor: clampStr(book.coverColor || '#4f46e5', 32),
+      lessonCount: clampInt(lessons.length, 0, 10000),
+      wordCount: clampInt(totalWords, 0, 500000),
+      isPublished: opts.isPublished ?? true,
+      authorUid: existing ? existing.authorUid : decoded.uid,
+      authorName: clampStr((opts.authorName || book.author || 'کاربر JD Deutsch').trim(), 120),
+      accessTier,
+      priceToman,
+      isOfficial,
+      createdAt: existing ? existing.createdAt : now,
+      updatedAt: now,
+    };
+
+    await db.transaction(async (tx) => {
+      await tx
+        .insert(catalogBooks)
+        .values(record)
+        .onConflictDoUpdate({
+          target: catalogBooks.id,
+          set: {
+            name: record.name,
+            level: record.level,
+            category: record.category,
+            description: record.description,
+            coverImage: record.coverImage,
+            coverColor: record.coverColor,
+            lessonCount: record.lessonCount,
+            wordCount: record.wordCount,
+            isPublished: record.isPublished,
+            authorName: record.authorName,
+            accessTier: record.accessTier,
+            priceToman: record.priceToman,
+            isOfficial: record.isOfficial,
+            updatedAt: now,
+          },
+        });
+
+      for (let i = 0; i < lessons.length; i++) {
+        const l = lessons[i];
+        const safeLessonId = sanitizeId(String(l.id || `lesson_${i + 1}`), `lesson_${i + 1}`);
+        const words = Array.isArray(l.words) ? l.words.slice(0, 1000) : [];
+        const lessonRow = {
+          bookId: safeBookId,
+          id: safeLessonId,
+          title: clampStr(l.title || `Lesson ${i + 1}`, 160),
+          orderIndex: clampInt(i, 0, 5000),
+          isSample: Boolean(l.isSample),
+          metadata: (l.metadata as Record<string, unknown>) || null,
+          wordCount: clampInt(words.length, 0, 10000),
+          words,
+          stories: Array.isArray(l.stories) ? l.stories.slice(0, 100) : [],
+          dialogues: Array.isArray(l.dialogues) ? l.dialogues.slice(0, 100) : [],
+          chats: Array.isArray(l.chats) ? l.chats.slice(0, 100) : [],
+          letters: Array.isArray(l.letters) ? l.letters.slice(0, 100) : [],
+          grammar: Array.isArray(l.grammar) ? l.grammar.slice(0, 100) : [],
+          verbs: Array.isArray(l.verbs) ? l.verbs.slice(0, 300) : [],
+          exercises: Array.isArray(l.exercises) ? l.exercises.slice(0, 300) : [],
+          quiz: (l.quiz as Record<string, unknown>) || null,
+          genderTest: (l.genderTest as Record<string, unknown>) || null,
+          conjugationTest: (l.conjugationTest as Record<string, unknown>) || null,
+          videos: Array.isArray(l.videos) ? l.videos.slice(0, 50) : [],
+          audioCollections: Array.isArray(l.audioCollections)
+            ? l.audioCollections.slice(0, 50)
+            : [],
+          authorUid: existing ? existing.authorUid : decoded.uid,
+          createdAt: now,
+          updatedAt: now,
+        };
+
+        await tx
+          .insert(catalogLessons)
+          .values(lessonRow)
+          .onConflictDoUpdate({
+            target: [catalogLessons.bookId, catalogLessons.id],
+            set: {
+              title: lessonRow.title,
+              orderIndex: lessonRow.orderIndex,
+              isSample: lessonRow.isSample,
+              metadata: lessonRow.metadata,
+              wordCount: lessonRow.wordCount,
+              words: lessonRow.words,
+              stories: lessonRow.stories,
+              dialogues: lessonRow.dialogues,
+              chats: lessonRow.chats,
+              letters: lessonRow.letters,
+              grammar: lessonRow.grammar,
+              verbs: lessonRow.verbs,
+              exercises: lessonRow.exercises,
+              quiz: lessonRow.quiz,
+              genderTest: lessonRow.genderTest,
+              conjugationTest: lessonRow.conjugationTest,
+              videos: lessonRow.videos,
+              audioCollections: lessonRow.audioCollections,
+              updatedAt: now,
+            },
+          });
+      }
+    });
+
+    return NextResponse.json({
+      id: record.id,
+      name: record.name,
+      level: record.level,
+      category: record.category,
+      description: record.description || undefined,
+      coverImage: record.coverImage || undefined,
+      coverColor: record.coverColor,
+      lessonCount: record.lessonCount,
+      wordCount: record.wordCount,
+      isPublished: record.isPublished,
+      authorUid: record.authorUid,
+      authorName: record.authorName,
+      accessTier: record.accessTier,
+      priceToman: record.priceToman,
+      isOfficial: record.isOfficial,
+    });
+  } catch (error) {
+    console.error('POST /api/catalog/books error:', error);
+    return NextResponse.json({ error: 'Database write failed.' }, { status: 500 });
+  }
+}
