@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { X, BookOpen, Plus, Trash2, Check, FileJson } from 'lucide-react';
 import type { BookData } from '../types';

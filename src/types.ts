@@ -1,27 +1,90 @@
 export interface WordByWordItem {
   word: string;
+  lemma?: string | null;
   role?: string;
   fa: string;
   type?: string;
+  pos?: string | null;
   article?: string | null;
+  gender?: string | null;
+  plural?: string | null;
   case?: string | null;
   form?: string | null;
+  tense?: string | null;
+  separablePrefix?: string | null;
+  note?: string | null;
 }
 
 export interface SentenceStructure {
   type?: string;
   subject?: string;
   verb?: string;
+  verbPosition?: string;
   object?: string;
+  modifiers?: string;
   wordOrder?: string;
+  clauses?: Array<{ label: string; text: string; rule: string }>;
+}
+
+export interface VerbAnalysisItem {
+  infinitive: string;
+  conjugated: string;
+  meaningFa?: string;
+  tense?: string;
+  mood?: string;
+  person?: string;
+  isSeparable?: boolean;
+  prefix?: string | null;
+  auxiliary?: string | null;
+  positionRule?: string;
+}
+
+export interface CaseBreakdownItem {
+  phrase: string;
+  caseName: string;
+  reason: string;
+}
+
+export interface GrammarPointDetail {
+  title: string;
+  whatIsIt?: string;
+  howItWorksHere?: string;
+  explanation: string;
+  formula?: string;
+  miniExample?: SimilarExampleItem;
+  rule?: string;
+  level?: string;
+}
+
+export interface ContractionItem {
+  combined: string;
+  parts: string;
+  why: string;
+}
+
+export interface SimilarExampleItem {
+  de: string;
+  fa: string;
 }
 
 export interface RichSentenceAnalysis {
   wordByWord?: WordByWordItem[];
   structure?: string | SentenceStructure | null;
   grammarPoints?: string[];
+  grammarDetails?: GrammarPointDetail[];
+  contractions?: ContractionItem[];
+  stepByStepWalkthrough?: string[];
+  verbAnalysis?: VerbAnalysisItem[];
+  caseBreakdown?: CaseBreakdownItem[];
+  naturalFa?: string | null;
+  literalFa?: string | null;
+  sentenceType?: string | null;
+  commonMistakes?: string[];
+  similarExamples?: SimilarExampleItem[];
+  summaryFa?: string | null;
   grammarLevel?: string | null;
   lessonIntroduced?: string | null;
+  isAiAnalyzed?: boolean;
 }
 
 export interface SentenceObj extends RichSentenceAnalysis {
@@ -238,14 +301,70 @@ export interface LessonData {
   audioCollections?: AudioCollection[];
 }
 
+export type BookSource = 'default' | 'created' | 'downloaded' | 'imported';
+export type BookAccessTier = 'free' | 'subscription' | 'paid';
+
 export interface BookData {
   id: string;
   name: string;
   level: string;
+  category?: string;
+  author?: string;
+  source?: BookSource;
+  cloudBookId?: string;
+  accessTier?: BookAccessTier;
+  priceToman?: number;
+  isOfficial?: boolean;
+  tags?: string[];
   description?: string;
   coverImage?: string;
   coverColor?: string;
+  createdAt?: number;
+  updatedAt?: number;
   lessons: LessonData[];
+}
+
+export interface BookReview {
+  id: string;
+  bookId: string;
+  authorUid: string;
+  authorName: string;
+  rating: number;
+  comment: string;
+  createdAt: number;
+}
+
+export interface UserSubscription {
+  uid: string;
+  email?: string;
+  displayName?: string;
+  status: 'active' | 'expired' | 'revoked';
+  planName: string;
+  expiresAt: number;
+  note?: string;
+  updatedBy: string;
+  updatedAt: number;
+}
+
+export interface SubscriptionRequest {
+  id: string;
+  uid: string;
+  email: string;
+  displayName: string;
+  planName: string;
+  message?: string;
+  status: 'pending' | 'approved' | 'rejected';
+  adminNote?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface AdminUserSummary {
+  uid: string;
+  email: string;
+  displayName: string;
+  photoURL?: string;
+  role: string;
 }
 
 export interface SavedBookmarkItem {
@@ -352,6 +471,9 @@ export interface UserSettings {
   defaultDelayMs: number;
   dailyGoal: number;
   defaultCardDirection: 'de-fa' | 'fa-de' | 'mixed';
+  aiStyle?: 'beginner' | 'balanced' | 'advanced';
+  aiAutoAnalyzeSentences?: boolean;
+  aiExampleCount?: 2 | 4;
 }
 
 export interface AppState {
@@ -382,5 +504,6 @@ export type ActiveRoute =
   | 'media'
   | 'saved'
   | 'json'
+  | 'ai'
   | 'admin'
   | 'settings';

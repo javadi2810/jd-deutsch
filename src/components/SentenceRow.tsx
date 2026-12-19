@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { Volume2, Bookmark, SearchCheck, Heart, Star, Flame, X, ArrowUpLeft } from 'lucide-react';
 import type { BookData, LessonData, SavedBookmarkItem, SentenceObj, WordItem } from '../types';

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Circle, AlertCircle, BookOpen } from 'lucide-react';
 import type { BookData, GrammarItem, LessonData, SavedBookmarkItem, SentenceObj, WordItem } from '../types';

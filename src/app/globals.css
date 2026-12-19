@@ -12,8 +12,8 @@
 @layer base {
   :root {
     --font-fa: "Vazirmatn", system-ui, -apple-system, sans-serif;
-    --font-de: "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-de-stack: var(--font-de), "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+    --font-mono-stack: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --accent: #4f46e5;
     --accent-hover: #4338ca;
   }
@@ -35,11 +35,11 @@
   }
 
   .font-de {
-    font-family: var(--font-de);
+    font-family: var(--font-de-stack);
   }
 
   .font-mono-num {
-    font-family: var(--font-mono);
+    font-family: var(--font-mono-stack);
     font-variant-numeric: tabular-nums;
   }
 
@@ -107,7 +107,7 @@
   }
 }
 
-/* Subtle atmospheric dot grid for authentic chat & study canvases */
+/* Subtle dot grid for chat & study canvases */
 .chat-wallpaper {
   background-image: radial-gradient(rgba(124, 131, 247, 0.11) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -141,7 +141,7 @@
   transform: rotateY(180deg);
 }
 
-/* Subtle card lift */
+/* Subtle card lift (compositor-only) */
 .card-lift {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 180ms ease;
 }

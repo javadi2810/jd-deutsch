@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Film,
@@ -286,29 +288,42 @@ export const MediaHubView: React.FC<MediaHubViewProps> = ({
 
   return (
     <div className={`space-y-6 ${currentTrack ? 'pb-28' : ''}`}>
-      {/* Header */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-[22px] font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Film className="w-6 h-6 text-indigo-500" />
-            فیلم، سریال، صوت و پلی‌لیست‌ها
-          </h1>
-          <p className="text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">
-            {allVideos.length} ویدیو/سریال · {allAudios.length} آدیو/پادکست · {playlists.length} پلی‌لیست — آماده برای لینک YouTube، Vimeo، MP4 و MP3 با حالت تئاتر و زیرنویس تعاملی
-          </p>
-        </div>
+      {/* Banner Header */}
+      <section className="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-[#10162d] text-white min-h-[168px] flex flex-col justify-end">
+        <img
+          src={
+            tab === 'audio'
+              ? '/images/audio_podcast_banner_1797689446462.jpg'
+              : '/images/media_cinema_banner_1797689445010.jpg'
+          }
+          alt=""
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-50"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#0b1024]/95 via-[#0f1632]/82 to-[#0b1024]/45" />
+        <div className="relative z-10 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="text-[24px] font-extrabold text-white flex items-center gap-2.5">
+              <Film className="w-6 h-6 text-indigo-300" />
+              فیلم، سریال، صوت و پلی‌لیست‌ها
+            </h1>
+            <p className="text-[13px] text-slate-200/85 tabular-nums">
+              {allVideos.length} ویدیو و سریال · {allAudios.length} آدیو و پادکست · {playlists.length} پلی‌لیست — آماده برای YouTube، Vimeo، MP4 و MP3 با زیرنویس تعاملی
+            </p>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setFormKind(tab === 'audio' ? 'audio' : 'video');
-            setShowAdd((v) => !v);
-          }}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md cursor-pointer whitespace-nowrap self-start lg:self-auto"
-        >
-          {showAdd ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-          {showAdd ? 'بستن فرم' : 'افزودن فیلم / سریال / صوت'}
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              setFormKind(tab === 'audio' ? 'audio' : 'video');
+              setShowAdd((v) => !v);
+            }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[13px] font-bold bg-indigo-500 hover:bg-indigo-400 text-white shadow-md cursor-pointer whitespace-nowrap self-start lg:self-auto"
+          >
+            {showAdd ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {showAdd ? 'بستن فرم' : 'افزودن فیلم / سریال / صوت'}
+          </button>
+        </div>
       </section>
 
       {/* Add Media Form */}

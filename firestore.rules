@@ -1,0 +1,712 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Global Primitives ----------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'jddeutsch2810@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+    function isOptionalBoundedString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+    function isOptionalStringList(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxLen &&
+        (data[field].size() == 0 || data[field][0] is string)
+      );
+    }
+    function isOptionalBoundedList(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxLen
+      );
+    }
+    function isValidBookLevel(val) {
+      return val in ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2', 'C1', 'C2', 'Other'];
+    }
+    function isValidMediaLevel(val) {
+      return val in ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2', 'C1', 'C2', 'All'];
+    }
+    function isValidMediaKind(val) {
+      return val in ['video', 'series', 'audio', 'podcast'];
+    }
+    function isValidWordStatus(val) {
+      return val in ['new', 'learning', 'bad', 'medium', 'good', 'mastered'];
+    }
+
+    function isValidAccessTier(val) {
+      return val in ['free', 'subscription', 'paid'];
+    }
+    function isValidSubscriptionStatus(val) {
+      return val in ['active', 'expired', 'revoked'];
+    }
+    function isValidRequestStatus(val) {
+      return val in ['pending', 'approved', 'rejected'];
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+    function isValidCatalogBook(data) {
+      return data.keys().hasAll(['id', 'name', 'level', 'category', 'lessonCount', 'wordCount', 'isPublished', 'authorUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'name', 'level', 'category', 'description', 'coverImage', 'coverColor', 'lessonCount', 'wordCount', 'isPublished', 'authorUid', 'authorName', 'accessTier', 'priceToman', 'isOfficial', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.name, 1, 160) &&
+        isValidBookLevel(data.level) &&
+        isBoundedString(data.category, 1, 80) &&
+        isOptionalBoundedString(data, 'description', 800) &&
+        isOptionalBoundedString(data, 'coverImage', 500) &&
+        isOptionalBoundedString(data, 'coverColor', 32) &&
+        isOptionalBoundedString(data, 'authorName', 120) &&
+        (!('accessTier' in data) || isValidAccessTier(data.accessTier)) &&
+        (!('priceToman' in data) || (data.priceToman is int && data.priceToman >= 0 && data.priceToman <= 500000000)) &&
+        (!('isOfficial' in data) || data.isOfficial is bool) &&
+        data.lessonCount is int && data.lessonCount >= 0 && data.lessonCount <= 10000 &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 500000 &&
+        data.isPublished is bool &&
+        isValidId(data.authorUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogLesson(data) {
+      return data.keys().hasAll(['id', 'bookId', 'title', 'orderIndex', 'wordCount', 'words', 'authorUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'bookId', 'title', 'orderIndex', 'isSample', 'metadata', 'wordCount', 'words', 'stories', 'dialogues', 'chats', 'letters', 'grammar', 'verbs', 'exercises', 'quiz', 'genderTest', 'conjugationTest', 'videos', 'audioCollections', 'authorUid', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.bookId) &&
+        isBoundedString(data.title, 1, 160) &&
+        data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 5000 &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        (!('metadata' in data) || data.metadata == null || data.metadata is map) &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 10000 &&
+        data.words is list && data.words.size() <= 1000 &&
+        isOptionalBoundedList(data, 'stories', 100) &&
+        isOptionalBoundedList(data, 'dialogues', 100) &&
+        isOptionalBoundedList(data, 'chats', 100) &&
+        isOptionalBoundedList(data, 'letters', 100) &&
+        isOptionalBoundedList(data, 'grammar', 100) &&
+        isOptionalBoundedList(data, 'verbs', 300) &&
+        isOptionalBoundedList(data, 'exercises', 300) &&
+        (!('quiz' in data) || data.quiz == null || data.quiz is map) &&
+        (!('genderTest' in data) || data.genderTest == null || data.genderTest is map) &&
+        (!('conjugationTest' in data) || data.conjugationTest == null || data.conjugationTest is map) &&
+        isOptionalBoundedList(data, 'videos', 50) &&
+        isOptionalBoundedList(data, 'audioCollections', 50) &&
+        isValidId(data.authorUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBookReview(data) {
+      return data.keys().hasAll(['id', 'bookId', 'authorUid', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'bookId', 'authorUid', 'authorName', 'rating', 'comment', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.bookId) &&
+        isValidId(data.authorUid) &&
+        isBoundedString(data.authorName, 1, 120) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isBoundedString(data.comment, 1, 1000) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSubscription(data) {
+      return data.keys().hasAll(['uid', 'status', 'planName', 'expiresAt', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'status', 'planName', 'expiresAt', 'note', 'updatedBy', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isOptionalBoundedString(data, 'email', 200) &&
+        isOptionalBoundedString(data, 'displayName', 120) &&
+        isValidSubscriptionStatus(data.status) &&
+        isBoundedString(data.planName, 1, 80) &&
+        data.expiresAt is int && data.expiresAt >= 0 &&
+        isOptionalBoundedString(data, 'note', 400) &&
+        isValidId(data.updatedBy) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSubscriptionRequest(data) {
+      return data.keys().hasAll(['id', 'uid', 'email', 'displayName', 'planName', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'uid', 'email', 'displayName', 'planName', 'message', 'status', 'adminNote', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.uid) &&
+        isBoundedString(data.email, 3, 200) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        isBoundedString(data.planName, 1, 80) &&
+        isOptionalBoundedString(data, 'message', 600) &&
+        isValidRequestStatus(data.status) &&
+        isOptionalBoundedString(data, 'adminNote', 400) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogMedia(data) {
+      return data.keys().hasAll(['id', 'kind', 'title', 'level', 'isPublished', 'authorUid', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'kind', 'title', 'level', 'description', 'url', 'poster', 'coverColor', 'artist', 'duration', 'tags', 'episodes', 'subtitles', 'isPublished', 'authorUid', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidMediaKind(data.kind) &&
+        isBoundedString(data.title, 1, 160) &&
+        isValidMediaLevel(data.level) &&
+        isOptionalBoundedString(data, 'description', 800) &&
+        isOptionalBoundedString(data, 'url', 600) &&
+        isOptionalBoundedString(data, 'poster', 600) &&
+        isOptionalBoundedString(data, 'coverColor', 32) &&
+        isOptionalBoundedString(data, 'artist', 120) &&
+        isOptionalBoundedString(data, 'duration', 40) &&
+        isOptionalStringList(data, 'tags', 20) &&
+        isOptionalBoundedList(data, 'episodes', 300) &&
+        isOptionalBoundedList(data, 'subtitles', 500) &&
+        data.isPublished is bool &&
+        isValidId(data.authorUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'photoURL', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isBoundedString(data.email, 3, 200) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        isOptionalBoundedString(data, 'photoURL', 600) &&
+        data.role == 'learner' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'initials', 'avatarColor', 'xp', 'streak', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'initials', 'avatarColor', 'xp', 'streak', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        isBoundedString(data.initials, 1, 4) &&
+        isBoundedString(data.avatarColor, 1, 32) &&
+        data.xp is int && data.xp >= 0 && data.xp <= 100000000 &&
+        data.streak is int && data.streak >= 0 && data.streak <= 100000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserProgress(data) {
+      return data.keys().hasAll(['ownerUid', 'theme', 'dailyStreak', 'totalXp', 'reviewedToday', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'activeBookId', 'activeLessonId', 'theme', 'dailyStreak', 'totalXp', 'reviewedToday', 'lastStudyDate', 'settings', 'grammarSeen', 'updatedAt']) &&
+        isValidId(data.ownerUid) &&
+        isOptionalBoundedString(data, 'activeBookId', 128) &&
+        isOptionalBoundedString(data, 'activeLessonId', 128) &&
+        data.theme in ['light', 'dark'] &&
+        data.dailyStreak is int && data.dailyStreak >= 0 && data.dailyStreak <= 100000 &&
+        data.totalXp is int && data.totalXp >= 0 && data.totalXp <= 100000000 &&
+        data.reviewedToday is int && data.reviewedToday >= 0 && data.reviewedToday <= 50000 &&
+        isOptionalBoundedString(data, 'lastStudyDate', 20) &&
+        (!('settings' in data) || data.settings is map) &&
+        (!('grammarSeen' in data) || data.grammarSeen is map) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserFolder(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name', 'color', 'items', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'color', 'items', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 1, 100) &&
+        isBoundedString(data.color, 1, 32) &&
+        data.items is list && data.items.size() <= 500 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPlaylist(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name', 'color', 'items', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'description', 'color', 'items', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 1, 100) &&
+        isOptionalBoundedString(data, 'description', 300) &&
+        isBoundedString(data.color, 1, 32) &&
+        data.items is list && data.items.size() <= 500 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserQuizHistory(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'bookId', 'lessonId', 'mode', 'correct', 'total', 'pct', 'date', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'bookId', 'lessonId', 'mode', 'correct', 'total', 'pct', 'date', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.bookId, 0, 128) &&
+        isBoundedString(data.lessonId, 0, 128) &&
+        isBoundedString(data.mode, 1, 60) &&
+        data.correct is int && data.correct >= 0 && data.correct <= 1000 &&
+        data.total is int && data.total >= 0 && data.total <= 1000 &&
+        data.pct is int && data.pct >= 0 && data.pct <= 100 &&
+        data.date is int && data.date >= 0 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserWordSrs(data) {
+      return data.keys().hasAll(['ownerUid', 'bookId', 'lessonId', 'wordId', 'status', 'box', 'nextReview', 'correctCount', 'wrongCount', 'streak', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'bookId', 'lessonId', 'wordId', 'status', 'box', 'nextReview', 'correctCount', 'wrongCount', 'streak', 'heart', 'star', 'fire', 'updatedAt']) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.bookId, 1, 128) &&
+        isBoundedString(data.lessonId, 1, 128) &&
+        isBoundedString(data.wordId, 1, 128) &&
+        isValidWordStatus(data.status) &&
+        data.box is int && data.box >= 1 && data.box <= 5 &&
+        data.nextReview is int && data.nextReview >= 0 &&
+        data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 100000 &&
+        data.wrongCount is int && data.wrongCount >= 0 && data.wrongCount <= 100000 &&
+        data.streak is int && data.streak >= 0 && data.streak <= 100000 &&
+        (!('heart' in data) || data.heart is bool) &&
+        (!('star' in data) || data.star is bool) &&
+        (!('fire' in data) || data.fire is bool) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPersonalBook(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'name', 'level', 'lessonCount', 'wordCount', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'name', 'level', 'category', 'description', 'coverColor', 'coverImage', 'author', 'lessonCount', 'wordCount', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isBoundedString(data.name, 1, 160) &&
+        isValidBookLevel(data.level) &&
+        isOptionalBoundedString(data, 'category', 80) &&
+        isOptionalBoundedString(data, 'description', 800) &&
+        isOptionalBoundedString(data, 'coverColor', 32) &&
+        isOptionalBoundedString(data, 'coverImage', 500) &&
+        isOptionalBoundedString(data, 'author', 120) &&
+        data.lessonCount is int && data.lessonCount >= 0 && data.lessonCount <= 10000 &&
+        data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 500000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPersonalLesson(data) {
+      return data.keys().hasAll(['id', 'ownerUid', 'bookId', 'title', 'orderIndex', 'words', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'bookId', 'title', 'orderIndex', 'isSample', 'metadata', 'words', 'stories', 'dialogues', 'chats', 'letters', 'grammar', 'verbs', 'exercises', 'quiz', 'genderTest', 'conjugationTest', 'videos', 'audioCollections', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerUid) &&
+        isValidId(data.bookId) &&
+        isBoundedString(data.title, 1, 160) &&
+        data.orderIndex is int && data.orderIndex >= 0 && data.orderIndex <= 5000 &&
+        (!('isSample' in data) || data.isSample is bool) &&
+        (!('metadata' in data) || data.metadata == null || data.metadata is map) &&
+        data.words is list && data.words.size() <= 1000 &&
+        isOptionalBoundedList(data, 'stories', 100) &&
+        isOptionalBoundedList(data, 'dialogues', 100) &&
+        isOptionalBoundedList(data, 'chats', 100) &&
+        isOptionalBoundedList(data, 'letters', 100) &&
+        isOptionalBoundedList(data, 'grammar', 100) &&
+        isOptionalBoundedList(data, 'verbs', 300) &&
+        isOptionalBoundedList(data, 'exercises', 300) &&
+        (!('quiz' in data) || data.quiz == null || data.quiz is map) &&
+        (!('genderTest' in data) || data.genderTest == null || data.genderTest is map) &&
+        (!('conjugationTest' in data) || data.conjugationTest == null || data.conjugationTest is map) &&
+        isOptionalBoundedList(data, 'videos', 50) &&
+        isOptionalBoundedList(data, 'audioCollections', 50) &&
+        data.updatedAt is timestamp;
+    }
+
+    // ---------- Connectivity Check ----------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // ---------- Trusted Admin Registry (read own only, no client writes) ----------
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isOwner(adminUid);
+      allow list, create, update, delete: if false;
+    }
+
+    // ---------- Global Catalog: Books & Community Marketplace ----------
+    match /catalogBooks/{bookId} {
+      allow get: if isValidId(bookId) && (
+        existing().isPublished == true ||
+        isAdmin() ||
+        (isSignedIn() && existing().authorUid == request.auth.uid)
+      );
+      allow list: if existing().isPublished == true ||
+        isAdmin() ||
+        (isSignedIn() && existing().authorUid == request.auth.uid);
+      allow create: if isValidId(bookId) &&
+        isValidCatalogBook(incoming()) &&
+        incoming().id == bookId &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isVerifiedUser() &&
+            (!('accessTier' in incoming()) || incoming().accessTier in ['free', 'paid']) &&
+            (!('isOfficial' in incoming()) || incoming().isOfficial == false)
+          )
+        );
+      allow update: if isValidId(bookId) &&
+        isValidCatalogBook(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['name', 'level', 'category', 'description', 'coverImage', 'coverColor', 'authorName', 'accessTier', 'priceToman', 'isOfficial', 'lessonCount', 'wordCount', 'isPublished', 'updatedAt']) && (
+          isAdmin() || (
+            isVerifiedUser() &&
+            existing().authorUid == request.auth.uid &&
+            (!('accessTier' in incoming()) || incoming().accessTier in ['free', 'paid']) &&
+            (!('isOfficial' in incoming()) || incoming().isOfficial == existing().get('isOfficial', false))
+          )
+        );
+      allow delete: if isValidId(bookId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid)
+      );
+
+      // Lessons subcollection (Master Gate checks parent catalogBook)
+      match /lessons/{lessonId} {
+        allow get: if isValidId(bookId) && isValidId(lessonId) && (
+          get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.isPublished == true ||
+          isAdmin() ||
+          (isSignedIn() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid)
+        );
+        allow list: if get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.isPublished == true ||
+          isAdmin() ||
+          (isSignedIn() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid);
+        allow create: if isValidId(bookId) &&
+          isValidId(lessonId) &&
+          exists(/databases/$(database)/documents/catalogBooks/$(bookId)) &&
+          isValidCatalogLesson(incoming()) &&
+          incoming().id == lessonId &&
+          incoming().bookId == bookId &&
+          incoming().authorUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time && (
+            isAdmin() ||
+            (isVerifiedUser() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid)
+          );
+        allow update: if isValidId(bookId) &&
+          isValidId(lessonId) &&
+          isValidCatalogLesson(incoming()) &&
+          incoming().id == existing().id &&
+          incoming().bookId == existing().bookId &&
+          incoming().authorUid == existing().authorUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'orderIndex', 'isSample', 'metadata', 'wordCount', 'words', 'stories', 'dialogues', 'chats', 'letters', 'grammar', 'verbs', 'exercises', 'quiz', 'genderTest', 'conjugationTest', 'videos', 'audioCollections', 'updatedAt']) && (
+            isAdmin() ||
+            (isVerifiedUser() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid)
+          );
+        allow delete: if isValidId(bookId) && isValidId(lessonId) && (
+          isAdmin() ||
+          (isVerifiedUser() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid)
+        );
+      }
+
+      // Reviews & star ratings subcollection
+      match /reviews/{reviewId} {
+        allow get: if isValidId(bookId) && isValidId(reviewId) && (
+          get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.isPublished == true ||
+          isAdmin() ||
+          (isSignedIn() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid)
+        );
+        allow list: if get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.isPublished == true ||
+          isAdmin() ||
+          (isSignedIn() && get(/databases/$(database)/documents/catalogBooks/$(bookId)).data.authorUid == request.auth.uid);
+        allow create: if isVerifiedUser() &&
+          isValidId(bookId) &&
+          isValidId(reviewId) &&
+          exists(/databases/$(database)/documents/catalogBooks/$(bookId)) &&
+          isValidBookReview(incoming()) &&
+          incoming().id == reviewId &&
+          incoming().bookId == bookId &&
+          incoming().authorUid == request.auth.uid &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(bookId) && isValidId(reviewId) && (
+          isAdmin() ||
+          (isVerifiedUser() && existing().authorUid == request.auth.uid)
+        );
+      }
+    }
+
+    // ---------- Trusted Subscriptions Registry (user reads own, admin writes) ----------
+    match /subscriptions/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(userId) &&
+        isValidSubscription(incoming()) &&
+        incoming().uid == userId &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(userId) &&
+        isValidSubscription(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // ---------- Subscription Requests (user creates own pending request, admin reviews) ----------
+    match /subscriptionRequests/{reqId} {
+      allow get: if isValidId(reqId) && (
+        isAdmin() ||
+        (isSignedIn() && existing().uid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && existing().uid == request.auth.uid);
+      allow create: if isVerifiedUser() &&
+        isValidId(reqId) &&
+        isValidSubscriptionRequest(incoming()) &&
+        incoming().id == reqId &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(reqId) &&
+        isValidSubscriptionRequest(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(reqId);
+    }
+
+    // ---------- Global Catalog: Media (Movies, Series, Audio, Podcasts) ----------
+    match /catalogMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().isPublished == true || isAdmin());
+      allow list: if existing().isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(mediaId) &&
+        isValidCatalogMedia(incoming()) &&
+        incoming().id == mediaId &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(mediaId) &&
+        isValidCatalogMedia(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'title', 'level', 'description', 'url', 'poster', 'coverColor', 'artist', 'duration', 'tags', 'episodes', 'subtitles', 'isPublished', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(mediaId);
+    }
+
+    // ---------- Private User Account (PII Isolated) ----------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserPrivate(incoming()) &&
+        incoming().uid == userId &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        (isOwner(userId) || isAdmin()) &&
+        isValidUserPrivate(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Public non-PII profile snippet
+      match /public/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isSignedIn();
+        allow list: if false;
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          isOwner(userId) &&
+          isValidUserPublic(incoming()) &&
+          incoming().uid == userId &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          (isOwner(userId) || isAdmin()) &&
+          isValidUserPublic(incoming()) &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'initials', 'avatarColor', 'xp', 'streak', 'updatedAt']);
+        allow delete: if isAdmin() && isValidId(userId) && isValidId(docId);
+      }
+
+      // Per-user progress & preferences
+      match /state/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          isOwner(userId) &&
+          isValidUserProgress(incoming()) &&
+          incoming().ownerUid == userId &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(docId) &&
+          (isOwner(userId) || isAdmin()) &&
+          isValidUserProgress(incoming()) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['activeBookId', 'activeLessonId', 'theme', 'dailyStreak', 'totalXp', 'reviewedToday', 'lastStudyDate', 'settings', 'grammarSeen', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Bookmark folders
+      match /folders/{folderId} {
+        allow get: if isValidId(userId) && isValidId(folderId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(folderId) &&
+          isOwner(userId) &&
+          isValidUserFolder(incoming()) &&
+          incoming().id == folderId &&
+          incoming().ownerUid == userId &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(folderId) &&
+          (isOwner(userId) || isAdmin()) &&
+          isValidUserFolder(incoming()) &&
+          incoming().id == existing().id &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'color', 'items', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(folderId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Playlists
+      match /playlists/{playlistId} {
+        allow get: if isValidId(userId) && isValidId(playlistId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(playlistId) &&
+          isOwner(userId) &&
+          isValidUserPlaylist(incoming()) &&
+          incoming().id == playlistId &&
+          incoming().ownerUid == userId &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(playlistId) &&
+          (isOwner(userId) || isAdmin()) &&
+          isValidUserPlaylist(incoming()) &&
+          incoming().id == existing().id &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'color', 'items', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(playlistId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Quiz History
+      match /quizHistory/{quizId} {
+        allow get: if isValidId(userId) && isValidId(quizId) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(quizId) &&
+          isOwner(userId) &&
+          isValidUserQuizHistory(incoming()) &&
+          incoming().id == quizId &&
+          incoming().ownerUid == userId &&
+          incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(quizId) && (isOwner(userId) || isAdmin());
+      }
+
+      // Per-word SRS & marks (scales across thousands of books)
+      match /srs/{wordKey} {
+        allow get: if isValidId(userId) && isValidId(wordKey) && (isOwner(userId) || isAdmin());
+        allow list: if isOwner(userId) || isAdmin();
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(wordKey) &&
+          isOwner(userId) &&
+          isValidUserWordSrs(incoming()) &&
+          incoming().ownerUid == userId &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(wordKey) &&
+          (isOwner(userId) || isAdmin()) &&
+          isValidUserWordSrs(incoming()) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().bookId == existing().bookId &&
+          incoming().lessonId == existing().lessonId &&
+          incoming().wordId == existing().wordId &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'box', 'nextReview', 'correctCount', 'wrongCount', 'streak', 'heart', 'star', 'fire', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(wordKey) && (isOwner(userId) || isAdmin());
+      }
+
+      // Strictly private personal books (visible ONLY to the owner, never public or other users)
+      match /personalBooks/{bookId} {
+        allow get: if isValidId(userId) && isValidId(bookId) && isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(bookId) &&
+          isOwner(userId) &&
+          isValidPersonalBook(incoming()) &&
+          incoming().id == bookId &&
+          incoming().ownerUid == userId &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) && isValidId(bookId) &&
+          isOwner(userId) &&
+          isValidPersonalBook(incoming()) &&
+          incoming().id == existing().id &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().updatedAt == request.time;
+        allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(bookId) && isOwner(userId);
+
+        match /lessons/{lessonId} {
+          allow get: if isValidId(userId) && isValidId(bookId) && isValidId(lessonId) && isOwner(userId);
+          allow list: if isOwner(userId);
+          allow create: if isVerifiedUser() &&
+            isValidId(userId) && isValidId(bookId) && isValidId(lessonId) &&
+            isOwner(userId) &&
+            isValidPersonalLesson(incoming()) &&
+            incoming().id == lessonId &&
+            incoming().ownerUid == userId &&
+            incoming().bookId == bookId &&
+            incoming().updatedAt == request.time;
+          allow update: if isVerifiedUser() &&
+            isValidId(userId) && isValidId(bookId) && isValidId(lessonId) &&
+            isOwner(userId) &&
+            isValidPersonalLesson(incoming()) &&
+            incoming().id == existing().id &&
+            incoming().ownerUid == existing().ownerUid &&
+            incoming().bookId == existing().bookId &&
+            incoming().updatedAt == request.time;
+          allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(bookId) && isValidId(lessonId) && isOwner(userId);
+        }
+      }
+    }
+  }
+}

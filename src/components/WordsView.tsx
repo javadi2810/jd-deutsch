@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
@@ -20,9 +22,18 @@ import {
   ChevronUp,
   Shuffle,
   Headphones,
+  Folder,
+  FolderPlus,
+  CheckSquare,
+  Square as SquareOutline,
+  Sparkles,
+  Loader2,
+  Send,
+  CheckCircle2,
 } from 'lucide-react';
 import type {
   BookData,
+  CustomFolder,
   LessonData,
   SavedBookmarkItem,
   SentenceObj,
@@ -45,12 +56,16 @@ import { hasRichAnalysis } from '../lib/analyzer';
 interface WordsViewProps {
   book: BookData | null;
   lesson: LessonData | null;
+  folders?: CustomFolder[];
   settings?: UserSettings;
   onInspectWord: (word: WordItem, lesson: LessonData) => void;
   onToggleMark: (wordId: string, lessonId: string, mark: 'heart' | 'star' | 'fire') => void;
-  onAddWord: (word: Omit<WordItem, 'id' | 'srs' | 'status'>) => void;
+  onAddWord: (word: Omit<WordItem, 'id' | 'srs' | 'status'>, targetFolderId?: string) => void;
   onBookmark: (item: Omit<SavedBookmarkItem, 'key'>) => void;
+  onAddItemsToFolder?: (folderId: string, items: Array<Omit<SavedBookmarkItem, 'key'>>) => void;
+  onCreateFolder?: (name: string, color: string) => string;
   onAnalyze: (sentence: SentenceObj, sourceLabel?: string) => void;
+  onOpenCompleteLesson?: () => void;
 }
 
 type AutoPlayMode = 'word' | 'word-first-ex' | 'word-all-ex' | 'word-fa';
@@ -75,12 +90,16 @@ function artTopBorder(art?: string): string {
 export const WordsView: React.FC<WordsViewProps> = ({
   book,
   lesson,
+  folders = [],
   settings,
   onInspectWord,
   onToggleMark,
   onAddWord,
   onBookmark,
+  onAddItemsToFolder,
+  onCreateFolder,
   onAnalyze,
+  onOpenCompleteLesson,
 }) => {
   const showPlural = settings?.showPlural ?? true;
   const showIpa = settings?.showIpa ?? true;
@@ -90,11 +109,18 @@ export const WordsView: React.FC<WordsViewProps> = ({
   const [artFilter, setArtFilter] = useState<'all' | 'der' | 'die' | 'das' | 'none'>('all');
   const [stateFilter, setStateFilter] = useState<'all' | 'due' | 'mastered' | 'marked'>('all');
   const [catFilter, setCatFilter] = useState('all');
+  const [folderFilter, setFolderFilter] = useState('all');
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [showAdd, setShowAdd] = useState(false);
   const [expandedWordIds, setExpandedWordIds] = useState<Record<string, boolean>>({});
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [showAllExDefault, setShowAllExDefault] = useState(false);
+
+  // Bulk select mode for organizing words into personal folders
+  const [bulkMode, setBulkMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
+  const [bulkFolderId, setBulkFolderId] = useState<string>(folders[0]?.id || '');
+  const [bulkNewFolderName, setBulkNewFolderName] = useState('');
 
   // Add word form
   const [newArt, setNewArt] = useState('der');
@@ -104,6 +130,12 @@ export const WordsView: React.FC<WordsViewProps> = ({
   const [newCat, setNewCat] = useState('');
   const [newEx, setNewEx] = useState('');
   const [newExMean, setNewExMean] = useState('');
+  const [newTargetFolderId, setNewTargetFolderId] = useState('');
+  // AI Word Auto-Fill + Conversational Edit state
+  const [aiDraft, setAiDraft] = useState<Partial<WordItem> | null>(null);
+  const [aiWordBusy, setAiWordBusy] = useState(false);
+  const [aiWordError, setAiWordError] = useState<string | null>(null);
+  const [aiEditMsg, setAiEditMsg] = useState('');
 
   // Sequential Auto-Play Queue State
   const [playerOpen, setPlayerOpen] = useState(false);
@@ -137,6 +169,20 @@ export const WordsView: React.FC<WordsViewProps> = ({
     return Array.from(set);
   }, [words]);
 
+  const wordFoldersMap = useMemo(() => {
+    const map = new Map<string, CustomFolder[]>();
+    for (const f of folders) {
+      for (const it of f.items) {
+        if (it.type === 'word' && it.refId) {
+          const arr = map.get(it.refId) || [];
+          arr.push(f);
+          map.set(it.refId, arr);
+        }
+      }
+    }
+    return map;
+  }, [folders]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const now = Date.now();
@@ -144,6 +190,11 @@ export const WordsView: React.FC<WordsViewProps> = ({
       if (artFilter === 'none' && w.art && w.art !== '–') return false;
       if (artFilter !== 'all' && artFilter !== 'none' && w.art?.toLowerCase() !== artFilter) return false;
       if (catFilter !== 'all' && w.category !== catFilter) return false;
+      if (folderFilter === 'unassigned' && (wordFoldersMap.get(w.id)?.length || 0) > 0) return false;
+      if (folderFilter !== 'all' && folderFilter !== 'unassigned') {
+        const memberFolders = wordFoldersMap.get(w.id) || [];
+        if (!memberFolders.some((f) => f.id === folderFilter)) return false;
+      }
       if (stateFilter === 'due' && w.srs?.nextReview && w.srs.nextReview > now) return false;
       if (stateFilter === 'mastered' && w.status !== 'mastered') return false;
       if (stateFilter === 'marked' && !w.heart && !w.star && !w.fire) return false;
@@ -159,7 +210,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
         (w.tags || []).some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [words, query, artFilter, stateFilter, catFilter]);
+  }, [words, query, artFilter, stateFilter, catFilter, folderFilter, wordFoldersMap]);
 
   const playOrderRef = useRef<WordItem[]>([]);
   useEffect(() => {
@@ -315,33 +366,124 @@ export const WordsView: React.FC<WordsViewProps> = ({
     }
   };
 
+  const applyDraftToFields = (d: Partial<WordItem>) => {
+    if (d.art) setNewArt(String(d.art));
+    if (d.de) setNewDe(String(d.de));
+    if (d.plural) setNewPlural(String(d.plural));
+    if (d.fa) setNewFa(String(d.fa));
+    if (d.category) setNewCat(String(d.category));
+    if (d.ex) setNewEx(String(d.ex));
+    if (d.exMean) setNewExMean(String(d.exMean));
+  };
+
+  const runAiWordFill = async (editInstruction?: string) => {
+    const targetWord = newDe.trim() || String(aiDraft?.de || '').trim();
+    if (!targetWord) {
+      setAiWordError('اول یک لغت آلمانی (مثل Bahnhof یا abbiegen) بنویس.');
+      return;
+    }
+    setAiWordBusy(true);
+    setAiWordError(null);
+    try {
+      const res = await fetch('/api/ai-word-fill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          germanWord: targetWord,
+          level: book?.level || 'A1.2',
+          lessonTitle: lesson?.title || 'Lektion 1',
+          lessonGrammar: (lesson?.grammar || []).map((g) => ({ id: g.id, title: g.title })),
+          exampleCount: settings?.aiExampleCount || 2,
+          aiStyle: settings?.aiStyle || 'beginner',
+          existingDraft: editInstruction && aiDraft ? aiDraft : undefined,
+          editInstruction: editInstruction?.trim() || undefined,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        draft?: Partial<WordItem>;
+        error?: string;
+      } | null;
+      if (!res.ok || !data?.draft) {
+        throw new Error(data?.error || 'تولید خودکار اطلاعات لغت انجام نشد.');
+      }
+      setAiDraft(data.draft);
+      applyDraftToFields(data.draft);
+      if (editInstruction) setAiEditMsg('');
+    } catch (err) {
+      setAiWordError(err instanceof Error ? err.message : 'خطا در ارتباط با هوش مصنوعی.');
+    } finally {
+      setAiWordBusy(false);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newDe.trim() || !newFa.trim()) return;
-    onAddWord({
-      art: newArt || '–',
-      de: newDe.trim(),
-      plural: newPlural.trim() || '–',
-      fa: newFa.trim(),
-      category: newCat.trim() || undefined,
-      ex: newEx.trim() || undefined,
-      exMean: newExMean.trim() || undefined,
-    });
+    const baseDraft = aiDraft || {};
+    onAddWord(
+      {
+        ...baseDraft,
+        art: newArt || baseDraft.art || '–',
+        de: newDe.trim(),
+        plural: newPlural.trim() || baseDraft.plural || '–',
+        fa: newFa.trim(),
+        category: newCat.trim() || baseDraft.category || undefined,
+        ex: newEx.trim() || baseDraft.ex || undefined,
+        exMean: newExMean.trim() || baseDraft.exMean || undefined,
+      },
+      newTargetFolderId || undefined
+    );
     setNewDe('');
     setNewPlural('');
     setNewFa('');
     setNewCat('');
     setNewEx('');
     setNewExMean('');
+    setNewTargetFolderId('');
+    setAiDraft(null);
+    setAiEditMsg('');
+    setAiWordError(null);
     setShowAdd(false);
+  };
+
+  const selectedWords = filtered.filter((w) => selectedIds[w.id]);
+
+  const toBookmarkItems = (list: WordItem[]): Array<Omit<SavedBookmarkItem, 'key'>> =>
+    list.map((w) => ({
+      type: 'word' as const,
+      refId: w.id,
+      bookId: book?.id || '',
+      lessonId: lesson?.id || '',
+      lessonTitle: lesson?.title || '',
+      source: 'لغت',
+      de: w.de,
+      fa: w.fa,
+      art: w.art,
+      plural: w.plural,
+      ex: w.ex,
+      exMean: w.exMean,
+    }));
+
+  const handleBulkAssign = () => {
+    if (!onAddItemsToFolder || selectedWords.length === 0) return;
+    let targetId = bulkFolderId;
+    if (bulkNewFolderName.trim() && onCreateFolder) {
+      targetId = onCreateFolder(bulkNewFolderName.trim(), '#6366f1');
+      setBulkNewFolderName('');
+      setBulkFolderId(targetId);
+    }
+    if (!targetId) return;
+    onAddItemsToFolder(targetId, toBookmarkItems(selectedWords));
+    setSelectedIds({});
+    setBulkMode(false);
   };
 
   if (!lesson) return null;
 
   return (
-    <div className={`space-y-5 ${playerOpen ? 'pb-28' : ''}`}>
+    <div className={`space-y-3 sm:space-y-5 ${playerOpen ? 'pb-28' : ''}`}>
       {/* Header & Filter Bar */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-5 space-y-4">
+      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-5 space-y-3 sm:space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-[20px] font-extrabold text-slate-900 dark:text-white">
@@ -418,6 +560,36 @@ export const WordsView: React.FC<WordsViewProps> = ({
               </button>
             </div>
 
+            {onAddItemsToFolder && (
+              <button
+                type="button"
+                onClick={() => {
+                  setBulkMode((v) => !v);
+                  setSelectedIds({});
+                }}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
+                  bulkMode
+                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                    : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                <FolderPlus className="w-4 h-4" />
+                {bulkMode ? 'خروج از پوشه‌بندی' : 'پوشه‌بندی گروهی'}
+              </button>
+            )}
+
+            {onOpenCompleteLesson && (
+              <button
+                type="button"
+                onClick={onOpenCompleteLesson}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-bold bg-gradient-to-l from-violet-600 to-indigo-600 hover:opacity-95 text-white transition-opacity whitespace-nowrap cursor-pointer"
+                title="ساخت داستان، مکالمه، چت، نامه، تمرین و آزمون مطابق قالب JSON درس 13/2"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                ساخت و تکمیل کتاب / درس
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setShowAdd((v) => !v)}
@@ -429,12 +601,37 @@ export const WordsView: React.FC<WordsViewProps> = ({
           </div>
         </div>
 
-        {/* Add form */}
+        {/* Add form with AI Auto-Fill + Preview + Conversational Edit */}
         {showAdd && (
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-4 space-y-3"
+            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-3 sm:p-4 space-y-3"
           >
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800/70">
+              <p className="text-[12.5px] font-bold text-slate-700 dark:text-slate-200">
+                فقط لغت آلمانی را بنویس و بگذار هوش مصنوعی مطابق دقیق قالب JSON پر کند:
+              </p>
+              <button
+                type="button"
+                disabled={aiWordBusy || !newDe.trim()}
+                onClick={() => void runAiWordFill()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold bg-gradient-to-l from-violet-600 to-indigo-600 text-white hover:opacity-95 disabled:opacity-45 cursor-pointer"
+              >
+                {aiWordBusy ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="w-3.5 h-3.5" />
+                )}
+                {aiWordBusy ? 'در حال پر کردن...' : 'پر کردن با هوش مصنوعی'}
+              </button>
+            </div>
+
+            {aiWordError && (
+              <p className="text-[12px] text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded-xl px-3 py-2">
+                {aiWordError}
+              </p>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
               <select
                 value={newArt}
@@ -444,6 +641,13 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 <option value="der">der</option>
                 <option value="die">die</option>
                 <option value="das">das</option>
+                <option value="verb">verb</option>
+                <option value="adj">adj</option>
+                <option value="adv">adv</option>
+                <option value="prep">prep</option>
+                <option value="conj">conj</option>
+                <option value="pron">pron</option>
+                <option value="expr">expr</option>
                 <option value="–">بدون آرتیکل</option>
               </select>
               <input
@@ -451,7 +655,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 dir="ltr"
                 value={newDe}
                 onChange={(e) => setNewDe(e.target.value)}
-                placeholder="لغت آلمانی (مثل Bahnhof)"
+                placeholder="لغت آلمانی (مثل Bahnhof یا abbiegen)"
                 className="sm:col-span-2 px-3 py-2.5 rounded-xl text-[13px] font-de border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
                 required
               />
@@ -498,22 +702,192 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 className="px-3 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
               />
             </div>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowAdd(false)}
-                className="px-3 py-1.5 rounded-xl text-[13px] text-slate-600 dark:text-slate-300"
-              >
-                انصراف
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-1.5 rounded-xl text-[13px] font-bold bg-indigo-600 text-white hover:bg-indigo-500"
-              >
-                ذخیره لغت
-              </button>
+
+            {/* AI Rich JSON Preview + Conversational Edit Loop */}
+            {aiDraft && (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/6 dark:bg-emerald-500/10 p-3 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <p className="text-[12.5px] font-extrabold text-emerald-800 dark:text-emerald-200 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    پیش‌نمایش کامل JSON تولیدشده (آماده بررسی یا ویرایش)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setAiDraft(null)}
+                    className="text-[11px] text-slate-500 hover:text-rose-500 cursor-pointer"
+                  >
+                    حذف پیش‌نویس
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12px] text-slate-700 dark:text-slate-200">
+                  {aiDraft.ipa && (
+                    <div className="rounded-lg bg-white/80 dark:bg-[#131a30] px-2.5 py-1.5">
+                      <b>تلفظ IPA:</b> <span dir="ltr" className="font-mono-num">{aiDraft.ipa}</span>
+                    </div>
+                  )}
+                  {aiDraft.difficulty && (
+                    <div className="rounded-lg bg-white/80 dark:bg-[#131a30] px-2.5 py-1.5">
+                      <b>سطح:</b> {aiDraft.difficulty}
+                    </div>
+                  )}
+                  {aiDraft.note && (
+                    <div className="sm:col-span-2 rounded-lg bg-white/80 dark:bg-[#131a30] px-2.5 py-1.5">
+                      <b>نکته کاربردی:</b> {aiDraft.note}
+                    </div>
+                  )}
+                  {Array.isArray(aiDraft.contextExamples) && aiDraft.contextExamples.length > 0 && (
+                    <div className="sm:col-span-2 rounded-lg bg-white/80 dark:bg-[#131a30] px-2.5 py-1.5 space-y-1">
+                      <b>مثال‌های کاربردی ({aiDraft.contextExamples.length}):</b>
+                      {aiDraft.contextExamples.map((cx, idx) => (
+                        <p key={idx} className="text-[11.5px]">
+                          <span dir="ltr" className="font-de font-semibold">{cx.de}</span> — {cx.fa}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                  {Array.isArray(aiDraft.extraExamples) && aiDraft.extraExamples.length > 0 && (
+                    <div className="sm:col-span-2 rounded-lg bg-white/80 dark:bg-[#131a30] px-2.5 py-1.5 space-y-1">
+                      <b>مثال‌های بیشتر ({aiDraft.extraExamples.length}):</b>
+                      {aiDraft.extraExamples.map((cx, idx) => (
+                        <p key={idx} className="text-[11.5px]">
+                          <span dir="ltr" className="font-de font-semibold">{cx.de}</span> — {cx.fa}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                  {Array.isArray(aiDraft.commonMistakes) && aiDraft.commonMistakes.length > 0 && (
+                    <div className="sm:col-span-2 rounded-lg bg-amber-500/10 px-2.5 py-1.5 space-y-0.5 text-amber-800 dark:text-amber-200">
+                      <b>اشتباهات رایج:</b>
+                      {aiDraft.commonMistakes.map((cm, idx) => (
+                        <p key={idx} className="text-[11.5px]">{cm}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Ask AI to refine/edit */}
+                <div className="flex flex-col sm:flex-row gap-2 pt-1.5 border-t border-emerald-500/20">
+                  <input
+                    type="text"
+                    value={aiEditMsg}
+                    onChange={(e) => setAiEditMsg(e.target.value)}
+                    placeholder="اگر راضی نیستی بنویس چی رو عوض کنه (مثلاً: مثالش رو ساده‌تر کن / معنی روزمره‌تر بنویس)..."
+                    className="flex-1 px-3 py-2 rounded-xl text-[12px] border border-emerald-500/30 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
+                  />
+                  <button
+                    type="button"
+                    disabled={aiWordBusy || !aiEditMsg.trim()}
+                    onClick={() => void runAiWordFill(aiEditMsg)}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-45 cursor-pointer shrink-0"
+                  >
+                    {aiWordBusy ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Send className="w-3.5 h-3.5" />
+                    )}
+                    ویرایش با AI
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {folders.length > 0 ? (
+                <select
+                  value={newTargetFolderId}
+                  onChange={(e) => setNewTargetFolderId(e.target.value)}
+                  className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-800 dark:text-slate-200"
+                >
+                  <option value="">بدون قرار دادن در پوشه شخصی</option>
+                  {folders.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      ذخیره در پوشه: {f.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span />
+              )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAdd(false)}
+                  className="px-3 py-1.5 rounded-xl text-[13px] text-slate-600 dark:text-slate-300 cursor-pointer"
+                >
+                  انصراف
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-xl text-[13px] font-bold bg-indigo-600 text-white hover:bg-indigo-500 cursor-pointer"
+                >
+                  {aiDraft ? 'تأیید و ذخیره کامل لغت' : 'ذخیره لغت'}
+                </button>
+              </div>
             </div>
           </form>
+        )}
+
+        {/* Bulk Assign Toolbar */}
+        {bulkMode && onAddItemsToFolder && (
+          <div className="rounded-2xl border border-indigo-500/35 bg-indigo-500/8 dark:bg-indigo-500/12 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex items-center gap-3 flex-wrap">
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedWords.length === filtered.length) {
+                    setSelectedIds({});
+                  } else {
+                    const next: Record<string, boolean> = {};
+                    for (const w of filtered) next[w.id] = true;
+                    setSelectedIds(next);
+                  }
+                }}
+                className="text-[12.5px] font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+              >
+                {selectedWords.length === filtered.length && filtered.length > 0
+                  ? 'لغو انتخاب همه'
+                  : `انتخاب همه (${filtered.length})`}
+              </button>
+              <span className="text-[12.5px] text-slate-700 dark:text-slate-200 tabular-nums">
+                {selectedWords.length} لغت انتخاب شده
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {folders.length > 0 && (
+                <select
+                  value={bulkFolderId}
+                  onChange={(e) => setBulkFolderId(e.target.value)}
+                  className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-800 dark:text-slate-100"
+                >
+                  {folders.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {onCreateFolder && (
+                <input
+                  type="text"
+                  value={bulkNewFolderName}
+                  onChange={(e) => setBulkNewFolderName(e.target.value)}
+                  placeholder="یا نام پوشه جدید..."
+                  className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
+                />
+              )}
+              <button
+                type="button"
+                disabled={selectedWords.length === 0 || (!bulkFolderId && !bulkNewFolderName.trim())}
+                onClick={handleBulkAssign}
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-45 cursor-pointer"
+              >
+                <FolderPlus className="w-3.5 h-3.5" />
+                قرار دادن در پوشه
+              </button>
+            </div>
+          </div>
         )}
 
         {/* Search & Filters */}
@@ -582,6 +956,22 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 ))}
               </select>
             )}
+
+            {folders.length > 0 && (
+              <select
+                value={folderFilter}
+                onChange={(e) => setFolderFilter(e.target.value)}
+                className="px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[190px]"
+              >
+                <option value="all">همه پوشه‌های شخصی</option>
+                <option value="unassigned">بدون پوشه شخصی</option>
+                {folders.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    📁 {f.name}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </div>
       </div>
@@ -601,6 +991,8 @@ export const WordsView: React.FC<WordsViewProps> = ({
             const isExpanded = showAllExDefault || Boolean(expandedWordIds[w.id]);
             const visibleExamples = isExpanded ? examples : examples.slice(0, 2);
             const isCurrentSpeaking = currentPlayingWord?.id === w.id;
+            const assignedFolders = wordFoldersMap.get(w.id) || [];
+            const isSelected = Boolean(selectedIds[w.id]);
 
             return (
               <div
@@ -608,11 +1000,19 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 ref={(el) => {
                   cardRefs.current[w.id] = el;
                 }}
-                onClick={() => onInspectWord(w, lesson)}
+                onClick={() => {
+                  if (bulkMode) {
+                    setSelectedIds((prev) => ({ ...prev, [w.id]: !prev[w.id] }));
+                  } else {
+                    onInspectWord(w, lesson);
+                  }
+                }}
                 className={`card-lift rounded-2xl border border-t-[3px] ${artTopBorder(w.art)} bg-white dark:bg-[#131a30] p-5 flex flex-col justify-between gap-4 cursor-pointer transition-all ${
-                  isCurrentSpeaking
-                    ? 'border-emerald-500 ring-2 ring-emerald-500/35 shadow-lg shadow-emerald-950/25'
-                    : 'border-slate-200 dark:border-slate-800/85 hover:border-indigo-400/45 dark:hover:border-indigo-400/40'
+                  isSelected
+                    ? 'border-indigo-500 ring-2 ring-indigo-500/35'
+                    : isCurrentSpeaking
+                      ? 'border-emerald-500 ring-2 ring-emerald-500/35 shadow-lg shadow-emerald-950/25'
+                      : 'border-slate-200 dark:border-slate-800/85 hover:border-indigo-400/45 dark:hover:border-indigo-400/40'
                 }`}
               >
                 <div className="space-y-3">
@@ -620,6 +1020,15 @@ export const WordsView: React.FC<WordsViewProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 space-y-1.5" dir="ltr">
                       <div className="flex items-center gap-2 flex-wrap">
+                        {bulkMode && (
+                          <span className="text-indigo-600 dark:text-indigo-400 shrink-0">
+                            {isSelected ? (
+                              <CheckSquare className="w-4.5 h-4.5" />
+                            ) : (
+                              <SquareOutline className="w-4.5 h-4.5" />
+                            )}
+                          </span>
+                        )}
                         {w.art && w.art !== '–' && (
                           <span className={`font-de text-[12px] font-bold px-2 py-0.5 rounded-md ${articleSoftBgClass(w.art)}`}>
                             {w.art}
@@ -629,6 +1038,20 @@ export const WordsView: React.FC<WordsViewProps> = ({
                           {w.de}
                         </h3>
                       </div>
+
+                      {assignedFolders.length > 0 && (
+                        <div className="flex items-center gap-1 flex-wrap" dir="rtl">
+                          {assignedFolders.slice(0, 3).map((af) => (
+                            <span
+                              key={af.id}
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10.5px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                            >
+                              <Folder className="w-2.5 h-2.5 shrink-0" style={{ color: af.color }} />
+                              {af.name}
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       {showPlural && (() => {
                         const pluralText = formatPluralDisplay(w.plural);

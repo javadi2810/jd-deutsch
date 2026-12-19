@@ -64,6 +64,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   defaultDelayMs: 1200,
   dailyGoal: 20,
   defaultCardDirection: 'de-fa',
+  aiStyle: 'beginner',
+  aiAutoAnalyzeSentences: false,
+  aiExampleCount: 2,
 };
 
 export function ensureSrs(word: WordItem): SrsState {

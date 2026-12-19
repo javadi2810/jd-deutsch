@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+'use client';
+
+import React, { useMemo, useState } from 'react';
 import {
   FolderPlus,
   Folder,
@@ -15,18 +17,29 @@ import {
   Check,
   X,
   Download,
+  Search,
+  Plus,
 } from 'lucide-react';
-import type { BookData, CustomFolder, LessonData, SentenceObj, WordItem } from '../types';
+import type {
+  BookData,
+  CustomFolder,
+  LessonData,
+  SavedBookmarkItem,
+  SentenceObj,
+  WordItem,
+} from '../types';
 import { formatPluralDisplay, speakGerman } from '../lib/audio';
+import { DeleteFolderModal } from './DeleteFolderModal';
 
 interface SavedFoldersViewProps {
   book?: BookData | null;
   lesson: LessonData | null;
   folders: CustomFolder[];
-  onCreateFolder: (name: string, color: string) => void;
+  onCreateFolder: (name: string, color: string) => string;
   onUpdateFolder?: (folderId: string, name: string, color: string) => void;
-  onDeleteFolder: (folderId: string) => void;
+  onDeleteFolder: (folderId: string, deleteWordsToo?: boolean) => void;
   onRemoveItem: (folderId: string, key: string) => void;
+  onAddItemsToFolder?: (folderId: string, items: Array<Omit<SavedBookmarkItem, 'key'>>) => void;
   onPracticeFolder: (folderId: string) => void;
   onInspectWord: (word: WordItem, lesson: LessonData) => void;
   onAnalyze: (sentence: SentenceObj, sourceLabel?: string) => void;
@@ -42,6 +55,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
   onUpdateFolder,
   onDeleteFolder,
   onRemoveItem,
+  onAddItemsToFolder,
   onPracticeFolder,
   onInspectWord,
   onAnalyze,
@@ -54,21 +68,59 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
   const [editColor, setEditColor] = useState(FOLDER_COLORS[0]);
   const [favScope, setFavScope] = useState<'lesson' | 'book'>('book');
   const [favFilter, setFavFilter] = useState<'all' | 'heart' | 'star' | 'fire'>('all');
+  const [itemSearch, setItemSearch] = useState('');
+  const [itemTypeFilter, setItemTypeFilter] = useState<'all' | 'word' | 'sentence'>('all');
+  const [folderToDelete, setFolderToDelete] = useState<CustomFolder | null>(null);
+  const [showLessonPicker, setShowLessonPicker] = useState(false);
+  const [pickerSearch, setPickerSearch] = useState('');
 
-  const markedEntries = (
-    favScope === 'book' && book
-      ? book.lessons.flatMap((l) => (l.words || []).map((w) => ({ word: w, lesson: l })))
-      : (lesson?.words || []).map((w) => ({ word: w, lesson: lesson! }))
-  ).filter(({ word: w }) => {
-    if (favFilter === 'heart') return Boolean(w.heart);
-    if (favFilter === 'star') return Boolean(w.star);
-    if (favFilter === 'fire') return Boolean(w.fire);
-    return Boolean(w.heart || w.star || w.fire);
-  });
+  const markedEntries = useMemo(() => {
+    const source =
+      favScope === 'book' && book
+        ? book.lessons.flatMap((l) => (l.words || []).map((w) => ({ word: w, lesson: l })))
+        : lesson
+          ? (lesson.words || []).map((w) => ({ word: w, lesson }))
+          : [];
+    return source.filter(({ word: w }) => {
+      if (favFilter === 'heart') return Boolean(w.heart);
+      if (favFilter === 'star') return Boolean(w.star);
+      if (favFilter === 'fire') return Boolean(w.fire);
+      return Boolean(w.heart || w.star || w.fire);
+    });
+  }, [favScope, favFilter, book, lesson]);
+
   const markedWords = markedEntries.map((x) => x.word);
   const activeFolder = folders.find((f) => f.id === activeFolderId) || null;
   const videos = Array.isArray(lesson?.videos) ? lesson.videos : [];
   const audioCols = Array.isArray(lesson?.audioCollections) ? lesson.audioCollections : [];
+
+  const filteredFolderItems = useMemo(() => {
+    if (!activeFolder) return [];
+    const q = itemSearch.trim().toLowerCase();
+    return activeFolder.items.filter((it) => {
+      if (itemTypeFilter === 'word' && it.type !== 'word') return false;
+      if (itemTypeFilter === 'sentence' && it.type === 'word') return false;
+      if (!q) return true;
+      return (
+        it.de.toLowerCase().includes(q) ||
+        it.fa.toLowerCase().includes(q) ||
+        (it.lessonTitle || '').toLowerCase().includes(q)
+      );
+    });
+  }, [activeFolder, itemSearch, itemTypeFilter]);
+
+  const lessonWordCandidates = useMemo(() => {
+    if (!lesson || !activeFolder) return [];
+    const existingKeys = new Set(activeFolder.items.map((x) => x.key));
+    const q = pickerSearch.trim().toLowerCase();
+    return (lesson.words || [])
+      .filter((w) => !existingKeys.has(`word:${w.id}`))
+      .filter((w) => {
+        if (!q) return true;
+        return w.de.toLowerCase().includes(q) || w.fa.toLowerCase().includes(q);
+      })
+      .slice(0, 60);
+  }, [lesson, activeFolder, pickerSearch]);
 
   const exportJson = (data: unknown, filename: string) => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -82,9 +134,12 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
-    onCreateFolder(name.trim(), color);
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const newId = onCreateFolder(trimmed, color);
     setName('');
+    setActiveFolderId(newId);
+    setEditingFolder(false);
   };
 
   const startEditFolder = (f: CustomFolder) => {
@@ -101,14 +156,14 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-3.5 sm:space-y-6">
+      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-3.5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-[19px] font-bold text-slate-900 dark:text-slate-100">
-            پوشه‌های ذخیره و رسانه
+          <h1 className="text-[20px] font-extrabold text-slate-900 dark:text-slate-100">
+            پوشه‌های شخصی و دسته‌بندی لغات
           </h1>
           <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-            {folders.length} پوشه · {markedWords.length} لغت نشان‌دار در درس فعلی
+            {folders.length} پوشه · {folders.reduce((s, f) => s + f.items.length, 0)} مورد ذخیره‌شده · {markedWords.length} لغت نشان‌دار
           </p>
         </div>
 
@@ -117,8 +172,8 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="نام پوشه جدید..."
-            className="px-3 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100"
+            placeholder="نام پوشه جدید (مثل لغات سفر)..."
+            className="px-3.5 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
           />
           <div className="flex items-center gap-1">
             {FOLDER_COLORS.map((c) => (
@@ -126,7 +181,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 key={c}
                 type="button"
                 onClick={() => setColor(c)}
-                className={`w-6 h-6 rounded-full border-2 transition-transform ${
+                className={`w-6 h-6 rounded-full border-2 transition-transform cursor-pointer ${
                   color === c ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'
                 }`}
                 style={{ backgroundColor: c }}
@@ -136,10 +191,11 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
           </div>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-semibold bg-[#2B4C7E] text-white dark:bg-[#6BA3FF] dark:text-slate-950 whitespace-nowrap"
+            disabled={!name.trim()}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap cursor-pointer disabled:opacity-45"
           >
             <FolderPlus className="w-4 h-4" />
-            ایجاد
+            ایجاد پوشه
           </button>
         </form>
       </div>
@@ -149,61 +205,70 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
         <aside className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] overflow-hidden divide-y divide-slate-100 dark:divide-[#232C3F]/70">
           <button
             type="button"
-            onClick={() => setActiveFolderId('marked')}
-            className={`w-full px-4 py-3.5 text-right flex items-center justify-between gap-2 transition-colors ${
+            onClick={() => {
+              setActiveFolderId('marked');
+              setEditingFolder(false);
+              setShowLessonPicker(false);
+            }}
+            className={`w-full px-4 py-3.5 text-right flex items-center justify-between gap-2 transition-colors cursor-pointer ${
               activeFolderId === 'marked'
-                ? 'bg-[#2B4C7E]/[0.08] dark:bg-[#6BA3FF]/15'
+                ? 'bg-indigo-500/10 dark:bg-indigo-500/15'
                 : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
             }`}
           >
             <span className="flex items-center gap-2.5 text-[14px] font-semibold text-slate-900 dark:text-slate-100">
               <Heart className="w-4 h-4 text-rose-500" />
-              نشان‌دارهای درس
+              نشان‌دارها ({favScope === 'book' ? 'کل کتاب' : 'درس فعلی'})
             </span>
             <span className="font-mono-num text-[12px] text-slate-500">{markedWords.length}</span>
           </button>
 
-          {folders.map((f) => (
-            <div
-              key={f.id}
-              className={`flex items-center justify-between gap-2 px-4 py-3.5 transition-colors ${
-                activeFolderId === f.id
-                  ? 'bg-[#2B4C7E]/[0.08] dark:bg-[#6BA3FF]/15'
-                  : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveFolderId(f.id)}
-                className="flex-1 min-w-0 text-right flex items-center gap-2.5"
+          {folders.length === 0 ? (
+            <p className="px-4 py-6 text-[13px] text-slate-500 text-center">
+              هنوز پوشه‌ای نساخته‌اید. از فرم بالا اولین پوشه شخصی خود را بسازید.
+            </p>
+          ) : (
+            folders.map((f) => (
+              <div
+                key={f.id}
+                className={`flex items-center justify-between gap-2 px-4 py-3.5 transition-colors ${
+                  activeFolderId === f.id
+                    ? 'bg-indigo-500/10 dark:bg-indigo-500/15'
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                }`}
               >
-                <Folder className="w-4 h-4 shrink-0" style={{ color: f.color }} />
-                <span className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 truncate">
-                  {f.name}
-                </span>
-              </button>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="font-mono-num text-[12px] text-slate-500">{f.items.length}</span>
-                {folders.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveFolderId(f.id);
+                    setEditingFolder(false);
+                    setShowLessonPicker(false);
+                  }}
+                  className="flex-1 min-w-0 text-right flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Folder className="w-4 h-4 shrink-0" style={{ color: f.color }} />
+                  <span className="text-[14px] font-semibold text-slate-900 dark:text-slate-100 truncate">
+                    {f.name}
+                  </span>
+                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono-num text-[12px] text-slate-500">{f.items.length}</span>
                   <button
                     type="button"
-                    onClick={() => {
-                      onDeleteFolder(f.id);
-                      if (activeFolderId === f.id) setActiveFolderId('marked');
-                    }}
-                    className="p-1 text-slate-400 hover:text-rose-600"
+                    onClick={() => setFolderToDelete(f)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 cursor-pointer"
                     title="حذف پوشه"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
-                )}
+                </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
         </aside>
 
-        <section className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-5 space-y-4">
-          {activeFolderId === 'marked' ? (
+        <section className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-3.5 sm:p-5 space-y-3 sm:space-y-4">
+          {activeFolderId === 'marked' || !activeFolder ? (
             <>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-[16px] font-bold text-slate-900 dark:text-slate-100">
@@ -211,8 +276,24 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 </h2>
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] p-0.5 text-[12px]">
-                    <button type="button" onClick={() => setFavScope('lesson')} className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${favScope === 'lesson' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}>درس فعلی</button>
-                    <button type="button" onClick={() => setFavScope('book')} className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${favScope === 'book' ? 'bg-indigo-600 text-white' : 'text-slate-500'}`}>کل کتاب</button>
+                    <button
+                      type="button"
+                      onClick={() => setFavScope('lesson')}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                        favScope === 'lesson' ? 'bg-indigo-600 text-white' : 'text-slate-500'
+                      }`}
+                    >
+                      درس فعلی
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFavScope('book')}
+                      className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                        favScope === 'book' ? 'bg-indigo-600 text-white' : 'text-slate-500'
+                      }`}
+                    >
+                      کل کتاب
+                    </button>
                   </div>
                   <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] p-0.5 text-[12px]">
                     {([
@@ -225,7 +306,9 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                         key={p.id}
                         type="button"
                         onClick={() => setFavFilter(p.id)}
-                        className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${favFilter === p.id ? 'bg-white dark:bg-indigo-500/25 shadow-xs' : 'text-slate-500'}`}
+                        className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                          favFilter === p.id ? 'bg-white dark:bg-indigo-500/25 shadow-xs' : 'text-slate-500'
+                        }`}
                       >
                         {p.label}
                       </button>
@@ -257,10 +340,15 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                         onClick={() => onInspectWord(w, wl)}
                         className="text-right min-w-0 flex-1 cursor-pointer"
                       >
-                        <p dir="ltr" className="font-de text-[15px] font-bold text-slate-900 dark:text-slate-50 text-right">
+                        <p
+                          dir="ltr"
+                          className="font-de text-[15px] font-bold text-slate-900 dark:text-slate-50 text-right"
+                        >
                           {w.art && w.art !== '–' ? `${w.art} ${w.de}` : w.de}
                         </p>
-                        <p className="text-[13px] text-slate-600 dark:text-slate-300 mt-0.5">{w.fa} · <span className="text-[11px] text-slate-400">{wl.title}</span></p>
+                        <p className="text-[13px] text-slate-600 dark:text-slate-300 mt-0.5">
+                          {w.fa} · <span className="text-[11px] text-slate-400">{wl.title}</span>
+                        </p>
                       </button>
                       <div className="flex items-center gap-1.5 shrink-0">
                         {w.heart && <Heart className="w-3.5 h-3.5 text-rose-500" fill="currentColor" />}
@@ -268,7 +356,9 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                         {w.fire && <Flame className="w-3.5 h-3.5 text-orange-500" fill="currentColor" />}
                         <button
                           type="button"
-                          onClick={() => speakGerman(w.art && w.art !== '–' ? `${w.art} ${w.de}` : w.de, w.audioUrl)}
+                          onClick={() =>
+                            speakGerman(w.art && w.art !== '–' ? `${w.art} ${w.de}` : w.de, w.audioUrl)
+                          }
                           className="p-1.5 text-slate-500 hover:text-indigo-500 cursor-pointer"
                         >
                           <Volume2 className="w-4 h-4" />
@@ -279,7 +369,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 </div>
               )}
             </>
-          ) : activeFolder ? (
+          ) : (
             <>
               {editingFolder ? (
                 <form
@@ -325,12 +415,15 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                   </button>
                 </form>
               ) : (
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <Folder className="w-5 h-5 shrink-0" style={{ color: activeFolder.color }} />
-                    <h2 className="text-[16px] font-bold text-slate-900 dark:text-slate-100 truncate">
+                    <h2 className="text-[17px] font-bold text-slate-900 dark:text-slate-100 truncate">
                       {activeFolder.name}
                     </h2>
+                    <span className="font-mono-num text-[12px] text-slate-400">
+                      ({activeFolder.items.length})
+                    </span>
                     {onUpdateFolder && (
                       <button
                         type="button"
@@ -342,26 +435,153 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                       </button>
                     )}
                   </div>
-                  {activeFolder.items.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {lesson && onAddItemsToFolder && (
+                      <button
+                        type="button"
+                        onClick={() => setShowLessonPicker((v) => !v)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        افزودن از لغات درس
+                      </button>
+                    )}
+                    {activeFolder.items.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => onPracticeFolder(activeFolder.id)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                      >
+                        <Layers className="w-3.5 h-3.5" />
+                        تمرین در فلش‌کارت
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => onPracticeFolder(activeFolder.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
+                      onClick={() => setFolderToDelete(activeFolder)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[12.5px] font-semibold border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                     >
-                      <Layers className="w-3.5 h-3.5" />
-                      تمرین در فلش‌کارت
+                      <Trash2 className="w-3.5 h-3.5" />
+                      حذف پوشه
                     </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Quick Picker to add words from current lesson */}
+              {showLessonPicker && lesson && book && onAddItemsToFolder && (
+                <div className="rounded-2xl border border-indigo-500/25 bg-slate-50 dark:bg-[#0d1224] p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100">
+                      انتخاب لغات از درس «{lesson.title}»
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowLessonPicker(false)}
+                      className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={pickerSearch}
+                      onChange={(e) => setPickerSearch(e.target.value)}
+                      placeholder="جستجوی لغت برای افزودن..."
+                      className="w-full pr-9 pl-3 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  {lessonWordCandidates.length === 0 ? (
+                    <p className="text-[12.5px] text-slate-500 text-center py-3">
+                      همه لغات این درس در این پوشه قرار دارند یا نتیجه‌ای پیدا نشد.
+                    </p>
+                  ) : (
+                    <div className="max-h-56 overflow-y-auto divide-y divide-slate-200/70 dark:divide-slate-800">
+                      {lessonWordCandidates.map((w) => (
+                        <div key={w.id} className="py-2 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p dir="ltr" className="font-de text-[13.5px] font-bold text-slate-900 dark:text-white text-right truncate">
+                              {w.art && w.art !== '–' ? `${w.art} ${w.de}` : w.de}
+                            </p>
+                            <p className="text-[12px] text-slate-500 truncate">{w.fa}</p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onAddItemsToFolder(activeFolder.id, [
+                                {
+                                  type: 'word',
+                                  refId: w.id,
+                                  bookId: book.id,
+                                  lessonId: lesson.id,
+                                  lessonTitle: lesson.title,
+                                  source: 'لغت',
+                                  de: w.de,
+                                  fa: w.fa,
+                                  art: w.art,
+                                  plural: w.plural,
+                                  ex: w.ex,
+                                  exMean: w.exMean,
+                                },
+                              ])
+                            }
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11.5px] font-bold bg-indigo-600 text-white hover:bg-indigo-500 cursor-pointer shrink-0"
+                          >
+                            <Plus className="w-3 h-3" />
+                            افزودن
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   )}
                 </div>
               )}
 
-              {activeFolder.items.length === 0 ? (
+              {/* Search & Type Filter inside folder */}
+              {activeFolder.items.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="relative flex-1 min-w-[180px]">
+                    <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={itemSearch}
+                      onChange={(e) => setItemSearch(e.target.value)}
+                      placeholder="جستجو در محتوای پوشه..."
+                      className="w-full pr-9 pl-3 py-1.5 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
+                    />
+                  </div>
+                  <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] p-0.5 text-[12px]">
+                    {([
+                      { id: 'all', label: 'همه' },
+                      { id: 'word', label: 'لغات' },
+                      { id: 'sentence', label: 'جملات' },
+                    ] as const).map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setItemTypeFilter(t.id)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
+                          itemTypeFilter === t.id ? 'bg-indigo-600 text-white' : 'text-slate-500'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {filteredFolderItems.length === 0 ? (
                 <p className="text-[13.5px] text-slate-500 dark:text-slate-400 py-8 text-center">
-                  این پوشه خالی است. از کنار هر لغت یا جمله روی دکمه ذخیره بزنید.
+                  {activeFolder.items.length === 0
+                    ? 'این پوشه خالی است. از بخش لغات درس یا دکمه «افزودن از لغات درس» موارد دلخواهتان را قرار دهید.'
+                    : 'موردی با این فیلتر یافت نشد.'}
                 </p>
               ) : (
                 <div className="divide-y divide-slate-100 dark:divide-[#232C3F]/70">
-                  {activeFolder.items.map((it) => {
+                  {filteredFolderItems.map((it) => {
                     const pluralText = formatPluralDisplay(it.plural);
                     return (
                       <div key={it.key} className="py-3 flex items-start justify-between gap-3">
@@ -371,7 +591,10 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                               {it.art && it.art !== '–' ? `${it.art} ${it.de}` : it.de}
                             </p>
                             {pluralText && (
-                              <span dir="rtl" className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/12 text-amber-700 dark:text-amber-300">
+                              <span
+                                dir="rtl"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/12 text-amber-700 dark:text-amber-300"
+                              >
                                 جمع: <span dir="ltr" className="font-de">{pluralText}</span>
                               </span>
                             )}
@@ -381,47 +604,47 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                             {[it.lessonTitle, it.source].filter(Boolean).join(' · ')}
                           </p>
                         </div>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => speakGerman(it.de)}
-                          className="p-1.5 text-slate-500 hover:text-[#2B4C7E]"
-                          title="شنیدن"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                        {it.type !== 'word' && (
+                        <div className="flex items-center gap-1 shrink-0">
                           <button
                             type="button"
-                            onClick={() =>
-                              onAnalyze({ id: it.key, de: it.de, fa: it.fa }, it.source)
-                            }
-                            className="text-[11.5px] font-semibold text-[#2B4C7E] dark:text-[#6BA3FF] px-2"
+                            onClick={() => speakGerman(it.de)}
+                            className="p-1.5 text-slate-500 hover:text-indigo-500 cursor-pointer"
+                            title="شنیدن"
                           >
-                            تحلیل
+                            <Volume2 className="w-4 h-4" />
                           </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => onRemoveItem(activeFolder.id, it.key)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
-                          title="حذف"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                          {it.type !== 'word' && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onAnalyze({ id: it.key, de: it.de, fa: it.fa }, it.source)
+                              }
+                              className="text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 px-2 cursor-pointer"
+                            >
+                              تحلیل
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onRemoveItem(activeFolder.id, it.key)}
+                            className="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer"
+                            title="خروج از پوشه (لغت اصلی حفظ می‌شود)"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
                     );
                   })}
                 </div>
               )}
             </>
-          ) : null}
+          )}
         </section>
       </div>
 
       {/* Media Hub from JSON */}
-      <section className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-5 space-y-4">
+      <section className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-3.5 sm:p-5 space-y-3 sm:space-y-4">
         <div>
           <h2 className="text-[16px] font-bold text-slate-900 dark:text-slate-100">
             مرکز رسانه درس (ویدیو و فایل صوتی)
@@ -442,7 +665,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 key={v.id}
                 className="rounded-xl border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] p-4 space-y-2"
               >
-                <div className="flex items-center gap-2 text-[#2B4C7E] dark:text-[#6BA3FF] text-[13px] font-semibold">
+                <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-[13px] font-semibold">
                   <Video className="w-4 h-4" />
                   <span>{v.title}</span>
                 </div>
@@ -454,7 +677,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                     href={v.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2B4C7E] dark:text-[#6BA3FF] hover:underline"
+                    className="inline-flex items-center gap-1 text-[12px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
                   >
                     باز کردن ویدیو
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -467,7 +690,7 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 key={ac.id}
                 className="rounded-xl border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] p-4 space-y-2"
               >
-                <div className="flex items-center gap-2 text-[#2B4C7E] dark:text-[#6BA3FF] text-[13px] font-semibold">
+                <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-[13px] font-semibold">
                   <Headphones className="w-4 h-4" />
                   <span>{ac.title}</span>
                 </div>
@@ -479,6 +702,16 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
           </div>
         )}
       </section>
+
+      <DeleteFolderModal
+        folder={folderToDelete}
+        onCancel={() => setFolderToDelete(null)}
+        onConfirm={(folderId, deleteWordsToo) => {
+          onDeleteFolder(folderId, deleteWordsToo);
+          if (activeFolderId === folderId) setActiveFolderId('marked');
+          setFolderToDelete(null);
+        }}
+      />
     </div>
   );
 };

@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "CatalogBook": {
+      "title": "CatalogBook",
+      "description": "Metadata document for a German learning book in the scalable global catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "type": "string", "enum": ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2", "C1", "C2", "Other"] },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "coverColor": { "type": "string", "maxLength": 32 },
+        "lessonCount": { "type": "integer" },
+        "wordCount": { "type": "integer" },
+        "isPublished": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "level", "category", "lessonCount", "wordCount", "isPublished", "authorUid", "createdAt", "updatedAt"]
+    },
+    "CatalogLesson": {
+      "title": "CatalogLesson",
+      "description": "Full lesson payload stored in a subcollection beneath CatalogBook so each book can scale cleanly without hitting the 1MB document limit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "bookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "orderIndex": { "type": "integer" },
+        "isSample": { "type": "boolean" },
+        "wordCount": { "type": "integer" },
+        "words": { "type": "array" },
+        "stories": { "type": "array" },
+        "dialogues": { "type": "array" },
+        "chats": { "type": "array" },
+        "letters": { "type": "array" },
+        "grammar": { "type": "array" },
+        "verbs": { "type": "array" },
+        "exercises": { "type": "array" },
+        "quiz": { "type": "object" },
+        "videos": { "type": "array" },
+        "audioCollections": { "type": "array" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookId", "title", "orderIndex", "wordCount", "words", "authorUid", "createdAt", "updatedAt"]
+    },
+    "CatalogMedia": {
+      "title": "CatalogMedia",
+      "description": "Global movie, series, audio track, or podcast entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "kind": { "type": "string", "enum": ["video", "series", "audio", "podcast"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "level": { "type": "string", "enum": ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2", "C1", "C2", "All"] },
+        "description": { "type": "string", "maxLength": 800 },
+        "url": { "type": "string", "maxLength": 600 },
+        "poster": { "type": "string", "maxLength": 600 },
+        "coverColor": { "type": "string", "maxLength": 32 },
+        "artist": { "type": "string", "maxLength": 120 },
+        "duration": { "type": "string", "maxLength": 40 },
+        "tags": { "type": "array" },
+        "episodes": { "type": "array" },
+        "subtitles": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "kind", "title", "level", "isPublished", "authorUid", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account document containing PII (email).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "role": { "type": "string", "enum": ["learner"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public display snippet for a learner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "avatarColor": { "type": "string", "maxLength": 32 },
+        "xp": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "initials", "avatarColor", "xp", "streak", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Compact per-user study preferences, active lesson pointer, and daily XP/streak.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "activeBookId": { "type": "string", "maxLength": 128 },
+        "activeLessonId": { "type": "string", "maxLength": 128 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "dailyStreak": { "type": "integer" },
+        "totalXp": { "type": "integer" },
+        "reviewedToday": { "type": "integer" },
+        "lastStudyDate": { "type": "string", "maxLength": 20 },
+        "settings": { "type": "object" },
+        "grammarSeen": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "theme", "dailyStreak", "totalXp", "reviewedToday", "updatedAt"]
+    },
+    "UserFolder": {
+      "title": "UserFolder",
+      "description": "User-owned bookmark folder containing saved words and sentences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "color": { "type": "string", "maxLength": 32 },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "color", "items", "updatedAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "User-owned audio/video playlist.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "color": { "type": "string", "maxLength": 32 },
+        "items": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "color", "items", "createdAt", "updatedAt"]
+    },
+    "UserQuizHistory": {
+      "title": "UserQuizHistory",
+      "description": "Recorded quiz result for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "bookId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "mode": { "type": "string", "maxLength": 60 },
+        "correct": { "type": "integer" },
+        "total": { "type": "integer" },
+        "pct": { "type": "integer" },
+        "date": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "bookId", "lessonId", "mode", "correct", "total", "pct", "date", "createdAt"]
+    },
+    "UserWordSrs": {
+      "title": "UserWordSrs",
+      "description": "Per-word spaced repetition state stored separately so progress scales across thousands of books.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "bookId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "wordId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["new", "learning", "bad", "medium", "good", "mastered"] },
+        "box": { "type": "integer" },
+        "nextReview": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "heart": { "type": "boolean" },
+        "star": { "type": "boolean" },
+        "fire": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "bookId", "lessonId", "wordId", "status", "box", "nextReview", "correctCount", "wrongCount", "streak", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/catalogBooks/{bookId}": {
+      "schema": { "$ref": "#/entities/CatalogBook" },
+      "description": "Global published German learning books (metadata only for fast pagination)."
+    },
+    "/catalogBooks/{bookId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/CatalogLesson" },
+      "description": "Individual lessons nested under a catalog book."
+    },
+    "/catalogMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/CatalogMedia" },
+      "description": "Global published German movies, series, audio tracks, and podcasts."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account info containing email (PII isolated to owner and admin)."
+    },
+    "/users/{userId}/public/{docId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public non-PII profile snippet."
+    },
+    "/users/{userId}/state/{docId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Per-user study state, XP, streak, settings, and grammar seen flags."
+    },
+    "/users/{userId}/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/UserFolder" },
+      "description": "User's private bookmark folders."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "User's private media playlists."
+    },
+    "/users/{userId}/quizHistory/{quizId}": {
+      "schema": { "$ref": "#/entities/UserQuizHistory" },
+      "description": "User's private quiz history records."
+    },
+    "/users/{userId}/srs/{wordKey}": {
+      "schema": { "$ref": "#/entities/UserWordSrs" },
+      "description": "Per-word SRS progress and marks for a user."
+    }
+  }
+}

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import {
   Settings,
@@ -14,6 +16,7 @@ import {
   Type,
   Eye,
   Check,
+  Sparkles,
 } from 'lucide-react';
 import type { AccentColor, DeFontSize, FaFontSize, UserSettings } from '../types';
 import { getGermanVoices, speakGerman } from '../lib/audio';
@@ -452,8 +455,79 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
       </section>
 
+      {/* AI Assistant Settings */}
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-4">
+        <h2 className="text-[16.5px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <Sparkles className="w-5 h-5 text-violet-500" />
+          تنظیمات هوش مصنوعی (JD AI)
+        </h2>
+
+        <div className="space-y-2">
+          <p className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200">
+            سبک توضیح معلم هوش مصنوعی
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            {(
+              [
+                { id: 'beginner', label: 'خیلی ساده (از صفر)' },
+                { id: 'balanced', label: 'متعادل و کاربردی' },
+                { id: 'advanced', label: 'دقیق و گرامری' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onUpdateSettings({ aiStyle: opt.id })}
+                className={`py-2.5 px-3 rounded-xl border text-[13px] font-semibold cursor-pointer ${
+                  (settings.aiStyle || 'beginner') === opt.id
+                    ? 'border-violet-500 bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <p className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200">
+            تعداد مثال‌ها هنگام پر کردن هوشمند لغت
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {([2, 4] as const).map((cnt) => (
+              <button
+                key={cnt}
+                type="button"
+                onClick={() => onUpdateSettings({ aiExampleCount: cnt })}
+                className={`py-2.5 rounded-xl border text-[13px] font-semibold cursor-pointer ${
+                  (settings.aiExampleCount || 2) === cnt
+                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
+                }`}
+              >
+                {cnt} مثال (سریع و خلاصه{cnt === 4 ? ' — کامل‌تر' : ''})
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
+          <ToggleRow
+            label="تحلیل خودکار جملات با هوش مصنوعی"
+            desc="خاموش (پیشنهادی): اول تحلیل فوری JSON کتاب نمایش داده می‌شود و هر وقت خواستید روی دکمه هوش مصنوعی می‌زنید."
+            checked={Boolean(settings.aiAutoAnalyzeSentences)}
+            onChange={(v) => onUpdateSettings({ aiAutoAnalyzeSentences: v })}
+          />
+        </div>
+
+        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/8 px-3.5 py-2.5 text-[12px] text-emerald-800 dark:text-emerald-200 leading-relaxed">
+          اتصال هوش مصنوعی از طریق سرور مرکزی و امن برنامه انجام می‌شود و کلید API در پنل <b>Settings &gt; Secrets</b> سرور تنظیم شده است؛ بنابراین کاربران نیازی به وارد کردن کلید در مرورگر ندارند.
+        </div>
+      </section>
+
       {/* Data Management */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-6 space-y-4">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-4">
         <h2 className="text-[16.5px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Database className="w-5 h-5 text-sky-500" />
           داده‌ها و پشتیبان‌گیری
