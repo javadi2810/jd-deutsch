@@ -109,12 +109,35 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       return res.user;
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code || '';
+      console.error('Google sign-in error:', code, err);
+      const host =
+        typeof window !== 'undefined' ? window.location.hostname : '';
       if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         setAuthError(null);
       } else if (code === 'auth/popup-blocked') {
-        setAuthError('پنجره ورود توسط مرورگر مسدود شد. لطفاً اجازه باز کردن پنجره را بدهید.');
+        setAuthError(
+          'پنجره ورود توسط مرورگر مسدود شد. اجازه باز شدن پنجره (Popup) را بدهید یا لینک را در Chrome/Safari باز کنید.'
+        );
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `دامنه «${host}» در تنظیمات Authorized domains فایربیس مجاز نشده است. این دامنه را به Firebase Console → Authentication → Settings → Authorized domains اضافه کنید.`
+        );
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError(
+          'ورود با گوگل در Firebase Console فعال نیست (Authentication → Sign-in method → Google).'
+        );
+      } else if (code === 'auth/network-request-failed') {
+        setAuthError('خطای اتصال شبکه هنگام ارتباط با گوگل. اینترنت یا فیلترشکن را بررسی کنید.');
+      } else if (code === 'auth/web-storage-unsupported') {
+        setAuthError(
+          'مرورگر فعلی ذخیره کوکی/حافظه را مسدود کرده است. سایت را در Chrome یا Safari باز کنید.'
+        );
       } else {
-        setAuthError('ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.');
+        setAuthError(
+          code
+            ? `ورود با گوگل انجام نشد (${code}). لطفاً دوباره تلاش کنید.`
+            : 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.'
+        );
       }
       return null;
     } finally {

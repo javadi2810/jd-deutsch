@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   title: 'JD Deutsch',
   description:
     'پلتفرم جامع یادگیری زبان آلمانی با کتابخانه مقیاس‌پذیر، فیلم و سریال، پادکست، فلش‌کارت SRS، آزمون و تحلیل کلمه‌به‌کلمه',
-  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -64,6 +63,10 @@ export default function RootLayout({
       className={`dark ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="manifest" href="/manifest.json" crossOrigin="use-credentials" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+      </head>
       <body className="bg-[#f4f5fa] text-slate-900 dark:bg-[#0c1021] dark:text-slate-100 antialiased">
         <ErrorBoundary>
           <FirebaseProvider>

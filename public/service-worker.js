@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jd-deutsch-pwa-v1';
+const CACHE_NAME = 'jd-deutsch-pwa-v2';
 const PRECACHE_URLS = [
   '/',
   '/manifest.json',
@@ -23,7 +23,20 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) =>
+        Promise.all(
+          PRECACHE_URLS.map((url) =>
+            fetch(url, { credentials: 'same-origin' })
+              .then((response) => {
+                if (response.ok && !response.redirected) {
+                  return cache.put(url, response);
+                }
+                return undefined;
+              })
+              .catch(() => undefined)
+          )
+        )
+      )
       .catch(() => undefined)
   );
   self.skipWaiting();
@@ -54,7 +67,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && !response.redirected) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('/', copy)).catch(() => undefined);
           }
