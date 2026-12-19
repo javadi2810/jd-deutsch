@@ -1,76 +1,74 @@
 {
-  "id": "german-vocab-pro",
-  "name": "JD Deutsch — لغات آلمانی",
+  "id": "/",
+  "name": "JD Deutsch — یادگیری زبان آلمانی",
   "short_name": "JD Deutsch",
-  "description": "یادگیری لغات آلمانی با کارت، آزمون و مرور SRS",
-  "start_url": "./",
-  "scope": "./",
+  "description": "پلتفرم جامع یادگیری زبان آلمانی با کتابخانه، فلش‌کارت SRS، آزمون و تحلیل کلمه‌به‌کلمه",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "lang": "fa",
   "dir": "rtl",
-  "background_color": "#0d1224",
-  "theme_color": "#6366f1",
-  "categories": [
-    "education"
-  ],
+  "background_color": "#0c1021",
+  "theme_color": "#0c1021",
+  "categories": ["education"],
   "icons": [
     {
-      "src": "./assets/icon-72.png",
+      "src": "/assets/icon-72.png",
       "sizes": "72x72",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-96.png",
+      "src": "/assets/icon-96.png",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-128.png",
+      "src": "/assets/icon-128.png",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-144.png",
+      "src": "/assets/icon-144.png",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-152.png",
+      "src": "/assets/icon-152.png",
       "sizes": "152x152",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-192.png",
+      "src": "/assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-384.png",
+      "src": "/assets/icon-384.png",
       "sizes": "384x384",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-512.png",
+      "src": "/assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./assets/icon-maskable-192.png",
+      "src": "/assets/icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./assets/icon-maskable-512.png",
+      "src": "/assets/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

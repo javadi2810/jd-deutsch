@@ -4,7 +4,17 @@ import { adminAuth } from './firebase-admin.ts';
 import { db } from '../db/index.ts';
 import { admins, users } from '../db/schema.ts';
 
-export const PRIMARY_ADMIN_EMAIL = 'jddeutsch2810@gmail.com';
+export const PRIMARY_ADMIN_EMAILS = [
+  'jddeutsch2810@gmail.com',
+  'mohammadkhaliljavadi@gmail.com',
+  'khaliljavadi.figma@gmail.com',
+];
+export const PRIMARY_ADMIN_EMAIL = PRIMARY_ADMIN_EMAILS[0];
+
+export function isPrimaryAdminEmail(email?: string | null): boolean {
+  if (!email) return false;
+  return PRIMARY_ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
 
 const AVATAR_PALETTE = ['#4f46e5', '#0284c7', '#059669', '#7c3aed', '#e11d48'];
 
@@ -41,7 +51,7 @@ export async function verifyBearerRequest(req: Request): Promise<DecodedIdToken 
 
 export async function isTokenAdmin(decoded: DecodedIdToken): Promise<boolean> {
   if (!decoded.email_verified) return false;
-  if (decoded.email === PRIMARY_ADMIN_EMAIL) return true;
+  if (isPrimaryAdminEmail(decoded.email)) return true;
   try {
     const [row] = await db
       .select({ uid: admins.uid })
@@ -71,7 +81,7 @@ export async function upsertUserFromToken(decoded: DecodedIdToken) {
         email,
         displayName: rawName,
         photoUrl,
-        role: decoded.email === PRIMARY_ADMIN_EMAIL ? 'admin' : 'learner',
+        role: isPrimaryAdminEmail(decoded.email) ? 'admin' : 'learner',
         initials,
         avatarColor,
         createdAt: now,

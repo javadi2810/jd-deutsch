@@ -100,6 +100,7 @@ import { BookLibraryModal } from './BookLibraryModal';
 import { SubscriptionModal } from './SubscriptionModal';
 import { AiTutorView } from './AiTutorView';
 import { CompleteLessonModal } from './CompleteLessonModal';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const BASE_NAV_ITEMS: Array<{
   id: ActiveRoute;
@@ -1569,6 +1570,8 @@ export function JDDeutschWorkspace() {
                 ⌘K
               </kbd>
             </button>
+
+            <PWAInstallButton />
 
             <button
               type="button"

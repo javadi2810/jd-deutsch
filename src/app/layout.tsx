@@ -3,6 +3,7 @@ import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { FirebaseProvider } from '@/components/FirebaseProvider';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { PWAProvider } from '@/components/PWAProvider';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -23,6 +24,11 @@ export const metadata: Metadata = {
   description:
     'پلتفرم جامع یادگیری زبان آلمانی با کتابخانه مقیاس‌پذیر، فیلم و سریال، پادکست، فلش‌کارت SRS، آزمون و تحلیل کلمه‌به‌کلمه',
   manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'JD Deutsch',
+  },
   icons: {
     icon: '/icons/favicon.svg',
     apple: '/assets/icon-180.png',
@@ -60,7 +66,10 @@ export default function RootLayout({
     >
       <body className="bg-[#f4f5fa] text-slate-900 dark:bg-[#0c1021] dark:text-slate-100 antialiased">
         <ErrorBoundary>
-          <FirebaseProvider>{children}</FirebaseProvider>
+          <FirebaseProvider>
+            {children}
+            <PWAProvider />
+          </FirebaseProvider>
         </ErrorBoundary>
       </body>
     </html>

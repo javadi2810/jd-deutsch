@@ -201,11 +201,18 @@ var __turbopack_async_dependencies__ = __turbopack_handle_async_dependencies__([
 ;
 const createPool = ()=>{
     if (!/*TURBOPACK member replacement*/ __turbopack_context__.g._postgresPool) {
+        const host = process.env['SQL_HOST'];
+        const port = process.env['SQL_PORT'] ? Number(process.env['SQL_PORT']) : undefined;
+        const isRemoteTcp = Boolean(host && !host.startsWith('/') && host !== 'localhost' && host !== '127.0.0.1');
         /*TURBOPACK member replacement*/ __turbopack_context__.g._postgresPool = new __TURBOPACK__imported__module__$5b$externals$5d2f$pg__$5b$external$5d$__$28$pg$2c$__esm_import$2c$__$5b$project$5d2f$node_modules$2f$pg$29$__["Pool"]({
-            host: process.env['SQL_HOST'],
+            host,
+            port,
             user: process.env['SQL_USER'],
             password: process.env['SQL_PASSWORD'],
             database: process.env['SQL_DB_NAME'],
+            ssl: isRemoteTcp ? {
+                rejectUnauthorized: false
+            } : undefined,
             max: 10,
             connectionTimeoutMillis: 15000
         });
@@ -611,10 +618,14 @@ return __turbopack_context__.a(async (__turbopack_handle_async_dependencies__, _
 __turbopack_context__.s([
     "PRIMARY_ADMIN_EMAIL",
     ()=>PRIMARY_ADMIN_EMAIL,
+    "PRIMARY_ADMIN_EMAILS",
+    ()=>PRIMARY_ADMIN_EMAILS,
     "clampInt",
     ()=>clampInt,
     "clampStr",
     ()=>clampStr,
+    "isPrimaryAdminEmail",
+    ()=>isPrimaryAdminEmail,
     "isTokenAdmin",
     ()=>isTokenAdmin,
     "sanitizeId",
@@ -637,7 +648,16 @@ var __turbopack_async_dependencies__ = __turbopack_handle_async_dependencies__([
 ;
 ;
 ;
-const PRIMARY_ADMIN_EMAIL = 'jddeutsch2810@gmail.com';
+const PRIMARY_ADMIN_EMAILS = [
+    'jddeutsch2810@gmail.com',
+    'mohammadkhaliljavadi@gmail.com',
+    'khaliljavadi.figma@gmail.com'
+];
+const PRIMARY_ADMIN_EMAIL = PRIMARY_ADMIN_EMAILS[0];
+function isPrimaryAdminEmail(email) {
+    if (!email) return false;
+    return PRIMARY_ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
 const AVATAR_PALETTE = [
     '#4f46e5',
     '#0284c7',
@@ -675,7 +695,7 @@ async function verifyBearerRequest(req) {
 }
 async function isTokenAdmin(decoded) {
     if (!decoded.email_verified) return false;
-    if (decoded.email === PRIMARY_ADMIN_EMAIL) return true;
+    if (isPrimaryAdminEmail(decoded.email)) return true;
     try {
         const [row] = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$index$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["db"].select({
             uid: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$db$2f$schema$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["admins"].uid
@@ -699,7 +719,7 @@ async function upsertUserFromToken(decoded) {
             email,
             displayName: rawName,
             photoUrl,
-            role: decoded.email === PRIMARY_ADMIN_EMAIL ? 'admin' : 'learner',
+            role: isPrimaryAdminEmail(decoded.email) ? 'admin' : 'learner',
             initials,
             avatarColor,
             createdAt: now,
@@ -817,16 +837,13 @@ module.exports = mod;
 }),"[project]/firebase-applet-config.json.[json].cjs [app-route] (ecmascript)",((__turbopack_context__, module, exports) => {
 
 module.exports = {
-    "projectId": "alpine-gradient-ng33w",
-    "appId": "1:690040998368:web:22714f37d80f90a0978385",
-    "apiKey": "AIzaSyBPmgoJ1CbmPXfeb1iQVzmVeAi-REKLF1k",
-    "authDomain": "alpine-gradient-ng33w.firebaseapp.com",
-    "firestoreDatabaseId": "ai-studio-remixjddeutsch-dde7b1cb-abae-47f0-b95c-6a22651030bc",
-    "storageBucket": "alpine-gradient-ng33w.firebasestorage.app",
-    "messagingSenderId": "690040998368",
-    "measurementId": "",
-    "oAuthClientId": "690040998368-48kj2hpaurjjdp0qb4okc55cpljc2l47.apps.googleusercontent.com",
-    "recaptchaSiteKey": ""
+    "projectId": "jd-deutsch",
+    "appId": "1:869574396381:web:ae8d6df9a1d876edea4e34",
+    "apiKey": "AIzaSyDuubb54h3X2pSbn5IKrO6atKIYZ6B-WEs",
+    "authDomain": "jd-deutsch.firebaseapp.com",
+    "storageBucket": "jd-deutsch.firebasestorage.app",
+    "messagingSenderId": "869574396381",
+    "measurementId": "G-M6DNSDLGRF"
 };
 })];
 

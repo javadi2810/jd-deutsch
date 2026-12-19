@@ -8,11 +8,19 @@ declare global {
 
 export const createPool = () => {
   if (!global._postgresPool) {
+    const host = process.env['SQL_HOST'];
+    const port = process.env['SQL_PORT'] ? Number(process.env['SQL_PORT']) : undefined;
+    const isRemoteTcp = Boolean(
+      host && !host.startsWith('/') && host !== 'localhost' && host !== '127.0.0.1'
+    );
+
     global._postgresPool = new Pool({
-      host: process.env['SQL_HOST'],
+      host,
+      port,
       user: process.env['SQL_USER'],
       password: process.env['SQL_PASSWORD'],
       database: process.env['SQL_DB_NAME'],
+      ssl: isRemoteTcp ? { rejectUnauthorized: false } : undefined,
       max: 10,
       connectionTimeoutMillis: 15000,
     });

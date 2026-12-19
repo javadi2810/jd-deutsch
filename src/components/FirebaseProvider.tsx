@@ -7,7 +7,7 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { auth, authFetch, googleProvider, PRIMARY_ADMIN_EMAIL } from '@/lib/firebase';
+import { auth, authFetch, googleProvider, isPrimaryAdminEmail } from '@/lib/firebase';
 import { getUserSubscription } from '@/lib/cloudCatalog';
 import type { UserSubscription } from '@/types';
 
@@ -65,7 +65,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
     } catch (error) {
       console.warn('Backend user sync skipped:', error);
       setIsAdmin(
-        fbUser.emailVerified === true && fbUser.email === PRIMARY_ADMIN_EMAIL
+        fbUser.emailVerified === true && isPrimaryAdminEmail(fbUser.email)
       );
     }
   }, []);
@@ -75,7 +75,7 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       setUser(nextUser);
       if (nextUser) {
         setIsAdmin(
-          nextUser.emailVerified === true && nextUser.email === PRIMARY_ADMIN_EMAIL
+          nextUser.emailVerified === true && isPrimaryAdminEmail(nextUser.email)
         );
         void syncUserWithBackend(nextUser);
       } else {

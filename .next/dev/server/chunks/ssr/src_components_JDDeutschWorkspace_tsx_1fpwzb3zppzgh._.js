@@ -63,7 +63,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BookLib
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SubscriptionModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/SubscriptionModal.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$AiTutorView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/AiTutorView.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$CompleteLessonModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/CompleteLessonModal.tsx [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PWAInstallButton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/PWAInstallButton.tsx [app-ssr] (ecmascript)");
 'use client';
+;
 ;
 ;
 ;
@@ -1619,7 +1621,7 @@ function JDDeutschWorkspace() {
                                             children: "JD"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1520,
+                                            lineNumber: 1521,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1627,13 +1629,13 @@ function JDDeutschWorkspace() {
                                             children: "JD Deutsch"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1523,
+                                            lineNumber: 1524,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1515,
+                                    lineNumber: 1516,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1641,7 +1643,7 @@ function JDDeutschWorkspace() {
                                     children: "/"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1528,
+                                    lineNumber: 1529,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1655,26 +1657,26 @@ function JDDeutschWorkspace() {
                                             children: activeLesson ? activeLesson.title : booting ? 'بارگذاری...' : 'انتخاب درس'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1536,
+                                            lineNumber: 1537,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
                                             className: "w-3.5 h-3.5 text-slate-400 shrink-0"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1539,
+                                            lineNumber: 1540,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1530,
+                                    lineNumber: 1531,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 1514,
+                            lineNumber: 1515,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1697,7 +1699,7 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1556,
+                                            lineNumber: 1557,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1705,13 +1707,13 @@ function JDDeutschWorkspace() {
                                             children: "تحلیل جمله"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1557,
+                                            lineNumber: 1558,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1545,
+                                    lineNumber: 1546,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1724,7 +1726,7 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1566,
+                                            lineNumber: 1567,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1732,7 +1734,7 @@ function JDDeutschWorkspace() {
                                             children: "جستجو"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1567,
+                                            lineNumber: 1568,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("kbd", {
@@ -1740,13 +1742,18 @@ function JDDeutschWorkspace() {
                                             children: "⌘K"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1568,
+                                            lineNumber: 1569,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1560,
+                                    lineNumber: 1561,
+                                    columnNumber: 13
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PWAInstallButton$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PWAInstallButton"], {}, void 0, false, {
+                                    fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
+                                    lineNumber: 1574,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1761,18 +1768,18 @@ function JDDeutschWorkspace() {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1584,
+                                        lineNumber: 1587,
                                         columnNumber: 41
                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1584,
+                                        lineNumber: 1587,
                                         columnNumber: 71
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1573,
+                                    lineNumber: 1576,
                                     columnNumber: 13
                                 }, this),
                                 user ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1785,7 +1792,7 @@ function JDDeutschWorkspace() {
                                             children: (user.displayName || user.email || 'U').slice(0, 1).toUpperCase()
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1594,
+                                            lineNumber: 1597,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1793,13 +1800,13 @@ function JDDeutschWorkspace() {
                                             children: user.displayName || 'حساب کاربری'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1597,
+                                            lineNumber: 1600,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1589,
+                                    lineNumber: 1592,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
@@ -1810,37 +1817,37 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1607,
+                                            lineNumber: 1610,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "ورود"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1608,
+                                            lineNumber: 1611,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1602,
+                                    lineNumber: 1605,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 1544,
+                            lineNumber: 1545,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                    lineNumber: 1512,
+                    lineNumber: 1513,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 1511,
+                lineNumber: 1512,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1859,7 +1866,7 @@ function JDDeutschWorkspace() {
                                                 className: "w-4 h-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1622,
+                                                lineNumber: 1625,
                                                 columnNumber: 15
                                             }, this),
                                             dailyStreak,
@@ -1867,7 +1874,7 @@ function JDDeutschWorkspace() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1621,
+                                        lineNumber: 1624,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1877,7 +1884,7 @@ function JDDeutschWorkspace() {
                                                 className: "w-4 h-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1626,
+                                                lineNumber: 1629,
                                                 columnNumber: 15
                                             }, this),
                                             totalXp,
@@ -1885,13 +1892,13 @@ function JDDeutschWorkspace() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1625,
+                                        lineNumber: 1628,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1620,
+                                lineNumber: 1623,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -1912,7 +1919,7 @@ function JDDeutschWorkspace() {
                                                         className: "w-4 h-4 shrink-0"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                        lineNumber: 1648,
+                                                        lineNumber: 1651,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1920,13 +1927,13 @@ function JDDeutschWorkspace() {
                                                         children: item.label
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                        lineNumber: 1649,
+                                                        lineNumber: 1652,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1647,
+                                                lineNumber: 1650,
                                                 columnNumber: 19
                                             }, this),
                                             typeof badge === 'number' && badge > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1934,19 +1941,19 @@ function JDDeutschWorkspace() {
                                                 children: badge
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1652,
+                                                lineNumber: 1655,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, item.id, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1637,
+                                        lineNumber: 1640,
                                         columnNumber: 17
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1631,
+                                lineNumber: 1634,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1962,7 +1969,7 @@ function JDDeutschWorkspace() {
                                                 children: activeBook.name
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1675,
+                                                lineNumber: 1678,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1976,13 +1983,13 @@ function JDDeutschWorkspace() {
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1678,
+                                                lineNumber: 1681,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1670,
+                                        lineNumber: 1673,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1992,26 +1999,26 @@ function JDDeutschWorkspace() {
                                                 className: "w-3.5 h-3.5 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1684,
+                                                lineNumber: 1687,
                                                 columnNumber: 15
                                             }, this),
                                             user ? cloudSynced ? 'همگام‌سازی ابری فعال' : 'در حال اتصال به ابر...' : 'حالت مهمان (ذخیره محلی)'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1683,
+                                        lineNumber: 1686,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1668,
+                                lineNumber: 1671,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                        lineNumber: 1618,
+                        lineNumber: 1621,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -2033,7 +2040,7 @@ function JDDeutschWorkspace() {
                                                     className: "w-3.5 h-3.5 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 1706,
+                                                    lineNumber: 1709,
                                                     columnNumber: 19
                                                 }, this),
                                                 "بازگشت به «",
@@ -2042,7 +2049,7 @@ function JDDeutschWorkspace() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1701,
+                                            lineNumber: 1704,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2050,13 +2057,13 @@ function JDDeutschWorkspace() {
                                             children: currentLabel
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 1709,
+                                            lineNumber: 1712,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 1700,
+                                    lineNumber: 1703,
                                     columnNumber: 15
                                 }, this);
                             })(),
@@ -2074,20 +2081,20 @@ function JDDeutschWorkspace() {
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                lineNumber: 1732,
+                                                lineNumber: 1735,
                                                 columnNumber: 19
                                             }, this),
                                             item.shortLabel
                                         ]
                                     }, item.id, true, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1722,
+                                        lineNumber: 1725,
                                         columnNumber: 17
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1717,
+                                lineNumber: 1720,
                                 columnNumber: 11
                             }, this),
                             booting && state.books.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2095,7 +2102,7 @@ function JDDeutschWorkspace() {
                                 children: "در حال بارگذاری داده‌های آموزشی..."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1740,
+                                lineNumber: 1743,
                                 columnNumber: 13
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                 children: [
@@ -2150,7 +2157,7 @@ function JDDeutschWorkspace() {
                                             })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1746,
+                                        lineNumber: 1749,
                                         columnNumber: 17
                                     }, this),
                                     route === 'library' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$LibraryView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LibraryView"], {
@@ -2208,7 +2215,7 @@ function JDDeutschWorkspace() {
                                         onNotify: showToast
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1796,
+                                        lineNumber: 1799,
                                         columnNumber: 17
                                     }, this),
                                     route === 'words' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$WordsView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WordsView"], {
@@ -2232,7 +2239,7 @@ function JDDeutschWorkspace() {
                                         onOpenCompleteLesson: ()=>setCompleteLessonOpen(true)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1847,
+                                        lineNumber: 1850,
                                         columnNumber: 17
                                     }, this),
                                     route === 'flashcards' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$FlashcardsView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FlashcardsView"], {
@@ -2251,7 +2258,7 @@ function JDDeutschWorkspace() {
                                         onToggleMark: handleToggleMarkWord
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1866,
+                                        lineNumber: 1869,
                                         columnNumber: 17
                                     }, this),
                                     route === 'practice' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PracticeView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PracticeView"], {
@@ -2259,7 +2266,7 @@ function JDDeutschWorkspace() {
                                         lesson: activeLesson
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1883,
+                                        lineNumber: 1886,
                                         columnNumber: 17
                                     }, this),
                                     route === 'reading' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ReadingView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ReadingView"], {
@@ -2281,7 +2288,7 @@ function JDDeutschWorkspace() {
                                         onAddChat: handleAddChat
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1887,
+                                        lineNumber: 1890,
                                         columnNumber: 17
                                     }, this),
                                     route === 'grammar' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$GrammarView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["GrammarView"], {
@@ -2302,7 +2309,7 @@ function JDDeutschWorkspace() {
                                         onBookmark: (item)=>setPendingBookmark(item)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1904,
+                                        lineNumber: 1907,
                                         columnNumber: 17
                                     }, this),
                                     route === 'verbs' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$VerbsView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["VerbsView"], {
@@ -2319,7 +2326,7 @@ function JDDeutschWorkspace() {
                                         onBookmark: (item)=>setPendingBookmark(item)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1920,
+                                        lineNumber: 1923,
                                         columnNumber: 17
                                     }, this),
                                     route === 'quiz' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$QuizView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QuizView"], {
@@ -2329,7 +2336,7 @@ function JDDeutschWorkspace() {
                                         onRecordResult: handleRecordQuiz
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1932,
+                                        lineNumber: 1935,
                                         columnNumber: 17
                                     }, this),
                                     route === 'media' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$MediaHubView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MediaHubView"], {
@@ -2350,7 +2357,7 @@ function JDDeutschWorkspace() {
                                             })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1941,
+                                        lineNumber: 1944,
                                         columnNumber: 17
                                     }, this),
                                     route === 'saved' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SavedFoldersView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SavedFoldersView"], {
@@ -2375,7 +2382,7 @@ function JDDeutschWorkspace() {
                                             })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1960,
+                                        lineNumber: 1963,
                                         columnNumber: 17
                                     }, this),
                                     route === 'json' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$JsonStudioView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["JsonStudioView"], {
@@ -2389,7 +2396,7 @@ function JDDeutschWorkspace() {
                                                 }))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1980,
+                                        lineNumber: 1983,
                                         columnNumber: 17
                                     }, this),
                                     route === 'ai' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$AiTutorView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AiTutorView"], {
@@ -2399,7 +2406,7 @@ function JDDeutschWorkspace() {
                                         onOpenSettings: ()=>handleNavigate('settings')
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 1995,
+                                        lineNumber: 1998,
                                         columnNumber: 17
                                     }, this),
                                     route === 'admin' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$AdminView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AdminView"], {
@@ -2414,7 +2421,7 @@ function JDDeutschWorkspace() {
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 2004,
+                                        lineNumber: 2007,
                                         columnNumber: 17
                                     }, this),
                                     route === 'settings' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SettingsView$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SettingsView"], {
@@ -2429,25 +2436,25 @@ function JDDeutschWorkspace() {
                                         onOpenJsonStudio: ()=>handleNavigate('json')
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 2018,
+                                        lineNumber: 2021,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 1744,
+                                lineNumber: 1747,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                        lineNumber: 1691,
+                        lineNumber: 1694,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 1616,
+                lineNumber: 1619,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -2464,26 +2471,26 @@ function JDDeutschWorkspace() {
                                 className: "w-4.5 h-4.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 2048,
+                                lineNumber: 2051,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: item.shortLabel
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 2049,
+                                lineNumber: 2052,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, item.id, true, {
                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                        lineNumber: 2038,
+                        lineNumber: 2041,
                         columnNumber: 13
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2033,
+                lineNumber: 2036,
                 columnNumber: 7
             }, this),
             authModalOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2503,7 +2510,7 @@ function JDDeutschWorkspace() {
                                     children: user ? 'حساب کاربری شما' : 'ورود به JD Deutsch'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2068,
+                                    lineNumber: 2071,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2514,18 +2521,18 @@ function JDDeutschWorkspace() {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 2076,
+                                        lineNumber: 2079,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2071,
+                                    lineNumber: 2074,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2067,
+                            lineNumber: 2070,
                             columnNumber: 13
                         }, this),
                         user ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2539,7 +2546,7 @@ function JDDeutschWorkspace() {
                                             children: (user.displayName || user.email || 'U').slice(0, 1).toUpperCase()
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2083,
+                                            lineNumber: 2086,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2550,7 +2557,7 @@ function JDDeutschWorkspace() {
                                                     children: user.displayName || 'کاربر JD Deutsch'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2087,
+                                                    lineNumber: 2090,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2559,19 +2566,19 @@ function JDDeutschWorkspace() {
                                                     children: user.email
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2090,
+                                                    lineNumber: 2093,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2086,
+                                            lineNumber: 2089,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2082,
+                                    lineNumber: 2085,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2585,7 +2592,7 @@ function JDDeutschWorkspace() {
                                                     children: totalXp
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2097,
+                                                    lineNumber: 2100,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2593,13 +2600,13 @@ function JDDeutschWorkspace() {
                                                     children: "امتیاز XP"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2100,
+                                                    lineNumber: 2103,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2096,
+                                            lineNumber: 2099,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2610,7 +2617,7 @@ function JDDeutschWorkspace() {
                                                     children: dailyStreak
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2103,
+                                                    lineNumber: 2106,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2618,19 +2625,19 @@ function JDDeutschWorkspace() {
                                                     children: "روز متوالی"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2106,
+                                                    lineNumber: 2109,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2102,
+                                            lineNumber: 2105,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2095,
+                                    lineNumber: 2098,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2646,14 +2653,14 @@ function JDDeutschWorkspace() {
                                                             className: `w-4 h-4 shrink-0 ${isAdmin || hasActiveSubscription ? 'text-amber-500' : 'text-slate-400'}`
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                            lineNumber: 2113,
+                                                            lineNumber: 2116,
                                                             columnNumber: 23
                                                         }, this),
                                                         isAdmin ? 'مدیر کل سایت' : hasActiveSubscription ? 'اشتراک ویژه فعال' : 'کاربر رایگان'
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2112,
+                                                    lineNumber: 2115,
                                                     columnNumber: 21
                                                 }, this),
                                                 !isAdmin && hasActiveSubscription && subscriptionInfo?.expiresAt ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2664,20 +2671,20 @@ function JDDeutschWorkspace() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2125,
+                                                    lineNumber: 2128,
                                                     columnNumber: 23
                                                 }, this) : !isAdmin ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                     className: "text-[11px] text-slate-500 mt-0.5",
                                                     children: "دسترسی آزاد به کتاب‌های رایگان عمومی"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2129,
+                                                    lineNumber: 2132,
                                                     columnNumber: 23
                                                 }, this) : null
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2111,
+                                            lineNumber: 2114,
                                             columnNumber: 19
                                         }, this),
                                         !isAdmin && !hasActiveSubscription && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2693,13 +2700,13 @@ function JDDeutschWorkspace() {
                                             children: "درخواست اشتراک"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2135,
+                                            lineNumber: 2138,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2110,
+                                    lineNumber: 2113,
                                     columnNumber: 17
                                 }, this),
                                 isAdmin && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2714,14 +2721,14 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2160,
+                                            lineNumber: 2163,
                                             columnNumber: 21
                                         }, this),
                                         "ورود به پنل مدیریت کاتالوگ"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2152,
+                                    lineNumber: 2155,
                                     columnNumber: 19
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2738,20 +2745,20 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2174,
+                                            lineNumber: 2177,
                                             columnNumber: 19
                                         }, this),
                                         "خروج از حساب"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2164,
+                                    lineNumber: 2167,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2081,
+                            lineNumber: 2084,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "space-y-4",
@@ -2761,7 +2768,7 @@ function JDDeutschWorkspace() {
                                     children: "با ورود از طریق حساب گوگل، تمام پیشرفت فلش‌کارت‌ها (SRS)، پوشه‌ها، پلی‌لیست‌ها و تاریخچه آزمون‌های شما روی تمام دستگاه‌ها همگام‌سازی می‌شود."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2180,
+                                    lineNumber: 2183,
                                     columnNumber: 17
                                 }, this),
                                 authError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2769,7 +2776,7 @@ function JDDeutschWorkspace() {
                                     children: authError
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2184,
+                                    lineNumber: 2187,
                                     columnNumber: 19
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2789,31 +2796,31 @@ function JDDeutschWorkspace() {
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2201,
+                                            lineNumber: 2204,
                                             columnNumber: 19
                                         }, this),
                                         authBusy ? 'در حال ورود...' : 'ورود سریع با حساب Google'
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2188,
+                                    lineNumber: 2191,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2179,
+                            lineNumber: 2182,
                             columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                    lineNumber: 2063,
+                    lineNumber: 2066,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2057,
+                lineNumber: 2060,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SentenceAnalyzerDrawer$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SentenceAnalyzerDrawer"], {
@@ -2844,7 +2851,7 @@ function JDDeutschWorkspace() {
                 }
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2211,
+                lineNumber: 2214,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$WordInspectorDrawer$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WordInspectorDrawer"], {
@@ -2876,7 +2883,7 @@ function JDDeutschWorkspace() {
                     })
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2234,
+                lineNumber: 2237,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BookLibraryModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BookLibraryModal"], {
@@ -2900,7 +2907,7 @@ function JDDeutschWorkspace() {
                 onOpenJsonStudio: ()=>handleNavigate('json')
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2255,
+                lineNumber: 2258,
                 columnNumber: 7
             }, this),
             pendingBookmark && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2920,7 +2927,7 @@ function JDDeutschWorkspace() {
                                     children: "ذخیره در پوشه"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2285,
+                                    lineNumber: 2288,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2931,18 +2938,18 @@ function JDDeutschWorkspace() {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 2293,
+                                        lineNumber: 2296,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2288,
+                                    lineNumber: 2291,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2284,
+                            lineNumber: 2287,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2951,7 +2958,7 @@ function JDDeutschWorkspace() {
                             children: pendingBookmark.de
                         }, void 0, false, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2296,
+                            lineNumber: 2299,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2971,14 +2978,14 @@ function JDDeutschWorkspace() {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2311,
+                                                    lineNumber: 2314,
                                                     columnNumber: 21
                                                 }, this),
                                                 f.name
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2310,
+                                            lineNumber: 2313,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2986,18 +2993,18 @@ function JDDeutschWorkspace() {
                                             children: f.items.length
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2314,
+                                            lineNumber: 2317,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, f.id, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2304,
+                                    lineNumber: 2307,
                                     columnNumber: 17
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2302,
+                            lineNumber: 2305,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -3011,14 +3018,14 @@ function JDDeutschWorkspace() {
                                             className: "w-3.5 h-3.5 text-indigo-500"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2326,
+                                            lineNumber: 2329,
                                             columnNumber: 17
                                         }, this),
                                         "ساخت پوشه جدید و ذخیره در آن"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2325,
+                                    lineNumber: 2328,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3029,7 +3036,7 @@ function JDDeutschWorkspace() {
                                     className: "w-full px-3 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2329,
+                                    lineNumber: 2332,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3047,12 +3054,12 @@ function JDDeutschWorkspace() {
                                                     "aria-label": "رنگ پوشه"
                                                 }, c, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2339,
+                                                    lineNumber: 2342,
                                                     columnNumber: 21
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2337,
+                                            lineNumber: 2340,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3064,37 +3071,37 @@ function JDDeutschWorkspace() {
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2358,
+                                                    lineNumber: 2361,
                                                     columnNumber: 19
                                                 }, this),
                                                 "ساخت و ذخیره"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2353,
+                                            lineNumber: 2356,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2336,
+                                    lineNumber: 2339,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2321,
+                            lineNumber: 2324,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                    lineNumber: 2280,
+                    lineNumber: 2283,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2274,
+                lineNumber: 2277,
                 columnNumber: 9
             }, this),
             searchOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3113,7 +3120,7 @@ function JDDeutschWorkspace() {
                                     className: "w-4.5 h-4.5 text-slate-400 shrink-0"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2380,
+                                    lineNumber: 2383,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3125,7 +3132,7 @@ function JDDeutschWorkspace() {
                                     className: "flex-1 bg-transparent text-[14px] text-slate-900 dark:text-white focus:outline-none"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2381,
+                                    lineNumber: 2384,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3136,18 +3143,18 @@ function JDDeutschWorkspace() {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                        lineNumber: 2394,
+                                        lineNumber: 2397,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2389,
+                                    lineNumber: 2392,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2379,
+                            lineNumber: 2382,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3157,14 +3164,14 @@ function JDDeutschWorkspace() {
                                 children: "برای جستجوی سریع در کل درس، کتاب و رسانه عبارت مورد نظر را تایپ کنید."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 2399,
+                                lineNumber: 2402,
                                 columnNumber: 17
                             }, this) : searchResults.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "text-[13px] text-slate-500 text-center py-8",
                                 children: "نتیجه‌ای پیدا نشد."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                lineNumber: 2403,
+                                lineNumber: 2406,
                                 columnNumber: 17
                             }, this) : searchResults.map((res)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
@@ -3179,7 +3186,7 @@ function JDDeutschWorkspace() {
                                                     children: res.title
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2415,
+                                                    lineNumber: 2418,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3187,13 +3194,13 @@ function JDDeutschWorkspace() {
                                                     children: res.sub
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                                    lineNumber: 2418,
+                                                    lineNumber: 2421,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2414,
+                                            lineNumber: 2417,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3201,29 +3208,29 @@ function JDDeutschWorkspace() {
                                             children: res.kind
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                            lineNumber: 2420,
+                                            lineNumber: 2423,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, res.key, true, {
                                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                                    lineNumber: 2408,
+                                    lineNumber: 2411,
                                     columnNumber: 19
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                            lineNumber: 2397,
+                            lineNumber: 2400,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                    lineNumber: 2375,
+                    lineNumber: 2378,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2369,
+                lineNumber: 2372,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SubscriptionModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SubscriptionModal"], {
@@ -3244,7 +3251,7 @@ function JDDeutschWorkspace() {
                 onNotify: showToast
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2432,
+                lineNumber: 2435,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$CompleteLessonModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["CompleteLessonModal"], {
@@ -3265,7 +3272,7 @@ function JDDeutschWorkspace() {
                 onNotify: showToast
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2451,
+                lineNumber: 2454,
                 columnNumber: 7
             }, this),
             toast && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3273,13 +3280,13 @@ function JDDeutschWorkspace() {
                 children: toast
             }, void 0, false, {
                 fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-                lineNumber: 2471,
+                lineNumber: 2474,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/JDDeutschWorkspace.tsx",
-        lineNumber: 1509,
+        lineNumber: 1510,
         columnNumber: 5
     }, this);
 }
