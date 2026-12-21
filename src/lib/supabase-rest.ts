@@ -68,7 +68,9 @@ async function sbRequest(
   }
   const headers = new Headers(init.headers);
   headers.set('apikey', cfg.key);
-  headers.set('Authorization', `Bearer ${cfg.key}`);
+  if (!cfg.key.startsWith('sb_')) {
+    headers.set('Authorization', `Bearer ${cfg.key}`);
+  }
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
