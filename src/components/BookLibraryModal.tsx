@@ -78,7 +78,7 @@ export const BookLibraryModal: React.FC<BookLibraryModalProps> = ({
       aria-label="کتابخانه و درس‌ها"
     >
       <div
-        className="w-full max-w-2xl max-h-[86vh] rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] shadow-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-2xl max-h-[86dvh] rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] shadow-2xl flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-[#232C3F]">

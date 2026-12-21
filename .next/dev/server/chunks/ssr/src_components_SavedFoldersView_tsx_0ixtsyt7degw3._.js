@@ -373,46 +373,55 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                         onSubmit: handleCreate,
-                                        className: "flex items-center gap-2 w-full sm:w-auto",
+                                        className: "flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                 type: "text",
                                                 value: name,
                                                 onChange: (e)=>setName(e.target.value),
                                                 placeholder: "نام پوشه جدید (مثل لغات سفر)...",
-                                                className: "flex-1 min-w-[180px] h-9 px-3.5 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                                                className: "w-full sm:flex-1 min-w-0 h-9 px-3.5 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
                                                 lineNumber: 346,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
-                                                value: color,
-                                                onChange: setColor,
-                                                colors: FOLDER_COLORS,
-                                                label: "رنگ پوشه"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 353,
-                                                columnNumber: 15
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                type: "submit",
-                                                disabled: !name.trim(),
-                                                className: "inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto",
                                                 children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
-                                                        className: "w-4 h-4"
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
+                                                        value: color,
+                                                        onChange: setColor,
+                                                        colors: FOLDER_COLORS,
+                                                        label: "رنگ پوشه"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 364,
+                                                        lineNumber: 354,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
-                                                    "ایجاد"
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                        type: "submit",
+                                                        disabled: !name.trim(),
+                                                        className: "inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
+                                                                className: "w-4 h-4"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/SavedFoldersView.tsx",
+                                                                lineNumber: 365,
+                                                                columnNumber: 19
+                                                            }, ("TURBOPACK compile-time value", void 0)),
+                                                            "ایجاد"
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/components/SavedFoldersView.tsx",
+                                                        lineNumber: 360,
+                                                        columnNumber: 17
+                                                    }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 359,
+                                                lineNumber: 353,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
@@ -438,7 +447,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                         children: importError
                     }, void 0, false, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 371,
+                        lineNumber: 373,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
@@ -490,12 +499,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                         children: t.label
                                     }, t.id, false, {
                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                        lineNumber: 391,
+                                        lineNumber: 393,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                lineNumber: 380,
+                                lineNumber: 382,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             sectionScopedFolders.length >= 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -507,7 +516,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             className: "w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 412,
+                                            lineNumber: 414,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -518,18 +527,18 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             className: "w-full pr-8 pl-3 py-1.5 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 413,
+                                            lineNumber: 415,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 411,
+                                    lineNumber: 413,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                lineNumber: 410,
+                                lineNumber: 412,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -547,7 +556,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                         className: "w-4 h-4 text-rose-500"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 435,
+                                                        lineNumber: 437,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     "نشان‌دارها (",
@@ -556,7 +565,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 434,
+                                                lineNumber: 436,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -564,13 +573,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                 children: markedWords.length
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 438,
+                                                lineNumber: 440,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                        lineNumber: 425,
+                                        lineNumber: 427,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     filteredFolders.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -578,7 +587,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                         children: folders.length === 0 ? 'هنوز پوشه‌ای نساخته‌اید. از بالا اولین پوشه را ایجاد کنید.' : 'پوشه‌ای با این جست‌وجو پیدا نشد.'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                        lineNumber: 442,
+                                        lineNumber: 444,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)) : filteredFolders.map((f)=>{
                                         const isSelected = activeFolderId === f.id;
@@ -599,7 +608,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 466,
+                                                            lineNumber: 468,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -610,7 +619,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: f.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 468,
+                                                                    lineNumber: 470,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -622,19 +631,19 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 471,
+                                                                    lineNumber: 473,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 467,
+                                                            lineNumber: 469,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 461,
+                                                    lineNumber: 463,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -645,7 +654,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: f.items.length
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 477,
+                                                            lineNumber: 479,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         onDuplicateFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -660,12 +669,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 490,
+                                                                lineNumber: 492,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 481,
+                                                            lineNumber: 483,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -677,37 +686,37 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 499,
+                                                                lineNumber: 501,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 493,
+                                                            lineNumber: 495,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 476,
+                                                    lineNumber: 478,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, f.id, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 453,
+                                            lineNumber: 455,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                lineNumber: 424,
+                                lineNumber: 426,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 378,
+                        lineNumber: 380,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -726,7 +735,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 514,
+                                            lineNumber: 516,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -742,7 +751,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: "درس فعلی"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 519,
+                                                            lineNumber: 521,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -752,13 +761,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: "کل کتاب"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 528,
+                                                            lineNumber: 530,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 518,
+                                                    lineNumber: 520,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -787,12 +796,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: p.label
                                                         }, p.id, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 545,
+                                                            lineNumber: 547,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 538,
+                                                    lineNumber: 540,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 markedWords.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -805,26 +814,26 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 564,
+                                                            lineNumber: 566,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "خروجی"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 558,
+                                                    lineNumber: 560,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 517,
+                                            lineNumber: 519,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 513,
+                                    lineNumber: 515,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 markedEntries.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -832,7 +841,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                     children: "هنوز لغتی با این فیلتر نشان‌دار نشده است."
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 571,
+                                    lineNumber: 573,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "divide-y divide-slate-100 dark:divide-[#232C3F]/70",
@@ -850,7 +859,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: displayWithRealArt(w.de, w.art)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 583,
+                                                            lineNumber: 585,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -863,19 +872,19 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: wl.title
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 590,
+                                                                    lineNumber: 592,
                                                                     columnNumber: 36
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 589,
+                                                            lineNumber: 591,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 578,
+                                                    lineNumber: 580,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -886,7 +895,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             fill: "currentColor"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 594,
+                                                            lineNumber: 596,
                                                             columnNumber: 37
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         w.star && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$star$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Star$3e$__["Star"], {
@@ -894,7 +903,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             fill: "currentColor"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 595,
+                                                            lineNumber: 597,
                                                             columnNumber: 36
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         w.fire && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flame$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Flame$3e$__["Flame"], {
@@ -902,7 +911,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             fill: "currentColor"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 596,
+                                                            lineNumber: 598,
                                                             columnNumber: 36
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -913,35 +922,35 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-4 h-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 602,
+                                                                lineNumber: 604,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 597,
+                                                            lineNumber: 599,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 593,
+                                                    lineNumber: 595,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, `${wl.id}-${w.id}`, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 577,
+                                            lineNumber: 579,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 575,
+                                    lineNumber: 577,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                            lineNumber: 512,
+                            lineNumber: 514,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                             children: [
@@ -958,7 +967,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             className: "flex-1 min-w-[160px] h-9 px-3 rounded-lg text-[13.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 618,
+                                            lineNumber: 620,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
@@ -968,7 +977,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             label: "انتخاب رنگ پوشه"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 626,
+                                            lineNumber: 628,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -979,14 +988,14 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 636,
+                                                    lineNumber: 638,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "ذخیره"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 632,
+                                            lineNumber: 634,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -997,18 +1006,18 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                 className: "w-4 h-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 644,
+                                                lineNumber: 646,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 639,
+                                            lineNumber: 641,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 614,
+                                    lineNumber: 616,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-3 pb-3 border-b border-slate-100 dark:border-[#232C3F]/80",
@@ -1028,12 +1037,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-5 h-5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 655,
+                                                            lineNumber: 657,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 651,
+                                                        lineNumber: 653,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1047,7 +1056,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                         children: activeFolder.name
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                        lineNumber: 659,
+                                                                        lineNumber: 661,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     onUpdateFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1059,18 +1068,18 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                             className: "w-3.5 h-3.5"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                            lineNumber: 669,
+                                                                            lineNumber: 671,
                                                                             columnNumber: 31
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                        lineNumber: 663,
+                                                                        lineNumber: 665,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 658,
+                                                                lineNumber: 660,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1084,19 +1093,19 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 673,
+                                                                lineNumber: 675,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 657,
+                                                        lineNumber: 659,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 650,
+                                                lineNumber: 652,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1111,14 +1120,14 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 689,
+                                                                lineNumber: 691,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "افزودن از درس"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 684,
+                                                        lineNumber: 686,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     activeFolder.items.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1132,14 +1141,14 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                         className: "w-3.5 h-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                        lineNumber: 700,
+                                                                        lineNumber: 702,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     "فلش‌کارت"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 695,
+                                                                lineNumber: 697,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1152,20 +1161,20 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                         className: "w-3.5 h-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                        lineNumber: 711,
+                                                                        lineNumber: 713,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     "خروجی"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 703,
+                                                                lineNumber: 705,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 694,
+                                                        lineNumber: 696,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1177,29 +1186,29 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 722,
+                                                            lineNumber: 724,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 716,
+                                                        lineNumber: 718,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                lineNumber: 682,
+                                                lineNumber: 684,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                        lineNumber: 649,
+                                        lineNumber: 651,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 648,
+                                    lineNumber: 650,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 showLessonPicker && lesson && book && onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1219,7 +1228,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 733,
+                                                    lineNumber: 735,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1249,7 +1258,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 738,
+                                                            lineNumber: 740,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1260,24 +1269,24 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-4 h-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 769,
+                                                                lineNumber: 771,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 764,
+                                                            lineNumber: 766,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 736,
+                                                    lineNumber: 738,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 732,
+                                            lineNumber: 734,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1287,7 +1296,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 774,
+                                                    lineNumber: 776,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1298,13 +1307,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-full pr-9 pl-3 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 775,
+                                                    lineNumber: 777,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 773,
+                                            lineNumber: 775,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         lessonWordCandidates.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1312,7 +1321,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             children: "همه لغات این درس در این پوشه قرار دارند یا نتیجه‌ای پیدا نشد."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 784,
+                                            lineNumber: 786,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "max-h-56 overflow-y-auto divide-y divide-slate-200/70 dark:divide-slate-800",
@@ -1328,7 +1337,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: displayWithRealArt(w.de, w.art)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 792,
+                                                                    lineNumber: 794,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1336,13 +1345,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: w.fa
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 795,
+                                                                    lineNumber: 797,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 791,
+                                                            lineNumber: 793,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1369,31 +1378,31 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     className: "w-3 h-3"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 819,
+                                                                    lineNumber: 821,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 "افزودن"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 797,
+                                                            lineNumber: 799,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, w.id, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 790,
+                                                    lineNumber: 792,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 788,
+                                            lineNumber: 790,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 731,
+                                    lineNumber: 733,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 activeFolder.items.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1409,7 +1418,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 834,
+                                                            lineNumber: 836,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1420,13 +1429,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-full pr-9 pl-3 py-1.5 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 835,
+                                                            lineNumber: 837,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 833,
+                                                    lineNumber: 835,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1436,7 +1445,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-3.5 h-3.5 text-slate-400"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 844,
+                                                            lineNumber: 846,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -1449,7 +1458,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: "ترتیب پیش‌فرض"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 850,
+                                                                    lineNumber: 852,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1457,7 +1466,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: "الفبای آلمانی"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 851,
+                                                                    lineNumber: 853,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1465,7 +1474,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: "الفبای فارسی"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 852,
+                                                                    lineNumber: 854,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1473,25 +1482,25 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: "نوع مورد"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 853,
+                                                                    lineNumber: 855,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 845,
+                                                            lineNumber: 847,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 843,
+                                                    lineNumber: 845,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 832,
+                                            lineNumber: 834,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1527,12 +1536,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: t.label
                                                         }, t.id, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 867,
+                                                            lineNumber: 869,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 859,
+                                                    lineNumber: 861,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1544,26 +1553,26 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             className: "w-4 h-4 text-indigo-500"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 886,
+                                                            lineNumber: 888,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Square$3e$__["Square"], {
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 888,
+                                                            lineNumber: 890,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         allVisibleSelected ? 'لغو انتخاب همه' : 'انتخاب همه'
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 880,
+                                                    lineNumber: 882,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 858,
+                                            lineNumber: 860,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         selectedKeys.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1577,7 +1586,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 897,
+                                                    lineNumber: 899,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1594,12 +1603,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                             children: of.name
                                                                         }, of.id, false, {
                                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                            lineNumber: 909,
+                                                                            lineNumber: 911,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 903,
+                                                                    lineNumber: 905,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1614,14 +1623,14 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                             className: "w-3.5 h-3.5"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                            lineNumber: 922,
+                                                                            lineNumber: 924,
                                                                             columnNumber: 31
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         "انتقال"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 914,
+                                                                    lineNumber: 916,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1636,20 +1645,20 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                             className: "w-3.5 h-3.5"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                            lineNumber: 933,
+                                                                            lineNumber: 935,
                                                                             columnNumber: 31
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         "کپی"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 925,
+                                                                    lineNumber: 927,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 902,
+                                                            lineNumber: 904,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1665,32 +1674,32 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     className: "w-3.5 h-3.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 947,
+                                                                    lineNumber: 949,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 "حذف انتخاب‌شده‌ها"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 938,
+                                                            lineNumber: 940,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 900,
+                                                    lineNumber: 902,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 896,
+                                            lineNumber: 898,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 831,
+                                    lineNumber: 833,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 filteredFolderItems.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1698,7 +1707,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                     children: activeFolder.items.length === 0 ? 'این پوشه خالی است. از بخش لغات درس یا دکمه «افزودن از درس» موارد دلخواهتان را قرار دهید.' : 'موردی با این فیلتر یافت نشد.'
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 958,
+                                    lineNumber: 960,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "divide-y divide-slate-100 dark:divide-[#232C3F]/70",
@@ -1718,18 +1727,18 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                         className: "w-4 h-4 text-indigo-600"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 983,
+                                                        lineNumber: 985,
                                                         columnNumber: 29
                                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Square$3e$__["Square"], {
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                        lineNumber: 985,
+                                                        lineNumber: 987,
                                                         columnNumber: 29
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 976,
+                                                    lineNumber: 978,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1744,7 +1753,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                     children: shownDe
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 990,
+                                                                    lineNumber: 992,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 pluralText && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1758,19 +1767,19 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                             children: pluralText
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                            lineNumber: 998,
+                                                                            lineNumber: 1000,
                                                                             columnNumber: 38
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                    lineNumber: 994,
+                                                                    lineNumber: 996,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 989,
+                                                            lineNumber: 991,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1778,7 +1787,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: it.fa
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1002,
+                                                            lineNumber: 1004,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1789,13 +1798,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             ].filter(Boolean).join(' · ')
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1003,
+                                                            lineNumber: 1005,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 988,
+                                                    lineNumber: 990,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1810,12 +1819,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-4 h-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 1014,
+                                                                lineNumber: 1016,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1008,
+                                                            lineNumber: 1010,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         otherFolders.length > 0 && onMoveItems && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1829,12 +1838,12 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 1025,
+                                                                lineNumber: 1027,
                                                                 columnNumber: 31
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1017,
+                                                            lineNumber: 1019,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         it.type !== 'word' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1848,7 +1857,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                             children: "تحلیل"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1029,
+                                                            lineNumber: 1031,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1860,47 +1869,47 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                                lineNumber: 1045,
+                                                                lineNumber: 1047,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                            lineNumber: 1039,
+                                                            lineNumber: 1041,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1007,
+                                                    lineNumber: 1009,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, it.key, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 970,
+                                            lineNumber: 972,
                                             columnNumber: 23
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 964,
+                                    lineNumber: 966,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                            lineNumber: 611,
+                            lineNumber: 613,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 510,
+                        lineNumber: 512,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                lineNumber: 376,
+                lineNumber: 378,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1913,7 +1922,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                 children: "مرکز رسانه درس (ویدیو و فایل صوتی)"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                lineNumber: 1061,
+                                lineNumber: 1063,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1926,13 +1935,13 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                lineNumber: 1064,
+                                lineNumber: 1066,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 1060,
+                        lineNumber: 1062,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     videos.length === 0 && audioCols.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1940,7 +1949,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                         children: "در فایل JSON این درس ویدیو یا فایل صوتی مجزا تعریف نشده است. اگر در نسخه‌های بعدی JSON اضافه کنید به‌صورت خودکار اینجا نمایش داده می‌شوند."
                     }, void 0, false, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 1070,
+                        lineNumber: 1072,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "grid grid-cols-1 md:grid-cols-2 gap-3.5",
@@ -1955,20 +1964,20 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1081,
+                                                    lineNumber: 1083,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: v.title
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1082,
+                                                    lineNumber: 1084,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 1080,
+                                            lineNumber: 1082,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         v.description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1976,7 +1985,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             children: v.description
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 1085,
+                                            lineNumber: 1087,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         v.url && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1990,19 +1999,19 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1095,
+                                                    lineNumber: 1097,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 1088,
+                                            lineNumber: 1090,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, v.id, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 1076,
+                                    lineNumber: 1078,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))),
                             audioCols.map((ac)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2015,20 +2024,20 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1106,
+                                                    lineNumber: 1108,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: ac.title
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                                    lineNumber: 1107,
+                                                    lineNumber: 1109,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 1105,
+                                            lineNumber: 1107,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2039,25 +2048,25 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                            lineNumber: 1109,
+                                            lineNumber: 1111,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, ac.id, true, {
                                     fileName: "[project]/src/components/SavedFoldersView.tsx",
-                                    lineNumber: 1101,
+                                    lineNumber: 1103,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/SavedFoldersView.tsx",
-                        lineNumber: 1074,
+                        lineNumber: 1076,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                lineNumber: 1059,
+                lineNumber: 1061,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DeleteFolderModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DeleteFolderModal"], {
@@ -2070,7 +2079,7 @@ const SavedFoldersView = ({ book, lesson, folders, onCreateFolder, onUpdateFolde
                 }
             }, void 0, false, {
                 fileName: "[project]/src/components/SavedFoldersView.tsx",
-                lineNumber: 1118,
+                lineNumber: 1120,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]

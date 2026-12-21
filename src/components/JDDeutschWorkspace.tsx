@@ -89,6 +89,7 @@ import {
   saveUserPlaylistCloud,
   saveUserQuizCloud,
   saveWordSrsCloud,
+  saveWordToSharedDictionary,
   type CatalogBookMeta,
 } from '@/lib/cloudCatalog';
 import { useFirebaseAuth } from './FirebaseProvider';
@@ -118,6 +119,7 @@ import { CompleteLessonModal } from './CompleteLessonModal';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
 import { LessonMediaView } from './LessonMediaView';
+import { ScrollToTopButton } from './ScrollToTopButton';
 
 const PRIMARY_NAV_ITEMS: Array<{
   id: ActiveRoute;
@@ -907,6 +909,19 @@ export function JDDeutschWorkspace() {
 
     if (syncedFolder && user?.emailVerified) {
       void saveUserFolderCloud(user.uid, syncedFolder).catch(() => {});
+    }
+    if (user?.emailVerified) {
+      void saveWordToSharedDictionary(word, activeBook.level);
+      if (activeBook.source !== 'downloaded') {
+        const updatedBook = {
+          ...activeBook,
+          updatedAt: Date.now(),
+          lessons: activeBook.lessons.map((l) =>
+            l.id !== activeLesson.id ? l : { ...l, words: [word, ...l.words] }
+          ),
+        };
+        void savePersonalBookCloud(user.uid, updatedBook).catch(() => {});
+      }
     }
     showToast(
       syncedFolder
@@ -2036,21 +2051,21 @@ export function JDDeutschWorkspace() {
   }, [state.books, cloudBooks]);
 
   return (
-    <div className="min-h-screen bg-[#f8f9fc] dark:bg-[#0b0f1c] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-dvh bg-[#f8f9fc] dark:bg-[#0b0f1c] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Clean 3-Zone Top Bar */}
-      <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b0f1c]/90 backdrop-blur-md">
-        <div className="h-full max-w-[1260px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-40 pt-safe border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b0f1c]/90 backdrop-blur-md">
+        <div className="h-15 sm:h-16 max-w-[1260px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-8">
           {/* Zone 1: Brand Wordmark (single text element) */}
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="font-de font-extrabold text-[19px] text-slate-900 dark:text-white tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-de font-extrabold text-[17px] sm:text-[19px] text-slate-900 dark:text-white tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
           >
             JD Deutsch
           </button>
 
           {/* Zone 2: 5 clean single-line navigation links */}
-          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium">
+          <nav className="hidden md:flex items-center md:gap-4 lg:gap-7 text-[13.5px] lg:text-[14px] font-medium">
             {PRIMARY_NAV_ITEMS.map((item) => {
               const active =
                 route === item.id || (item.id === 'library' && inBookContext);
@@ -2075,7 +2090,7 @@ export function JDDeutschWorkspace() {
           </nav>
 
           {/* Zone 3: Primary Action (plus quiet theme & PWA install) */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
             <PWAInstallButton />
             <button
               type="button"
@@ -2093,13 +2108,15 @@ export function JDDeutschWorkspace() {
             <button
               type="button"
               onClick={() => setAuthModalOpen(true)}
-              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 sm:gap-2 h-9 px-3 sm:px-4 rounded-xl text-[12.5px] sm:text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               {user ? (
-                <span>{(user.displayName || user.email || 'حساب').slice(0, 12)}</span>
+                <span className="max-w-[84px] sm:max-w-[120px] truncate">
+                  {user.displayName || user.email || 'حساب'}
+                </span>
               ) : (
                 <>
-                  <LogIn className="w-3.5 h-3.5" />
+                  <LogIn className="w-3.5 h-3.5 shrink-0" />
                   <span>ورود</span>
                 </>
               )}
@@ -2111,9 +2128,9 @@ export function JDDeutschWorkspace() {
       {/* Focused Book Workspace Sub-Header Bar (shown ONLY inside a book) */}
       {inBookContext && activeBook && (
         <div className="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#101627]">
-          <div className="max-w-[1260px] mx-auto px-4 sm:px-6 pt-3 pb-0 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
+          <div className="max-w-[1260px] mx-auto px-3 sm:px-6 pt-2.5 sm:pt-3 pb-0 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 min-w-0 flex-1">
                 <button
                   type="button"
                   onClick={() => handleNavigate('library')}
@@ -2126,7 +2143,7 @@ export function JDDeutschWorkspace() {
                 <button
                   type="button"
                   onClick={() => setRoute('book')}
-                  className="font-de text-[15px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="font-de text-[14.5px] sm:text-[15px] font-bold text-slate-900 dark:text-white truncate max-w-[160px] sm:max-w-[260px] cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"
                 >
                   {activeBook.name}
                 </button>
@@ -2135,7 +2152,7 @@ export function JDDeutschWorkspace() {
                   onChange={(e) =>
                     setState((prev) => ({ ...prev, activeLessonId: e.target.value }))
                   }
-                  className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b1020] text-[12.5px] font-medium text-slate-800 dark:text-slate-100 max-w-[200px] cursor-pointer"
+                  className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b1020] text-[12.5px] font-medium text-slate-800 dark:text-slate-100 max-w-[155px] sm:max-w-[220px] cursor-pointer"
                   aria-label="انتخاب درس"
                 >
                   {activeBook.lessons.map((l) => (
@@ -2146,7 +2163,7 @@ export function JDDeutschWorkspace() {
                 </select>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() =>
@@ -2172,7 +2189,7 @@ export function JDDeutschWorkspace() {
               </div>
             </div>
 
-            <nav className="flex items-center gap-1 overflow-x-auto pb-0 -mb-px">
+            <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0 -mb-px">
               {BOOK_TAB_ITEMS.map((t) => {
                 const Icon = t.icon;
                 const active = route === t.id;
@@ -2198,7 +2215,7 @@ export function JDDeutschWorkspace() {
       )}
 
       {/* Spacious Centered Main Content */}
-      <main className="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 lg:pb-12">
+      <main className="flex-1 w-full max-w-[1260px] mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-10 lg:pb-12">
         {booting && state.books.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-12 text-center text-[14.5px] text-slate-500">
             در حال بارگذاری داده‌های آموزشی...
@@ -2554,26 +2571,28 @@ export function JDDeutschWorkspace() {
       </main>
 
       {/* Compact Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0b0f1c]/95 backdrop-blur-md grid grid-cols-5">
-        {mobileNavItems.map((item) => {
-          const Icon = item.icon;
-          const active = route === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleNavigate(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-semibold whitespace-nowrap cursor-pointer ${
-                active
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : 'text-slate-500 dark:text-slate-400'
-              }`}
-            >
-              <Icon className="w-4.5 h-4.5" />
-              <span>{item.shortLabel}</span>
-            </button>
-          );
-        })}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 pb-safe border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0b0f1c]/95 backdrop-blur-md">
+        <div className="h-16 grid grid-cols-5">
+          {mobileNavItems.map((item) => {
+            const Icon = item.icon;
+            const active = route === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleNavigate(item.id)}
+                className={`flex flex-col items-center justify-center gap-0.5 px-0.5 min-w-0 text-[10px] sm:text-[10.5px] font-semibold cursor-pointer transition-colors ${
+                  active
+                    ? 'text-indigo-600 dark:text-indigo-400'
+                    : 'text-slate-500 dark:text-slate-400'
+                }`}
+              >
+                <Icon className="w-[19px] h-[19px] shrink-0" />
+                <span className="truncate max-w-full leading-tight">{item.shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* Account / Google Sign-In Modal */}
@@ -2585,7 +2604,7 @@ export function JDDeutschWorkspace() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-6 space-y-5 shadow-2xl"
+            className="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-5 sm:p-6 space-y-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -2802,7 +2821,7 @@ export function JDDeutschWorkspace() {
           aria-modal="true"
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-5 space-y-4 shadow-2xl"
+            className="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] p-4 sm:p-5 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -2860,28 +2879,30 @@ export function JDDeutschWorkspace() {
                 <FolderPlus className="w-3.5 h-3.5 text-indigo-500" />
                 ساخت پوشه جدید و ذخیره در آن
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <input
                   type="text"
                   value={quickFolderName}
                   onChange={(e) => setQuickFolderName(e.target.value)}
                   placeholder="نام پوشه جدید (مثل لغات سفر)"
-                  className="flex-1 min-w-0 h-9 px-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                  className="w-full sm:flex-1 min-w-0 h-9 px-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
                 />
-                <ColorSwatchPicker
-                  value={quickFolderColor}
-                  onChange={setQuickFolderColor}
-                  colors={QUICK_FOLDER_COLORS}
-                  label="رنگ پوشه"
-                />
-                <button
-                  type="submit"
-                  disabled={!quickFolderName.trim()}
-                  className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 disabled:opacity-45 cursor-pointer"
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  ذخیره
-                </button>
+                <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start">
+                  <ColorSwatchPicker
+                    value={quickFolderColor}
+                    onChange={setQuickFolderColor}
+                    colors={QUICK_FOLDER_COLORS}
+                    label="رنگ پوشه"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!quickFolderName.trim()}
+                    className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 disabled:opacity-45 cursor-pointer"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    ذخیره
+                  </button>
+                </div>
               </div>
             </form>
           </div>
@@ -2891,13 +2912,13 @@ export function JDDeutschWorkspace() {
       {/* Global Search Modal (Cmd/Ctrl + K) */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-[65] flex items-start justify-center pt-20 p-4 bg-slate-950/55 backdrop-blur-xs"
+          className="fixed inset-0 z-[65] flex items-start justify-center pt-12 sm:pt-20 p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs"
           onClick={() => setSearchOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="w-full max-w-xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] overflow-hidden shadow-2xl"
+            className="w-full max-w-xl max-h-[82dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
@@ -2990,9 +3011,12 @@ export function JDDeutschWorkspace() {
         onNotify={showToast}
       />
 
+      {/* Floating Scroll-to-Top Button (works across all long pages) */}
+      <ScrollToTopButton />
+
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-bold shadow-xl whitespace-nowrap">
+        <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6 left-1/2 -translate-x-1/2 z-[80] max-w-[calc(100vw-2rem)] px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[13px] font-bold shadow-xl text-center leading-snug break-words">
           {toast}
         </div>
       )}

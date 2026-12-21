@@ -31,7 +31,7 @@ class ErrorBoundary extends __TURBOPACK__imported__module__$5b$project$5d2f$node
         if (this.state.hasError) {
             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 dir: "rtl",
-                className: "min-h-screen flex items-center justify-center bg-[#f4f5fa] dark:bg-[#0c1021] text-slate-900 dark:text-slate-100 p-6",
+                className: "min-h-dvh flex items-center justify-center bg-[#f4f5fa] dark:bg-[#0c1021] text-slate-900 dark:text-slate-100 p-4 sm:p-6",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "max-w-md w-full rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-7 text-center space-y-4",
                     children: [
@@ -267,7 +267,7 @@ function PWAProvider() {
     }, []);
     if (isOnline) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "fixed bottom-20 lg:bottom-4 left-4 z-50 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl backdrop-blur-sm",
+        className: "fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 sm:inset-x-auto sm:left-4 z-50 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl backdrop-blur-sm max-w-sm",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$wifi$2d$off$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__WifiOff$3e$__["WifiOff"], {
                 className: "w-4 h-4 shrink-0"
@@ -277,6 +277,7 @@ function PWAProvider() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                className: "leading-snug",
                 children: "حالت آفلاین — از اطلاعات ذخیره‌شده استفاده می‌شود"
             }, void 0, false, {
                 fileName: "[project]/src/components/PWAProvider.tsx",
@@ -356,6 +357,8 @@ __turbopack_context__.s([
     ()=>saveUserQuizCloud,
     "saveWordSrsCloud",
     ()=>saveWordSrsCloud,
+    "saveWordToSharedDictionary",
+    ()=>saveWordToSharedDictionary,
     "setUserSubscription",
     ()=>setUserSubscription,
     "submitSubscriptionRequest",
@@ -661,6 +664,19 @@ async function deletePersonalBookCloud(_uid, bookId) {
         });
     } catch  {
     // non-fatal cleanup
+    }
+}
+async function saveWordToSharedDictionary(word, level) {
+    try {
+        await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$firebase$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["authFetch"])('/api/dictionary', {
+            method: 'POST',
+            body: JSON.stringify({
+                word,
+                level
+            })
+        });
+    } catch  {
+    // non-fatal background dictionary contribution
     }
 }
 }),"[project]/src/lib/firebase.ts [app-ssr] (ecmascript)",((__turbopack_context__) => {

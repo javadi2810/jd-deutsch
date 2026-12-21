@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import { catalogMedia } from '@/db/schema.ts';
 import { isTokenAdmin, sanitizeId, verifyBearerRequest } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbDelete } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -19,6 +20,10 @@ export async function DELETE(
   const safeId = sanitizeId(mediaId, 'media');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      await sbDelete('catalog_media', { id: `eq.${safeId}` });
+      return NextResponse.json({ ok: true });
+    }
     await db.delete(catalogMedia).where(eq(catalogMedia.id, safeId));
     return NextResponse.json({ ok: true });
   } catch (error) {

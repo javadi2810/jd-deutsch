@@ -3,6 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import { bookReviews } from '@/db/schema.ts';
 import { isTokenAdmin, sanitizeId, verifyBearerRequest } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbDelete, sbSelectOne } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -20,6 +21,26 @@ export async function DELETE(
   const safeReviewId = sanitizeId(reviewId, 'rev');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      const existing = await sbSelectOne<{ author_uid: string }>('book_reviews', {
+        select: 'author_uid',
+        book_id: `eq.${safeBookId}`,
+        id: `eq.${safeReviewId}`,
+      });
+      if (!existing) {
+        return NextResponse.json({ error: 'Not found' }, { status: 404 });
+      }
+      const isAdmin = await isTokenAdmin(decoded);
+      if (!isAdmin && existing.author_uid !== decoded.uid) {
+        return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+      }
+      await sbDelete('book_reviews', {
+        book_id: `eq.${safeBookId}`,
+        id: `eq.${safeReviewId}`,
+      });
+      return NextResponse.json({ ok: true });
+    }
+
     const [existing] = await db
       .select({ authorUid: bookReviews.authorUid })
       .from(bookReviews)

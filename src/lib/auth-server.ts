@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { adminAuth } from './firebase-admin.ts';
 import { db } from '../db/index.ts';
 import { admins, users } from '../db/schema.ts';
+import { isSupabaseRestConfigured, sbInsert, sbSelectOne } from './supabase-rest.ts';
 
 export const PRIMARY_ADMIN_EMAILS = [
   'jddeutsch2810@gmail.com',
@@ -53,6 +54,13 @@ export async function isTokenAdmin(decoded: DecodedIdToken): Promise<boolean> {
   if (!decoded.email_verified) return false;
   if (isPrimaryAdminEmail(decoded.email)) return true;
   try {
+    if (isSupabaseRestConfigured()) {
+      const row = await sbSelectOne<{ uid: string }>('admins', {
+        select: 'uid',
+        uid: `eq.${decoded.uid}`,
+      });
+      return Boolean(row);
+    }
     const [row] = await db
       .select({ uid: admins.uid })
       .from(admins)
@@ -72,8 +80,63 @@ export async function upsertUserFromToken(decoded: DecodedIdToken) {
   const initials = makeInitials(rawName);
   const avatarColor = pickAvatarColor(decoded.uid);
   const now = new Date();
+  const nowIso = now.toISOString();
 
   try {
+    if (isSupabaseRestConfigured()) {
+      const existing = await sbSelectOne<{
+        uid: string;
+        role: string;
+        avatar_color: string;
+        created_at: string;
+      }>('users', {
+        select: 'uid,role,avatar_color,created_at',
+        uid: `eq.${decoded.uid}`,
+      });
+
+      const role = isPrimaryAdminEmail(decoded.email)
+        ? 'admin'
+        : existing?.role || 'learner';
+
+      const [saved] = await sbInsert<{
+        uid: string;
+        email: string;
+        display_name: string;
+        photo_url: string;
+        role: string;
+        initials: string;
+        avatar_color: string;
+        created_at: string;
+        updated_at: string;
+      }>(
+        'users',
+        {
+          uid: decoded.uid,
+          email,
+          display_name: rawName,
+          photo_url: photoUrl,
+          role,
+          initials,
+          avatar_color: existing?.avatar_color || avatarColor,
+          created_at: existing?.created_at || nowIso,
+          updated_at: nowIso,
+        },
+        { upsert: true, onConflict: 'uid', returning: true }
+      );
+
+      return {
+        uid: saved?.uid || decoded.uid,
+        email: saved?.email ?? email,
+        displayName: saved?.display_name ?? rawName,
+        photoUrl: saved?.photo_url ?? photoUrl,
+        role: saved?.role ?? role,
+        initials: saved?.initials ?? initials,
+        avatarColor: saved?.avatar_color ?? avatarColor,
+        createdAt: saved?.created_at ? new Date(saved.created_at) : now,
+        updatedAt: saved?.updated_at ? new Date(saved.updated_at) : now,
+      };
+    }
+
     const [row] = await db
       .insert(users)
       .values({

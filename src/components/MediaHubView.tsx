@@ -451,7 +451,7 @@ export const MediaHubView: React.FC<MediaHubViewProps> = ({
 
       {/* Tabs + Search Bar */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 self-start">
+        <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 self-start max-w-full overflow-x-auto no-scrollbar">
           {[
             { id: 'video' as const, label: `فیلم و سریال (${allVideos.length})`, icon: Film },
             { id: 'audio' as const, label: `آدیو و پادکست (${allAudios.length})`, icon: Headphones },
@@ -1043,7 +1043,7 @@ export const MediaHubView: React.FC<MediaHubViewProps> = ({
             aria-modal="true"
           >
             <div
-              className="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-700 bg-[#0d1224] text-white shadow-2xl"
+              className="w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-700 bg-[#0d1224] text-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
@@ -1197,7 +1197,7 @@ export const MediaHubView: React.FC<MediaHubViewProps> = ({
 
       {/* === DOCKED MINI AUDIO PLAYER === */}
       {currentTrack && (
-        <div className="fixed bottom-16 lg:bottom-4 inset-x-3 lg:right-[17rem] lg:left-5 z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[min(calc(100vw-2rem),1212px)] z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl p-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <audio
             ref={audioRef}
             src={currentTrack.url}

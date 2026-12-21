@@ -551,10 +551,10 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 flex flex-wrap items-center gap-3",
+                    className: "rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-4 flex flex-wrap items-center gap-2.5 sm:gap-3",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5",
+                            className: "inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 max-w-full overflow-x-auto no-scrollbar",
                             children: [
                                 {
                                     id: 'srs',
@@ -700,47 +700,56 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                     onSubmit: handleCreateFolderSubmit,
-                                    className: "flex items-center gap-2 w-full sm:w-auto sm:min-w-[290px]",
+                                    className: "flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:min-w-[290px]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                             type: "text",
                                             value: newFolderName,
                                             onChange: (e)=>setNewFolderName(e.target.value),
                                             placeholder: "نام پوشه جدید...",
-                                            className: "flex-1 min-w-[150px] h-8 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                                            className: "w-full sm:flex-1 min-w-0 h-9 sm:h-8 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
                                             lineNumber: 624,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
-                                            value: newFolderColor,
-                                            onChange: setNewFolderColor,
-                                            colors: FOLDER_COLORS,
-                                            size: "sm",
-                                            label: "رنگ پوشه"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 631,
-                                            columnNumber: 15
-                                        }, ("TURBOPACK compile-time value", void 0)),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "submit",
-                                            disabled: !newFolderName.trim(),
-                                            className: "inline-flex items-center gap-1 h-8 px-3 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
-                                                    className: "w-3.5 h-3.5"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
+                                                    value: newFolderColor,
+                                                    onChange: setNewFolderColor,
+                                                    colors: FOLDER_COLORS,
+                                                    size: "sm",
+                                                    label: "رنگ پوشه"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 643,
+                                                    lineNumber: 632,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
-                                                "ساخت"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "submit",
+                                                    disabled: !newFolderName.trim(),
+                                                    className: "inline-flex items-center gap-1 h-9 sm:h-8 px-3 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
+                                                            className: "w-3.5 h-3.5"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/FlashcardsView.tsx",
+                                                            lineNumber: 644,
+                                                            columnNumber: 19
+                                                        }, ("TURBOPACK compile-time value", void 0)),
+                                                        "ساخت"
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/src/components/FlashcardsView.tsx",
+                                                    lineNumber: 639,
+                                                    columnNumber: 17
+                                                }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 638,
+                                            lineNumber: 631,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
@@ -774,7 +783,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 664,
+                                                    lineNumber: 666,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -782,13 +791,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.count
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 665,
+                                                    lineNumber: 667,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 663,
+                                            lineNumber: 665,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -799,32 +808,32 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 670,
+                                                    lineNumber: 672,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 selected && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
                                                     className: "w-4 h-4 text-indigo-500 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 673,
+                                                    lineNumber: 675,
                                                     columnNumber: 34
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 669,
+                                            lineNumber: 671,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, d.id, true, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 653,
+                                    lineNumber: 655,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0));
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 649,
+                            lineNumber: 651,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
@@ -843,14 +852,14 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                     className: "w-4.5 h-4.5 text-emerald-500"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 684,
+                                    lineNumber: 686,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 "دسته‌های هوشمند (درس و کل کتاب)"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 683,
+                            lineNumber: 685,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -867,7 +876,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                             children: d.count
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 701,
+                                            lineNumber: 703,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -877,7 +886,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 705,
+                                                    lineNumber: 707,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -885,31 +894,31 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.sub
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 706,
+                                                    lineNumber: 708,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 704,
+                                            lineNumber: 706,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, d.id, true, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 691,
+                                    lineNumber: 693,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0));
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 687,
+                            lineNumber: 689,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                    lineNumber: 682,
+                    lineNumber: 684,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -923,7 +932,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                     children: "نشان‌دارهای کل کتاب"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 719,
+                                    lineNumber: 721,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -947,14 +956,14 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             fill: "currentColor"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 736,
+                                                            lineNumber: 738,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         d.label
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 735,
+                                                    lineNumber: 737,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -962,25 +971,25 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.count
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 739,
+                                                    lineNumber: 741,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, d.id, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 725,
+                                            lineNumber: 727,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 720,
+                                    lineNumber: 722,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 718,
+                            lineNumber: 720,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -991,7 +1000,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                     children: "بر اساس آرتیکل"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 749,
+                                    lineNumber: 751,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1019,13 +1028,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 765,
+                                                            lineNumber: 767,
                                                             columnNumber: 33
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 764,
+                                                    lineNumber: 766,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1033,25 +1042,25 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.count
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 767,
+                                                    lineNumber: 769,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, d.id, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 754,
+                                            lineNumber: 756,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 750,
+                                    lineNumber: 752,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 748,
+                            lineNumber: 750,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1062,11 +1071,11 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                     children: "جعبه‌های لایتنر (SRS)"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 777,
+                                    lineNumber: 779,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "grid grid-cols-5 gap-2",
+                                    className: "grid grid-cols-3 sm:grid-cols-5 gap-2",
                                     children: boxDecks.map((d)=>{
                                         const selected = selectedDeckIds.includes(d.id);
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1079,7 +1088,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.count
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 792,
+                                                    lineNumber: 794,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1087,31 +1096,31 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: d.label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 795,
+                                                    lineNumber: 797,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, d.id, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 782,
+                                            lineNumber: 784,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 778,
+                                    lineNumber: 780,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 776,
+                            lineNumber: 778,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                    lineNumber: 717,
+                    lineNumber: 719,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
@@ -1150,14 +1159,14 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 834,
+                                                lineNumber: 836,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             "همه پوشه‌ها"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 826,
+                                        lineNumber: 828,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1165,13 +1174,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: activeDeckTitle
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 837,
+                                        lineNumber: 839,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 825,
+                                lineNumber: 827,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1187,21 +1196,21 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 853,
+                                                lineNumber: 855,
                                                 columnNumber: 27
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
                                                 className: "w-3.5 h-3.5",
                                                 fill: "currentColor"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 853,
+                                                lineNumber: 855,
                                                 columnNumber: 63
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             autoPlay ? 'توقف' : 'پخش پشت‌سرهم'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 843,
+                                        lineNumber: 845,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1213,20 +1222,20 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 862,
+                                                lineNumber: 864,
                                                 columnNumber: 39
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sliders$2d$horizontal$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__SlidersHorizontal$3e$__["SlidersHorizontal"], {
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 862,
+                                                lineNumber: 864,
                                                 columnNumber: 78
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             studyMode === 'srs' ? 'SRS' : studyMode === 'free' ? 'آزاد' : 'املا'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 857,
+                                        lineNumber: 859,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -1239,7 +1248,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 children: "0.7×"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 871,
+                                                lineNumber: 873,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1247,7 +1256,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 children: "0.85×"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 872,
+                                                lineNumber: 874,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1255,7 +1264,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 children: "0.9×"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 873,
+                                                lineNumber: 875,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1263,13 +1272,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                 children: "1×"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 874,
+                                                lineNumber: 876,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 866,
+                                        lineNumber: 868,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1277,19 +1286,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: deck.length ? `${Math.min(index + 1, deck.length)}/${deck.length}` : '0/0'
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 877,
+                                        lineNumber: 879,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 842,
+                                lineNumber: 844,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 824,
+                        lineNumber: 826,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1301,18 +1310,18 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                             }
                         }, void 0, false, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 884,
+                            lineNumber: 886,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 883,
+                        lineNumber: 885,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                lineNumber: 823,
+                lineNumber: 825,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             !current ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1322,7 +1331,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                         className: "w-12 h-12 text-emerald-500 mx-auto"
                     }, void 0, false, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 894,
+                        lineNumber: 896,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1330,7 +1339,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                         children: "لغتی در این دسته باقی نمانده است"
                     }, void 0, false, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 895,
+                        lineNumber: 897,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1342,20 +1351,20 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 className: "w-4 h-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 903,
+                                lineNumber: 905,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             "انتخاب پوشه یا دسته دیگر"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 898,
+                        lineNumber: 900,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                lineNumber: 893,
+                lineNumber: 895,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)) : studyMode === 'type' ? /* === TYPING & SPELLING MODE === */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-[28px] border border-indigo-400/35 bg-gradient-to-br from-[#1b2247] via-[#1c254e] to-[#141a35] text-white p-7 sm:p-10 space-y-6 shadow-2xl",
@@ -1367,7 +1376,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 children: "حالت املا و تایپ آلمانی"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 911,
+                                lineNumber: 913,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1382,20 +1391,20 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         className: "w-3.5 h-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 920,
+                                        lineNumber: 922,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     "شنیدن تلفظ"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 912,
+                                lineNumber: 914,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 910,
+                        lineNumber: 912,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1406,7 +1415,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 children: current.fa
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 926,
+                                lineNumber: 928,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             showHint && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1420,13 +1429,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 928,
+                                lineNumber: 930,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 925,
+                        lineNumber: 927,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -1446,7 +1455,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 className: "w-full px-4 py-3.5 rounded-2xl text-[18px] font-de text-center bg-black/30 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 936,
+                                lineNumber: 938,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1458,7 +1467,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: "بررسی پاسخ"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 949,
+                                        lineNumber: 951,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1468,7 +1477,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: "راهنما"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 955,
+                                        lineNumber: 957,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1483,19 +1492,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: "کارت بعدی"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 962,
+                                        lineNumber: 964,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 948,
+                                lineNumber: 950,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 935,
+                        lineNumber: 937,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     typeResult !== 'idle' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1508,13 +1517,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         className: "w-5 h-5 text-emerald-300 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 987,
+                                        lineNumber: 989,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$alert$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__AlertCircle$3e$__["AlertCircle"], {
                                         className: "w-5 h-5 text-rose-300 shrink-0"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 989,
+                                        lineNumber: 991,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1522,13 +1531,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: typeResult === 'correct' ? 'آفرین! دقیقاً درست نوشتید.' : `پاسخ درست: ${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$audio$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["isNounArticle"])(current.art) ? `${current.art} ` : ''}${current.de}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 991,
+                                        lineNumber: 993,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 985,
+                                lineNumber: 987,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1543,19 +1552,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 children: "بعدی"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 997,
+                                lineNumber: 999,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 978,
+                        lineNumber: 980,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                lineNumber: 909,
+                lineNumber: 911,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)) : /* === 3D FLIP CARD (SRS / FREE MODE) === */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                 children: [
@@ -1589,7 +1598,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                 className: `w-2 h-2 rounded-full ${dot <= box ? 'bg-emerald-400' : 'bg-white/20'}`
                                                             }, dot, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1034,
+                                                                lineNumber: 1036,
                                                                 columnNumber: 23
                                                             }, ("TURBOPACK compile-time value", void 0))),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1601,13 +1610,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1041,
+                                                            lineNumber: 1043,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1032,
+                                                    lineNumber: 1034,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1625,12 +1634,12 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                         fill: current.heart ? 'currentColor' : 'none'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                        lineNumber: 1052,
+                                                                        lineNumber: 1054,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1047,
+                                                                    lineNumber: 1049,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1642,12 +1651,12 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                         fill: current.star ? 'currentColor' : 'none'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                        lineNumber: 1059,
+                                                                        lineNumber: 1061,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1054,
+                                                                    lineNumber: 1056,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1659,18 +1668,18 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                         fill: current.fire ? 'currentColor' : 'none'
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                        lineNumber: 1066,
+                                                                        lineNumber: 1068,
                                                                         columnNumber: 27
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1061,
+                                                                    lineNumber: 1063,
                                                                     columnNumber: 25
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1046,
+                                                            lineNumber: 1048,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         book && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1695,24 +1704,24 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                 className: "w-4 h-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1092,
+                                                                lineNumber: 1094,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1071,
+                                                            lineNumber: 1073,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1044,
+                                                    lineNumber: 1046,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1031,
+                                            lineNumber: 1033,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1728,7 +1737,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                 children: current.art
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1103,
+                                                                lineNumber: 1105,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1736,13 +1745,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                 children: current.de
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1107,
+                                                                lineNumber: 1109,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                        lineNumber: 1101,
+                                                        lineNumber: 1103,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     showPlural && (()=>{
@@ -1758,7 +1767,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                             children: "جمع:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                            lineNumber: 1117,
+                                                                            lineNumber: 1119,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1767,18 +1776,18 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                             children: pluralText
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                            lineNumber: 1118,
+                                                                            lineNumber: 1120,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1116,
+                                                                    lineNumber: 1118,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1115,
+                                                                lineNumber: 1117,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0));
                                                         }
@@ -1788,7 +1797,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                 children: "بدون جمع ثبت‌شده"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                lineNumber: 1125,
+                                                                lineNumber: 1127,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0));
                                                         }
@@ -1804,25 +1813,25 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                        lineNumber: 1133,
+                                                        lineNumber: 1135,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 1100,
+                                                lineNumber: 1102,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                                 className: "text-[32px] sm:text-[40px] font-extrabold text-white leading-snug",
                                                 children: current.fa
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                lineNumber: 1139,
+                                                lineNumber: 1141,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1098,
+                                            lineNumber: 1100,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1841,14 +1850,14 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1155,
+                                                            lineNumber: 1157,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "تلفظ (S)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1146,
+                                                    lineNumber: 1148,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1859,19 +1868,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1158,
+                                                    lineNumber: 1160,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1145,
+                                            lineNumber: 1147,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 1028,
+                                    lineNumber: 1030,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1885,7 +1894,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$audio$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["isNounArticle"])(current.art) ? `${current.art} ${current.de}` : current.de
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1167,
+                                                    lineNumber: 1169,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1900,20 +1909,20 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1178,
+                                                            lineNumber: 1180,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "برگشت"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1170,
+                                                    lineNumber: 1172,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1166,
+                                            lineNumber: 1168,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1924,7 +1933,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: current.fa
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1184,
+                                                    lineNumber: 1186,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 showPlural && (()=>{
@@ -1940,7 +1949,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                     children: "جمع:"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1193,
+                                                                    lineNumber: 1195,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1949,18 +1958,18 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                     children: pluralText
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1194,
+                                                                    lineNumber: 1196,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1192,
+                                                            lineNumber: 1194,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                        lineNumber: 1191,
+                                                        lineNumber: 1193,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })(),
@@ -1969,13 +1978,13 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                     children: current.note
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1200,
+                                                    lineNumber: 1202,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1183,
+                                            lineNumber: 1185,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         allExamples.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1993,7 +2002,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                     children: sentence.de
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1218,
+                                                                    lineNumber: 1220,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2005,18 +2014,18 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                         className: "w-3.5 h-3.5"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                        lineNumber: 1227,
+                                                                        lineNumber: 1229,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1221,
+                                                                    lineNumber: 1223,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1217,
+                                                            lineNumber: 1219,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         sentence.fa && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2024,7 +2033,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                             children: sentence.fa
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1231,
+                                                            lineNumber: 1233,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2035,7 +2044,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                     children: label
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1236,
+                                                                    lineNumber: 1238,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2047,122 +2056,122 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                                                             className: "w-3 h-3"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                            lineNumber: 1242,
+                                                                            lineNumber: 1244,
                                                                             columnNumber: 29
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         "تحلیل جمله"
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                                    lineNumber: 1237,
+                                                                    lineNumber: 1239,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                            lineNumber: 1235,
+                                                            lineNumber: 1237,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, sentence.id, true, {
                                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                                    lineNumber: 1213,
+                                                    lineNumber: 1215,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1208,
+                                            lineNumber: 1210,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {}, void 0, false, {
                                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                                            lineNumber: 1250,
+                                            lineNumber: 1252,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/FlashcardsView.tsx",
-                                    lineNumber: 1165,
+                                    lineNumber: 1167,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/FlashcardsView.tsx",
-                            lineNumber: 1016,
+                            lineNumber: 1018,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 1015,
+                        lineNumber: 1017,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     flipped && studyMode === 'srs' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid grid-cols-3 gap-3",
+                        className: "grid grid-cols-3 gap-2 sm:gap-3",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>handleRate('bad'),
-                                className: "card-lift rounded-2xl border border-rose-500/35 bg-rose-500/12 hover:bg-rose-500/22 py-3.5 px-3 text-center cursor-pointer",
+                                className: "card-lift rounded-2xl border border-rose-500/35 bg-rose-500/12 hover:bg-rose-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[15px] font-extrabold text-rose-600 dark:text-rose-300",
+                                        className: "text-[13.5px] sm:text-[15px] font-extrabold text-rose-600 dark:text-rose-300",
                                         children: "بلد نبودم"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1264,
+                                        lineNumber: 1266,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[11px] text-rose-600/80 dark:text-rose-300/80 mt-0.5",
-                                        children: "10 دقیقه بعد · 1"
+                                        className: "text-[10.5px] sm:text-[11px] text-rose-600/80 dark:text-rose-300/80 mt-0.5",
+                                        children: "10 دقیقه · 1"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1265,
+                                        lineNumber: 1267,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1259,
+                                lineNumber: 1261,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>handleRate('medium'),
-                                className: "card-lift rounded-2xl border border-amber-500/35 bg-amber-500/12 hover:bg-amber-500/22 py-3.5 px-3 text-center cursor-pointer",
+                                className: "card-lift rounded-2xl border border-amber-500/35 bg-amber-500/12 hover:bg-amber-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[15px] font-extrabold text-amber-700 dark:text-amber-300",
+                                        className: "text-[13.5px] sm:text-[15px] font-extrabold text-amber-700 dark:text-amber-300",
                                         children: "نصفه"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1272,
+                                        lineNumber: 1274,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5",
-                                        children: "مرور فردا · 2"
+                                        className: "text-[10.5px] sm:text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5",
+                                        children: "فردا · 2"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1273,
+                                        lineNumber: 1275,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1267,
+                                lineNumber: 1269,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: ()=>handleRate('good'),
-                                className: "card-lift rounded-2xl border border-emerald-500/35 bg-emerald-500/12 hover:bg-emerald-500/22 py-3.5 px-3 text-center cursor-pointer",
+                                className: "card-lift rounded-2xl border border-emerald-500/35 bg-emerald-500/12 hover:bg-emerald-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[15px] font-extrabold text-emerald-700 dark:text-emerald-300",
+                                        className: "text-[13.5px] sm:text-[15px] font-extrabold text-emerald-700 dark:text-emerald-300",
                                         children: "بلدم"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1280,
+                                        lineNumber: 1282,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2170,19 +2179,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         children: "جعبه بعد · 3"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1281,
+                                        lineNumber: 1283,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1275,
+                                lineNumber: 1277,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 1258,
+                        lineNumber: 1260,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "flex items-center justify-between gap-3",
@@ -2199,14 +2208,14 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1294,
+                                        lineNumber: 1296,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     "قبلی"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1286,
+                                lineNumber: 1288,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2216,7 +2225,7 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                 children: flipped ? 'نمایش رویه کارت' : 'نمایش پاسخ'
                             }, void 0, false, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1297,
+                                lineNumber: 1299,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2232,19 +2241,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                                        lineNumber: 1313,
+                                        lineNumber: 1315,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                                lineNumber: 1304,
+                                lineNumber: 1306,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 1285,
+                        lineNumber: 1287,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0)),
                     reviewedInSession > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2256,19 +2265,19 @@ const FlashcardsView = ({ book, lesson, folders, settings, initialMode, onRateWo
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/FlashcardsView.tsx",
-                        lineNumber: 1319,
+                        lineNumber: 1321,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/FlashcardsView.tsx",
-                lineNumber: 1014,
+                lineNumber: 1016,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/FlashcardsView.tsx",
-        lineNumber: 821,
+        lineNumber: 823,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

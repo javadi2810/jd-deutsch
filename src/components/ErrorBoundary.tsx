@@ -32,7 +32,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           dir="rtl"
-          className="min-h-screen flex items-center justify-center bg-[#f4f5fa] dark:bg-[#0c1021] text-slate-900 dark:text-slate-100 p-6"
+          className="min-h-dvh flex items-center justify-center bg-[#f4f5fa] dark:bg-[#0c1021] text-slate-900 dark:text-slate-100 p-4 sm:p-6"
         >
           <div className="max-w-md w-full rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-7 text-center space-y-4">
             <h1 className="text-[20px] font-extrabold">مشکلی در بارگذاری پیش آمد</h1>

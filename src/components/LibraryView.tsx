@@ -634,7 +634,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           </div>
 
           {/* Stats Strip */}
-          <div className="relative z-10 mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div className="relative z-10 mt-6 pt-5 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
             {[
               { label: 'درس‌ها', value: selectedLocalBook.lessons.length, icon: FolderOpen },
               { label: 'لغات', value: stats.totalWords, icon: Languages },
@@ -810,7 +810,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 value={newLessonTitle}
                 onChange={(e) => setNewLessonTitle(e.target.value)}
                 placeholder="نام درس جدید (مثلاً Lektion 14 - Reisen)"
-                className="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-xl text-[13.5px] font-de border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1224] text-slate-900 dark:text-white"
+                className="flex-1 min-w-0 basis-52 px-3.5 py-2.5 rounded-xl text-[13.5px] font-de border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1224] text-slate-900 dark:text-white"
                 required
               />
               <button
@@ -1278,7 +1278,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col gap-2.5 shrink-0 min-w-[210px]">
+            <div className="flex flex-col gap-2.5 shrink-0 w-full sm:w-auto sm:min-w-[210px]">
               <button
                 type="button"
                 disabled={busy}

@@ -431,7 +431,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
       </section>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
         {(
           [
             { id: 'books', label: 'کتاب‌ها و سطح دسترسی', icon: BookOpen },

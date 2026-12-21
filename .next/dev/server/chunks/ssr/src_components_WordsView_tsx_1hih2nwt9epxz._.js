@@ -529,233 +529,284 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
         className: `space-y-3 sm:space-y-5 ${playerOpen ? 'pb-28' : ''}`,
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-5 space-y-3 sm:space-y-4",
+                className: "rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-5 space-y-3",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-wrap items-center justify-between gap-3",
+                        className: "flex items-start sm:items-center justify-between gap-3",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "min-w-0",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                        className: "text-[20px] font-extrabold text-slate-900 dark:text-white",
+                                        className: "text-[19px] sm:text-[21px] font-extrabold text-slate-900 dark:text-white leading-tight",
                                         children: "لغات درس"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 618,
+                                        lineNumber: 619,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums",
+                                        className: "text-[12px] sm:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums truncate sm:whitespace-normal",
                                         children: [
                                             filtered.length,
                                             " از ",
                                             words.length,
-                                            " واژه · تلفظ خودکار آلمانی (TTS) فعال برای تمام لغات و مثال‌ها"
+                                            " واژه · تلفظ خودکار آلمانی (TTS) فعال"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 621,
+                                        lineNumber: 622,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 617,
+                                lineNumber: 618,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap items-center gap-2",
+                                className: "flex items-center gap-2 shrink-0",
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>{
-                                            if (isPlaying) {
-                                                stopQueue(false);
-                                            } else if (playerOpen) {
-                                                setIsPlaying(true);
-                                            } else {
-                                                startPlayFromWord();
-                                            }
-                                        },
-                                        className: `inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer ${isPlaying ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/30' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25'}`,
-                                        children: [
-                                            isPlaying ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$pause$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Pause$3e$__["Pause"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 645,
-                                                columnNumber: 28
-                                            }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$headphones$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Headphones$3e$__["Headphones"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 645,
-                                                columnNumber: 60
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            isPlaying ? 'توقف پخش' : 'پخش پشت‌سرهم لغات'
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 628,
-                                        columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0)),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>setShowAllExDefault((v)=>!v),
-                                        className: `px-3 py-2 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${showAllExDefault ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'}`,
-                                        children: showAllExDefault ? 'مثال‌ها: همه باز' : 'نمایش همه مثال‌ها'
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 650,
-                                        columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0d1224] p-0.5",
+                                        className: "inline-flex h-10 items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0d1224] p-0.5",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: ()=>setViewMode('grid'),
-                                                className: `p-2 rounded-lg transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-white dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`,
+                                                className: `h-8.5 w-8.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-white dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`,
                                                 title: "نمای کارتی",
                                                 "aria-label": "نمای کارتی",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layout$2d$grid$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__LayoutGrid$3e$__["LayoutGrid"], {
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 675,
+                                                    lineNumber: 641,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 664,
+                                                lineNumber: 630,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: ()=>setViewMode('table'),
-                                                className: `p-2 rounded-lg transition-colors cursor-pointer ${viewMode === 'table' ? 'bg-white dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`,
+                                                className: `h-8.5 w-8.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${viewMode === 'table' ? 'bg-white dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`,
                                                 title: "نمای جدولی",
                                                 "aria-label": "نمای جدولی",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$list$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__List$3e$__["List"], {
                                                     className: "w-4 h-4"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 688,
+                                                    lineNumber: 654,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 677,
+                                                lineNumber: 643,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 663,
+                                        lineNumber: 629,
                                         columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0)),
-                                    onCreateFolder && onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>{
-                                            setModalFolderName('');
-                                            setModalSearch('');
-                                            setModalArtFilter('all');
-                                            setModalSelectedIds({});
-                                            setShowCreateFolderModal(true);
-                                        },
-                                        className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap cursor-pointer",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 704,
-                                                columnNumber: 17
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            "ساخت پوشه لغات"
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 693,
-                                        columnNumber: 15
-                                    }, ("TURBOPACK compile-time value", void 0)),
-                                    onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>{
-                                            setBulkMode((v)=>!v);
-                                            setSelectedIds({});
-                                        },
-                                        className: `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${bulkMode ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'}`,
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Folder$3e$__["Folder"], {
-                                                className: "w-4 h-4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 722,
-                                                columnNumber: 17
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            bulkMode ? 'خروج از پوشه‌بندی' : 'پوشه‌بندی گروهی'
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 710,
-                                        columnNumber: 15
-                                    }, ("TURBOPACK compile-time value", void 0)),
-                                    onOpenCompleteLesson && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: onOpenCompleteLesson,
-                                        className: "inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-bold bg-gradient-to-l from-violet-600 to-indigo-600 hover:opacity-95 text-white transition-opacity whitespace-nowrap cursor-pointer",
-                                        title: "ساخت داستان، مکالمه، چت، نامه، تمرین و آزمون مطابق قالب JSON درس 13/2",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
-                                                className: "w-3.5 h-3.5"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 734,
-                                                columnNumber: 17
-                                            }, ("TURBOPACK compile-time value", void 0)),
-                                            "ساخت و تکمیل کتاب / درس"
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 728,
-                                        columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: ()=>setShowAdd((v)=>!v),
-                                        className: "inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors whitespace-nowrap cursor-pointer",
+                                        className: "inline-flex items-center justify-center gap-1.5 h-10 px-3.5 sm:px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors whitespace-nowrap cursor-pointer",
                                         children: [
                                             showAdd ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                                                className: "w-4 h-4"
+                                                className: "w-4 h-4 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 744,
+                                                lineNumber: 663,
                                                 columnNumber: 26
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__["Plus"], {
-                                                className: "w-4 h-4"
+                                                className: "w-4 h-4 shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 744,
-                                                columnNumber: 54
+                                                lineNumber: 663,
+                                                columnNumber: 63
                                             }, ("TURBOPACK compile-time value", void 0)),
-                                            showAdd ? 'بستن' : 'لغت جدید'
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: showAdd ? 'بستن' : 'لغت جدید'
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/WordsView.tsx",
+                                                lineNumber: 664,
+                                                columnNumber: 15
+                                            }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 739,
+                                        lineNumber: 658,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 626,
+                                lineNumber: 627,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 616,
+                        lineNumber: 617,
+                        columnNumber: 9
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "pt-3 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: ()=>{
+                                    if (isPlaying) {
+                                        stopQueue(false);
+                                    } else if (playerOpen) {
+                                        setIsPlaying(true);
+                                    } else {
+                                        startPlayFromWord();
+                                    }
+                                },
+                                className: `inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${isPlaying ? 'border-emerald-600 bg-emerald-600 hover:bg-emerald-500 text-white' : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/18'}`,
+                                children: [
+                                    isPlaying ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$pause$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Pause$3e$__["Pause"], {
+                                        className: "w-4 h-4 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 689,
+                                        columnNumber: 26
+                                    }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$headphones$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Headphones$3e$__["Headphones"], {
+                                        className: "w-4 h-4 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 689,
+                                        columnNumber: 67
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: isPlaying ? 'توقف پخش' : 'پخش پشت‌سرهم'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 690,
+                                        columnNumber: 13
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 672,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: ()=>setShowAllExDefault((v)=>!v),
+                                className: `inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${showAllExDefault ? 'border-indigo-500/50 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'}`,
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    className: "truncate",
+                                    children: showAllExDefault ? 'مثال‌ها: همه باز' : 'نمایش همه مثال‌ها'
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/WordsView.tsx",
+                                    lineNumber: 703,
+                                    columnNumber: 13
+                                }, ("TURBOPACK compile-time value", void 0))
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 694,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            onCreateFolder && onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: ()=>{
+                                    setModalFolderName('');
+                                    setModalSearch('');
+                                    setModalArtFilter('all');
+                                    setModalSelectedIds({});
+                                    setShowCreateFolderModal(true);
+                                },
+                                className: "inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors whitespace-nowrap cursor-pointer min-w-0",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2d$plus$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__FolderPlus$3e$__["FolderPlus"], {
+                                        className: "w-4 h-4 text-emerald-500 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 718,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: "ساخت پوشه لغات"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 719,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 707,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: ()=>{
+                                    setBulkMode((v)=>!v);
+                                    setSelectedIds({});
+                                },
+                                className: `inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${bulkMode ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300' : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'}`,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$folder$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Folder$3e$__["Folder"], {
+                                        className: "w-4 h-4 text-indigo-500 dark:text-indigo-400 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 736,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: bulkMode ? 'خروج از گروهی' : 'پوشه‌بندی گروهی'
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 737,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 724,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            onOpenCompleteLesson && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                type: "button",
+                                onClick: onOpenCompleteLesson,
+                                className: `inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-[12.5px] font-semibold border border-violet-500/35 bg-violet-500/10 hover:bg-violet-500/18 text-violet-700 dark:text-violet-300 transition-colors whitespace-nowrap cursor-pointer min-w-0 sm:mr-auto ${Boolean(onCreateFolder && onAddItemsToFolder) ? 'col-span-2 sm:col-span-1' : ''}`,
+                                title: "ساخت داستان، مکالمه، چت، نامه، تمرین و آزمون مطابق قالب JSON درس 13/2",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
+                                        className: "w-3.5 h-3.5 shrink-0"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 750,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                        className: "truncate",
+                                        children: "ساخت و تکمیل کتاب / درس"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 751,
+                                        columnNumber: 15
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 742,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0))
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/WordsView.tsx",
+                        lineNumber: 670,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     showAdd && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -770,7 +821,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         children: "لغت را به آلمانی یا فارسی بنویس — اول دیکشنری مشترک بررسی و پیشنهاد داده می‌شود:"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 757,
+                                        lineNumber: 763,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -783,26 +834,26 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "w-3.5 h-3.5 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 767,
+                                                lineNumber: 773,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 769,
+                                                lineNumber: 775,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             aiWordBusy ? 'در حال جستجو...' : 'بررسی و پر کردن با هوش مصنوعی'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 760,
+                                        lineNumber: 766,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 756,
+                                lineNumber: 762,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             aiSuggestions.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -816,7 +867,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "این لغت‌ها قبلاً در دیکشنری کامل شده‌اند (بدون مصرف توکن):"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 778,
+                                                lineNumber: 784,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -829,20 +880,20 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         className: "w-3 h-3"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 787,
+                                                        lineNumber: 793,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     "تولید جدید با هوش مصنوعی"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 781,
+                                                lineNumber: 787,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 777,
+                                        lineNumber: 783,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -859,7 +910,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: s.art && s.art !== '–' ? `${s.art} ${s.de}` : s.de
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 798,
+                                                                lineNumber: 804,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -867,13 +918,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: s.fa
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 801,
+                                                                lineNumber: 807,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 797,
+                                                        lineNumber: 803,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -888,24 +939,24 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: "انتخاب"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 805,
+                                                        lineNumber: 811,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, s.wordKey, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 793,
+                                                lineNumber: 799,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 791,
+                                        lineNumber: 797,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 776,
+                                lineNumber: 782,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             aiWordError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -913,7 +964,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                 children: aiWordError
                             }, void 0, false, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 824,
+                                lineNumber: 830,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -929,7 +980,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "der"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 835,
+                                                lineNumber: 841,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -937,7 +988,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "die"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 836,
+                                                lineNumber: 842,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -945,7 +996,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "das"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 837,
+                                                lineNumber: 843,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -953,7 +1004,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "verb"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 838,
+                                                lineNumber: 844,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -961,7 +1012,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "adj"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 839,
+                                                lineNumber: 845,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -969,7 +1020,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "adv"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 840,
+                                                lineNumber: 846,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -977,7 +1028,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "prep"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 841,
+                                                lineNumber: 847,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -985,7 +1036,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "conj"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 842,
+                                                lineNumber: 848,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -993,7 +1044,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "pron"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 843,
+                                                lineNumber: 849,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1001,7 +1052,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "expr"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 844,
+                                                lineNumber: 850,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1009,13 +1060,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "بدون آرتیکل"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 845,
+                                                lineNumber: 851,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 830,
+                                        lineNumber: 836,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1028,7 +1079,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         required: true
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 847,
+                                        lineNumber: 853,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1040,13 +1091,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "px-3 py-2.5 rounded-xl text-[13px] font-de border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 856,
+                                        lineNumber: 862,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 829,
+                                lineNumber: 835,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1061,7 +1112,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         required: true
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 866,
+                                        lineNumber: 872,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1072,13 +1123,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "px-3 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 874,
+                                        lineNumber: 880,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 865,
+                                lineNumber: 871,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1093,7 +1144,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "px-3 py-2.5 rounded-xl text-[13px] font-de border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 883,
+                                        lineNumber: 889,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1104,13 +1155,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "px-3 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 891,
+                                        lineNumber: 897,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 882,
+                                lineNumber: 888,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             aiDraft && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1126,14 +1177,14 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         className: "w-4 h-4"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 905,
+                                                        lineNumber: 911,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     aiWordSource === 'dictionary' ? 'بازیابی آنی از دیکشنری مشترک (بدون مصرف توکن هوش مصنوعی)' : 'پیش‌نمایش کامل تولیدشده با هوش مصنوعی (در دیکشنری مشترک ذخیره شد)'
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 904,
+                                                lineNumber: 910,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1146,13 +1197,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "حذف پیش‌نویس"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 910,
+                                                lineNumber: 916,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 903,
+                                        lineNumber: 909,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1165,7 +1216,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: "تلفظ IPA:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 925,
+                                                        lineNumber: 931,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -1175,13 +1226,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: aiDraft.ipa
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 925,
+                                                        lineNumber: 931,
                                                         columnNumber: 40
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 924,
+                                                lineNumber: 930,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             aiDraft.difficulty && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1191,7 +1242,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: "سطح:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 930,
+                                                        lineNumber: 936,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -1199,7 +1250,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 929,
+                                                lineNumber: 935,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             aiDraft.note && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1209,7 +1260,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: "نکته کاربردی:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 935,
+                                                        lineNumber: 941,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -1217,7 +1268,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 934,
+                                                lineNumber: 940,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             Array.isArray(aiDraft.contextExamples) && aiDraft.contextExamples.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1231,7 +1282,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 940,
+                                                        lineNumber: 946,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     aiDraft.contextExamples.map((cx, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1243,7 +1294,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                     children: cx.de
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 943,
+                                                                    lineNumber: 949,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 " — ",
@@ -1251,13 +1302,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             ]
                                                         }, idx, true, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 942,
+                                                            lineNumber: 948,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 939,
+                                                lineNumber: 945,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             Array.isArray(aiDraft.extraExamples) && aiDraft.extraExamples.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1271,7 +1322,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 950,
+                                                        lineNumber: 956,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     aiDraft.extraExamples.map((cx, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1283,7 +1334,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                     children: cx.de
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 953,
+                                                                    lineNumber: 959,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 " — ",
@@ -1291,13 +1342,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             ]
                                                         }, idx, true, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 952,
+                                                            lineNumber: 958,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 949,
+                                                lineNumber: 955,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             Array.isArray(aiDraft.commonMistakes) && aiDraft.commonMistakes.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1307,7 +1358,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: "اشتباهات رایج:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 960,
+                                                        lineNumber: 966,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     aiDraft.commonMistakes.map((cm, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1315,19 +1366,19 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             children: cm
                                                         }, idx, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 962,
+                                                            lineNumber: 968,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 959,
+                                                lineNumber: 965,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 922,
+                                        lineNumber: 928,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1341,7 +1392,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "flex-1 px-3 py-2 rounded-xl text-[12px] border border-emerald-500/30 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 970,
+                                                lineNumber: 976,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1354,32 +1405,32 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         className: "w-3.5 h-3.5 animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 984,
+                                                        lineNumber: 990,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$send$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Send$3e$__["Send"], {
                                                         className: "w-3.5 h-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 986,
+                                                        lineNumber: 992,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     "ویرایش با AI"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 977,
+                                                lineNumber: 983,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 969,
+                                        lineNumber: 975,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 902,
+                                lineNumber: 908,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1395,7 +1446,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "بدون قرار دادن در پوشه این درس"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1001,
+                                                lineNumber: 1007,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             scopedFolders.map((f)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1406,17 +1457,17 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     ]
                                                 }, f.id, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1003,
+                                                    lineNumber: 1009,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 996,
+                                        lineNumber: 1002,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {}, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1009,
+                                        lineNumber: 1015,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1429,7 +1480,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "انصراف"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1012,
+                                                lineNumber: 1018,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1438,25 +1489,25 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: aiDraft ? 'تأیید و ذخیره کامل لغت' : 'ذخیره لغت'
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1019,
+                                                lineNumber: 1025,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1011,
+                                        lineNumber: 1017,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 994,
+                                lineNumber: 1000,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 752,
+                        lineNumber: 758,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     bulkMode && onAddItemsToFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1480,7 +1531,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         children: selectedWords.length === filtered.length && filtered.length > 0 ? 'لغو انتخاب همه' : `انتخاب همه (${filtered.length})`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1034,
+                                        lineNumber: 1040,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1491,13 +1542,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1051,
+                                        lineNumber: 1057,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1033,
+                                lineNumber: 1039,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1512,12 +1563,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: f.name
                                             }, f.id, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1064,
+                                                lineNumber: 1070,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1058,
+                                        lineNumber: 1064,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     onCreateFolder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1528,7 +1579,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1071,
+                                        lineNumber: 1077,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1541,63 +1592,63 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "w-3.5 h-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1085,
+                                                lineNumber: 1091,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             "قرار دادن در پوشه"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1079,
+                                        lineNumber: 1085,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1056,
+                                lineNumber: 1062,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 1032,
+                        lineNumber: 1038,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-col lg:flex-row gap-3",
+                        className: "pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative flex-1",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
-                                        className: "w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1095,
-                                        columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0)),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                        type: "text",
-                                        value: query,
-                                        onChange: (e)=>setQuery(e.target.value),
-                                        placeholder: "جستجو در لغت آلمانی، معنی فارسی، همه مثال‌ها یا تگ...",
-                                        className: "w-full pr-10 pl-3 py-2.5 rounded-xl text-[13.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1096,
-                                        columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0))
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1094,
-                                columnNumber: 11
-                            }, ("TURBOPACK compile-time value", void 0)),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-wrap items-center gap-2",
+                                className: "flex flex-col lg:flex-row gap-2.5",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5",
+                                        className: "relative flex-1 min-w-0",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
+                                                className: "w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/WordsView.tsx",
+                                                lineNumber: 1102,
+                                                columnNumber: 15
+                                            }, ("TURBOPACK compile-time value", void 0)),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                type: "text",
+                                                value: query,
+                                                onChange: (e)=>setQuery(e.target.value),
+                                                placeholder: "جستجو در لغت آلمانی، معنی فارسی، همه مثال‌ها یا تگ...",
+                                                className: "w-full h-10 pr-10 pl-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/WordsView.tsx",
+                                                lineNumber: 1103,
+                                                columnNumber: 15
+                                            }, ("TURBOPACK compile-time value", void 0))
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/components/WordsView.tsx",
+                                        lineNumber: 1101,
+                                        columnNumber: 13
+                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "grid grid-cols-5 sm:inline-flex h-10 items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 shrink-0",
                                         children: [
                                             {
                                                 id: 'all',
@@ -1622,29 +1673,39 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         ].map((tab)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: ()=>setArtFilter(tab.id),
-                                                className: `px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${tab.id === 'der' || tab.id === 'die' || tab.id === 'das' ? 'font-de' : ''} ${artFilter === tab.id ? 'bg-white dark:bg-indigo-500/25 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`,
+                                                className: `h-8.5 px-2 sm:px-3.5 rounded-lg text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center ${tab.id === 'der' || tab.id === 'die' || tab.id === 'das' ? 'font-de' : ''} ${artFilter === tab.id ? 'bg-white dark:bg-indigo-500/25 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`,
                                                 children: tab.label
                                             }, tab.id, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1116,
+                                                lineNumber: 1122,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1106,
+                                        lineNumber: 1112,
                                         columnNumber: 13
-                                    }, ("TURBOPACK compile-time value", void 0)),
+                                    }, ("TURBOPACK compile-time value", void 0))
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/src/components/WordsView.tsx",
+                                lineNumber: 1100,
+                                columnNumber: 11
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2",
+                                children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                         value: stateFilter,
                                         onChange: (e)=>setStateFilter(e.target.value),
-                                        className: "px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200",
+                                        className: `h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[155px] cursor-pointer ${categories.length === 0 && scopedFolders.length === 0 ? 'col-span-2 sm:col-span-1' : ''}`,
+                                        "aria-label": "فیلتر وضعیت",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                 value: "all",
                                                 children: "همه وضعیت‌ها"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1138,
+                                                lineNumber: 1149,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1652,7 +1713,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "آماده مرور SRS"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1139,
+                                                lineNumber: 1150,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1660,7 +1721,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "مسلط‌شده"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1140,
+                                                lineNumber: 1151,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1668,26 +1729,27 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "نشان‌دارها"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1141,
+                                                lineNumber: 1152,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1133,
+                                        lineNumber: 1141,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     categories.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                         value: catFilter,
                                         onChange: (e)=>setCatFilter(e.target.value),
-                                        className: "px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[180px]",
+                                        className: "h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[155px] sm:max-w-[200px] cursor-pointer",
+                                        "aria-label": "فیلتر دسته‌بندی",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                 value: "all",
                                                 children: "همه دسته‌ها"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1150,
+                                                lineNumber: 1162,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             categories.map((c)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1695,26 +1757,27 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: c
                                                 }, c, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1152,
+                                                    lineNumber: 1164,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1145,
+                                        lineNumber: 1156,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     scopedFolders.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                         value: folderFilter,
                                         onChange: (e)=>setFolderFilter(e.target.value),
-                                        className: "px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[190px]",
+                                        className: `h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[175px] sm:max-w-[220px] cursor-pointer ${categories.length > 0 ? 'col-span-2 sm:col-span-1' : ''}`,
+                                        "aria-label": "فیلتر پوشه",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                 value: "all",
                                                 children: "همه پوشه‌های این درس"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1165,
+                                                lineNumber: 1180,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1722,7 +1785,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: "بدون پوشه"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1166,
+                                                lineNumber: 1181,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             scopedFolders.map((f)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1733,25 +1796,25 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     ]
                                                 }, f.id, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1168,
+                                                    lineNumber: 1183,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1160,
+                                        lineNumber: 1172,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1105,
+                                lineNumber: 1140,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 1093,
+                        lineNumber: 1099,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
@@ -1764,7 +1827,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                 className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                     onSubmit: handleModalCreateFolder,
-                    className: "w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] shadow-2xl overflow-hidden",
+                    className: "w-full max-w-2xl max-h-[88dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] shadow-2xl overflow-hidden",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2",
@@ -1778,7 +1841,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     className: "w-5 h-5 text-emerald-500"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1188,
+                                                    lineNumber: 1203,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 "ساخت پوشه جدید در لغات «",
@@ -1787,7 +1850,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1187,
+                                            lineNumber: 1202,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1795,13 +1858,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "این پوشه فقط در بخش لغات همین درس نمایش داده می‌شود."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1191,
+                                            lineNumber: 1206,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1186,
+                                    lineNumber: 1201,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1812,25 +1875,25 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "w-5 h-5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1200,
+                                        lineNumber: 1215,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1195,
+                                    lineNumber: 1210,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/WordsView.tsx",
-                            lineNumber: 1185,
+                            lineNumber: 1200,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center gap-2.5",
+                                    className: "flex flex-wrap sm:flex-nowrap items-center gap-2.5",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                             type: "text",
@@ -1839,10 +1902,10 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             value: modalFolderName,
                                             onChange: (e)=>setModalFolderName(e.target.value),
                                             placeholder: "نام پوشه (مثلاً: افعال مهم یا لغات آدرس‌دهی)...",
-                                            className: "flex-1 h-10 px-3.5 rounded-xl text-[13.5px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
+                                            className: "w-full sm:flex-1 min-w-0 h-10 px-3.5 rounded-xl text-[13.5px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1206,
+                                            lineNumber: 1221,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ColorSwatchPicker$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ColorSwatchPicker"], {
@@ -1852,26 +1915,26 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             label: "رنگ پوشه"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1215,
+                                            lineNumber: 1230,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1205,
+                                    lineNumber: 1220,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex flex-wrap items-center gap-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "relative flex-1 min-w-[200px]",
+                                            className: "relative flex-1 min-w-0 basis-48",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$search$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Search$3e$__["Search"], {
                                                     className: "w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1225,
+                                                    lineNumber: 1240,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1882,13 +1945,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     className: "w-full h-9 pr-9 pl-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1226,
+                                                    lineNumber: 1241,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1224,
+                                            lineNumber: 1239,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1905,18 +1968,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: a === 'all' ? 'همه' : a
                                                 }, a, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1236,
+                                                    lineNumber: 1251,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1234,
+                                            lineNumber: 1249,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1223,
+                                    lineNumber: 1238,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1946,7 +2009,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: modalCandidates.length > 0 && modalCandidates.every((w)=>modalSelectedIds[w.id]) ? 'لغو انتخاب نمایش‌داده‌شده‌ها' : `انتخاب همه (${modalCandidates.length})`
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1251,
+                                            lineNumber: 1266,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1957,13 +2020,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1274,
+                                            lineNumber: 1289,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1250,
+                                    lineNumber: 1265,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1973,7 +2036,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         children: "لغتی با این جست‌وجو پیدا نشد."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1281,
+                                        lineNumber: 1296,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)) : modalCandidates.map((w)=>{
                                         const checked = Boolean(modalSelectedIds[w.id]);
@@ -1990,13 +2053,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     className: "w-4.5 h-4.5 text-emerald-600 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1302,
+                                                    lineNumber: 1317,
                                                     columnNumber: 27
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Square$3e$__["Square"], {
                                                     className: "w-4.5 h-4.5 text-slate-400 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1304,
+                                                    lineNumber: 1319,
                                                     columnNumber: 27
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2007,7 +2070,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             children: w.fa
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1307,
+                                                            lineNumber: 1322,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2019,31 +2082,31 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1310,
+                                                            lineNumber: 1325,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1306,
+                                                    lineNumber: 1321,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, w.id, true, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1289,
+                                            lineNumber: 1304,
                                             columnNumber: 23
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1279,
+                                    lineNumber: 1294,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/WordsView.tsx",
-                            lineNumber: 1204,
+                            lineNumber: 1219,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2056,7 +2119,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                     children: "انصراف"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1326,
+                                    lineNumber: 1341,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2068,7 +2131,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             className: "w-4 h-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1338,
+                                            lineNumber: 1353,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         "ساخت پوشه",
@@ -2076,24 +2139,24 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1333,
+                                    lineNumber: 1348,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/WordsView.tsx",
-                            lineNumber: 1325,
+                            lineNumber: 1340,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/WordsView.tsx",
-                    lineNumber: 1181,
+                    lineNumber: 1196,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/WordsView.tsx",
-                lineNumber: 1180,
+                lineNumber: 1195,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             filtered.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2101,7 +2164,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                 children: "لغتی با این فیلتر پیدا نشد."
             }, void 0, false, {
                 fileName: "[project]/src/components/WordsView.tsx",
-                lineNumber: 1351,
+                lineNumber: 1366,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)) : viewMode === 'grid' ? /* Visual Card Grid Showing ALL Examples */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4",
@@ -2149,18 +2212,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                     className: "w-4.5 h-4.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 1396,
+                                                                    lineNumber: 1411,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$square$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Square$3e$__["Square"], {
                                                                     className: "w-4.5 h-4.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 1398,
+                                                                    lineNumber: 1413,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1394,
+                                                                lineNumber: 1409,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             w.art && w.art !== '–' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2168,7 +2231,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: w.art
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1403,
+                                                                lineNumber: 1418,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2176,13 +2239,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: w.de
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1407,
+                                                                lineNumber: 1422,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1392,
+                                                        lineNumber: 1407,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     assignedFolders.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2198,19 +2261,19 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                         }
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                                        lineNumber: 1419,
+                                                                        lineNumber: 1434,
                                                                         columnNumber: 31
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     af.name
                                                                 ]
                                                             }, af.id, true, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1415,
+                                                                lineNumber: 1430,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0)))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1413,
+                                                        lineNumber: 1428,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     showPlural && (()=>{
@@ -2227,7 +2290,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                             children: "جمع:"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                                            lineNumber: 1432,
+                                                                            lineNumber: 1447,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2236,18 +2299,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                             children: pluralText
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                                            lineNumber: 1433,
+                                                                            lineNumber: 1448,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 1431,
+                                                                    lineNumber: 1446,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1430,
+                                                                lineNumber: 1445,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0));
                                                         }
@@ -2259,12 +2322,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                     children: "بدون جمع ثبت‌شده"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                                    lineNumber: 1441,
+                                                                    lineNumber: 1456,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1440,
+                                                                lineNumber: 1455,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0));
                                                         }
@@ -2278,13 +2341,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         ].filter(Boolean).join(' · ')
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1451,
+                                                        lineNumber: 1466,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1391,
+                                                lineNumber: 1406,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2302,12 +2365,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             fill: "currentColor"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1470,
+                                                            lineNumber: 1485,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1463,
+                                                        lineNumber: 1478,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2320,24 +2383,24 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             className: "w-4 h-4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1479,
+                                                            lineNumber: 1494,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1472,
+                                                        lineNumber: 1487,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1462,
+                                                lineNumber: 1477,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1390,
+                                        lineNumber: 1405,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     showTransDefault || revealedIds[w.id] ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2345,7 +2408,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         children: w.fa
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1486,
+                                        lineNumber: 1501,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
@@ -2360,7 +2423,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         children: "نمایش معنی فارسی"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1490,
+                                        lineNumber: 1505,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     examples.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2379,7 +2442,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1509,
+                                                        lineNumber: 1524,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2391,20 +2454,20 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 className: "w-3.5 h-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1517,
+                                                                lineNumber: 1532,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "پخش همه مثال‌ها"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1512,
+                                                        lineNumber: 1527,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1508,
+                                                lineNumber: 1523,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2423,7 +2486,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                         children: sentence.de
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                                        lineNumber: 1531,
+                                                                        lineNumber: 1546,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2435,18 +2498,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                             className: "w-3.5 h-3.5"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                                            lineNumber: 1543,
+                                                                            lineNumber: 1558,
                                                                             columnNumber: 35
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                                        lineNumber: 1537,
+                                                                        lineNumber: 1552,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1530,
+                                                                lineNumber: 1545,
                                                                 columnNumber: 31
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             sentence.fa && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2454,7 +2517,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: sentence.fa
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1547,
+                                                                lineNumber: 1562,
                                                                 columnNumber: 33
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2465,7 +2528,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                         children: label
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                                        lineNumber: 1552,
+                                                                        lineNumber: 1567,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2477,32 +2540,32 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                                 className: "w-3 h-3"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                                lineNumber: 1558,
+                                                                                lineNumber: 1573,
                                                                                 columnNumber: 35
                                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                                             hasRich ? 'تحلیل کامل' : 'تحلیل'
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                                        lineNumber: 1553,
+                                                                        lineNumber: 1568,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1551,
+                                                                lineNumber: 1566,
                                                                 columnNumber: 31
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, sentence.id, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1526,
+                                                        lineNumber: 1541,
                                                         columnNumber: 29
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1522,
+                                                lineNumber: 1537,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             !showAllExDefault && examples.length > 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2518,14 +2581,14 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1580,
+                                                            lineNumber: 1595,
                                                             columnNumber: 31
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "بستن مثال‌های اضافه"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1579,
+                                                    lineNumber: 1594,
                                                     columnNumber: 29
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                     children: [
@@ -2533,7 +2596,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1585,
+                                                            lineNumber: 1600,
                                                             columnNumber: 31
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "نمایش ",
@@ -2542,24 +2605,24 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1584,
+                                                    lineNumber: 1599,
                                                     columnNumber: 29
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1568,
+                                                lineNumber: 1583,
                                                 columnNumber: 25
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1504,
+                                        lineNumber: 1519,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1388,
+                                lineNumber: 1403,
                                 columnNumber: 17
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2582,12 +2645,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         className: `w-1.5 h-1.5 rounded-full ${dot <= box ? box >= 4 ? 'bg-emerald-500' : 'bg-indigo-500' : 'bg-slate-200 dark:bg-slate-700'}`
                                                     }, dot, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1603,
+                                                        lineNumber: 1618,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1601,
+                                                lineNumber: 1616,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2595,13 +2658,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 children: STATUS_LABEL[w.status] || w.status
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1615,
+                                                lineNumber: 1630,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1600,
+                                        lineNumber: 1615,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2616,12 +2679,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     fill: w.heart ? 'currentColor' : 'none'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1628,
+                                                    lineNumber: 1643,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1621,
+                                                lineNumber: 1636,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2633,12 +2696,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     fill: w.star ? 'currentColor' : 'none'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1637,
+                                                    lineNumber: 1652,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1630,
+                                                lineNumber: 1645,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2650,12 +2713,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     fill: w.fire ? 'currentColor' : 'none'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1646,
+                                                    lineNumber: 1661,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1639,
+                                                lineNumber: 1654,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             book && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2679,36 +2742,36 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1669,
+                                                    lineNumber: 1684,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1649,
+                                                lineNumber: 1664,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1620,
+                                        lineNumber: 1635,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1596,
+                                lineNumber: 1611,
                                 columnNumber: 17
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, w.id, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 1368,
+                        lineNumber: 1383,
                         columnNumber: 15
                     }, ("TURBOPACK compile-time value", void 0));
                 })
             }, void 0, false, {
                 fileName: "[project]/src/components/WordsView.tsx",
-                lineNumber: 1356,
+                lineNumber: 1371,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)) : /* Table View */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] overflow-hidden",
@@ -2726,7 +2789,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "لغت آلمانی"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1685,
+                                            lineNumber: 1700,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         showPlural && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2734,7 +2797,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "حالت جمع"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1686,
+                                            lineNumber: 1701,
                                             columnNumber: 34
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2742,7 +2805,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "معنی فارسی"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1687,
+                                            lineNumber: 1702,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2750,7 +2813,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "مثال‌ها"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1688,
+                                            lineNumber: 1703,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2758,7 +2821,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "وضعیت"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1689,
+                                            lineNumber: 1704,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -2766,18 +2829,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "ابزار"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1690,
+                                            lineNumber: 1705,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1684,
+                                    lineNumber: 1699,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1683,
+                                lineNumber: 1698,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -2806,7 +2869,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: w.art
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1715,
+                                                                lineNumber: 1730,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2814,13 +2877,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: w.de
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1719,
+                                                                lineNumber: 1734,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1713,
+                                                        lineNumber: 1728,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     showPlural && pluralText && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2833,19 +2896,19 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 children: pluralText
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1725,
+                                                                lineNumber: 1740,
                                                                 columnNumber: 34
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1724,
+                                                        lineNumber: 1739,
                                                         columnNumber: 27
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1712,
+                                                lineNumber: 1727,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             showPlural && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2856,26 +2919,26 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: pluralText
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1732,
+                                                    lineNumber: 1747,
                                                     columnNumber: 29
                                                 }, ("TURBOPACK compile-time value", void 0)) : (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$audio$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["isNounArticle"])(w.art) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-[11.5px] text-slate-400",
                                                     children: "بدون جمع"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1736,
+                                                    lineNumber: 1751,
                                                     columnNumber: 29
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "text-slate-400",
                                                     children: "—"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1738,
+                                                    lineNumber: 1753,
                                                     columnNumber: 29
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1730,
+                                                lineNumber: 1745,
                                                 columnNumber: 25
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2893,12 +2956,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: "نمایش"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1746,
+                                                    lineNumber: 1761,
                                                     columnNumber: 27
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1742,
+                                                lineNumber: 1757,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2910,7 +2973,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         children: examples[0]?.sentence.de || '—'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1759,
+                                                        lineNumber: 1774,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     examples.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2922,13 +2985,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/WordsView.tsx",
-                                                        lineNumber: 1763,
+                                                        lineNumber: 1778,
                                                         columnNumber: 27
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1758,
+                                                lineNumber: 1773,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2941,7 +3004,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1768,
+                                                lineNumber: 1783,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -2960,12 +3023,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 fill: "currentColor"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1779,
+                                                                lineNumber: 1794,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1773,
+                                                            lineNumber: 1788,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2976,12 +3039,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 className: "w-4 h-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1786,
+                                                                lineNumber: 1801,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1781,
+                                                            lineNumber: 1796,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2993,55 +3056,55 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                                 fill: w.heart ? 'currentColor' : 'none'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                                lineNumber: 1795,
+                                                                lineNumber: 1810,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/WordsView.tsx",
-                                                            lineNumber: 1788,
+                                                            lineNumber: 1803,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1772,
+                                                    lineNumber: 1787,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1771,
+                                                lineNumber: 1786,
                                                 columnNumber: 23
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, w.id, true, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1700,
+                                        lineNumber: 1715,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0));
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/WordsView.tsx",
-                                lineNumber: 1693,
+                                lineNumber: 1708,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/WordsView.tsx",
-                        lineNumber: 1682,
+                        lineNumber: 1697,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/WordsView.tsx",
-                    lineNumber: 1681,
+                    lineNumber: 1696,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/WordsView.tsx",
-                lineNumber: 1680,
+                lineNumber: 1695,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)),
             playerOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed bottom-16 lg:bottom-4 inset-x-3 lg:right-[17rem] lg:left-5 z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl shadow-slate-950/40 p-3.5 sm:px-5",
+                className: "fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[min(calc(100vw-2rem),1212px)] z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl shadow-slate-950/40 p-3.5 sm:px-5",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "flex flex-col md:flex-row md:items-center justify-between gap-3",
                     children: [
@@ -3060,12 +3123,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "w-4 h-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1821,
+                                                lineNumber: 1836,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1815,
+                                            lineNumber: 1830,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3083,19 +3146,19 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "w-4.5 h-4.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1835,
+                                                lineNumber: 1850,
                                                 columnNumber: 32
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$play$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Play$3e$__["Play"], {
                                                 className: "w-4.5 h-4.5",
                                                 fill: "currentColor"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1835,
+                                                lineNumber: 1850,
                                                 columnNumber: 68
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1823,
+                                            lineNumber: 1838,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3107,18 +3170,18 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                 className: "w-4 h-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/WordsView.tsx",
-                                                lineNumber: 1843,
+                                                lineNumber: 1858,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1837,
+                                            lineNumber: 1852,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1814,
+                                    lineNumber: 1829,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3132,7 +3195,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: currentPlayingWord ? currentPlayingWord.art && currentPlayingWord.art !== '–' ? `${currentPlayingWord.art} ${currentPlayingWord.de}` : currentPlayingWord.de : 'آماده پخش'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1849,
+                                                    lineNumber: 1864,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3140,13 +3203,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                                     children: playOrderRef.current.length ? `${playIdx + 1}/${playOrderRef.current.length}` : '0/0'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WordsView.tsx",
-                                                    lineNumber: 1856,
+                                                    lineNumber: 1871,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1848,
+                                            lineNumber: 1863,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3154,19 +3217,19 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: activeSubLine || currentPlayingWord?.fa || 'پخش خودکار لغات فیلترشده'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1860,
+                                            lineNumber: 1875,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1847,
+                                    lineNumber: 1862,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/WordsView.tsx",
-                            lineNumber: 1813,
+                            lineNumber: 1828,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3182,7 +3245,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "فقط لغت"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1873,
+                                            lineNumber: 1888,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3190,7 +3253,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "لغت + مثال اول"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1874,
+                                            lineNumber: 1889,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3198,7 +3261,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "لغت + همه مثال‌ها"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1875,
+                                            lineNumber: 1890,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3206,13 +3269,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "لغت + معنی فارسی"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1876,
+                                            lineNumber: 1891,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1868,
+                                    lineNumber: 1883,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -3225,7 +3288,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "0.65×"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1884,
+                                            lineNumber: 1899,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3233,7 +3296,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "0.8×"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1885,
+                                            lineNumber: 1900,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3241,7 +3304,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "0.9×"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1886,
+                                            lineNumber: 1901,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3249,7 +3312,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "1×"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1887,
+                                            lineNumber: 1902,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3257,13 +3320,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "1.15×"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1888,
+                                            lineNumber: 1903,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1879,
+                                    lineNumber: 1894,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3277,7 +3340,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1891,
+                                    lineNumber: 1906,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -3291,7 +3354,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "مکث 0.7ث"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1910,
+                                            lineNumber: 1925,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3299,7 +3362,7 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "مکث 1.2ث"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1911,
+                                            lineNumber: 1926,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3307,13 +3370,13 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                             children: "مکث 2.2ث"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WordsView.tsx",
-                                            lineNumber: 1912,
+                                            lineNumber: 1927,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1904,
+                                    lineNumber: 1919,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3325,12 +3388,12 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         className: "w-3.5 h-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1925,
+                                        lineNumber: 1940,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1915,
+                                    lineNumber: 1930,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3344,29 +3407,29 @@ const WordsView = ({ book, lesson, folders = [], settings, onInspectWord, onTogg
                                         fill: "currentColor"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/WordsView.tsx",
-                                        lineNumber: 1935,
+                                        lineNumber: 1950,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/WordsView.tsx",
-                                    lineNumber: 1928,
+                                    lineNumber: 1943,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/WordsView.tsx",
-                            lineNumber: 1867,
+                            lineNumber: 1882,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/WordsView.tsx",
-                    lineNumber: 1811,
+                    lineNumber: 1826,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/WordsView.tsx",
-                lineNumber: 1810,
+                lineNumber: 1825,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]

@@ -545,8 +545,8 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         </div>
 
         {/* Review Mode & Options Bar */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 max-w-full overflow-x-auto no-scrollbar">
             {(
               [
                 { id: 'srs', label: 'SRS هوشمند' },
@@ -620,29 +620,31 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               همه پوشه‌های شخصی شما ({folderDecks.length})
             </h2>
 
-            <form onSubmit={handleCreateFolderSubmit} className="flex items-center gap-2 w-full sm:w-auto sm:min-w-[290px]">
+            <form onSubmit={handleCreateFolderSubmit} className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto sm:min-w-[290px]">
               <input
                 type="text"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 placeholder="نام پوشه جدید..."
-                className="flex-1 min-w-[150px] h-8 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                className="w-full sm:flex-1 min-w-0 h-9 sm:h-8 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
               />
-              <ColorSwatchPicker
-                value={newFolderColor}
-                onChange={setNewFolderColor}
-                colors={FOLDER_COLORS}
-                size="sm"
-                label="رنگ پوشه"
-              />
-              <button
-                type="submit"
-                disabled={!newFolderName.trim()}
-                className="inline-flex items-center gap-1 h-8 px-3 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
-              >
-                <FolderPlus className="w-3.5 h-3.5" />
-                ساخت
-              </button>
+              <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+                <ColorSwatchPicker
+                  value={newFolderColor}
+                  onChange={setNewFolderColor}
+                  colors={FOLDER_COLORS}
+                  size="sm"
+                  label="رنگ پوشه"
+                />
+                <button
+                  type="submit"
+                  disabled={!newFolderName.trim()}
+                  className="inline-flex items-center gap-1 h-9 sm:h-8 px-3 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
+                >
+                  <FolderPlus className="w-3.5 h-3.5" />
+                  ساخت
+                </button>
+              </div>
             </form>
           </div>
 
@@ -775,7 +777,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-4 space-y-3">
             <h3 className="text-[14px] font-bold text-slate-900 dark:text-white">جعبه‌های لایتنر (SRS)</h3>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
               {boxDecks.map((d) => {
                 const selected = selectedDeckIds.includes(d.id);
                 return (
@@ -1255,29 +1257,29 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
           {/* Action Row */}
           {flipped && studyMode === 'srs' ? (
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => handleRate('bad')}
-                className="card-lift rounded-2xl border border-rose-500/35 bg-rose-500/12 hover:bg-rose-500/22 py-3.5 px-3 text-center cursor-pointer"
+                className="card-lift rounded-2xl border border-rose-500/35 bg-rose-500/12 hover:bg-rose-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer"
               >
-                <p className="text-[15px] font-extrabold text-rose-600 dark:text-rose-300">بلد نبودم</p>
-                <p className="text-[11px] text-rose-600/80 dark:text-rose-300/80 mt-0.5">10 دقیقه بعد · 1</p>
+                <p className="text-[13.5px] sm:text-[15px] font-extrabold text-rose-600 dark:text-rose-300">بلد نبودم</p>
+                <p className="text-[10.5px] sm:text-[11px] text-rose-600/80 dark:text-rose-300/80 mt-0.5">10 دقیقه · 1</p>
               </button>
               <button
                 type="button"
                 onClick={() => handleRate('medium')}
-                className="card-lift rounded-2xl border border-amber-500/35 bg-amber-500/12 hover:bg-amber-500/22 py-3.5 px-3 text-center cursor-pointer"
+                className="card-lift rounded-2xl border border-amber-500/35 bg-amber-500/12 hover:bg-amber-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer"
               >
-                <p className="text-[15px] font-extrabold text-amber-700 dark:text-amber-300">نصفه</p>
-                <p className="text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5">مرور فردا · 2</p>
+                <p className="text-[13.5px] sm:text-[15px] font-extrabold text-amber-700 dark:text-amber-300">نصفه</p>
+                <p className="text-[10.5px] sm:text-[11px] text-amber-700/80 dark:text-amber-300/80 mt-0.5">فردا · 2</p>
               </button>
               <button
                 type="button"
                 onClick={() => handleRate('good')}
-                className="card-lift rounded-2xl border border-emerald-500/35 bg-emerald-500/12 hover:bg-emerald-500/22 py-3.5 px-3 text-center cursor-pointer"
+                className="card-lift rounded-2xl border border-emerald-500/35 bg-emerald-500/12 hover:bg-emerald-500/22 py-3 px-2 sm:py-3.5 sm:px-3 text-center cursor-pointer"
               >
-                <p className="text-[15px] font-extrabold text-emerald-700 dark:text-emerald-300">بلدم</p>
+                <p className="text-[13.5px] sm:text-[15px] font-extrabold text-emerald-700 dark:text-emerald-300">بلدم</p>
                 <p className="text-[11px] text-emerald-700/80 dark:text-emerald-300/80 mt-0.5">جعبه بعد · 3</p>
               </button>
             </div>

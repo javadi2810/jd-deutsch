@@ -425,7 +425,7 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
         </div>
 
         {/* Memory Lifecycle Row */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
           {[
             {
               label: 'فراموش‌شده / سخت',
@@ -458,9 +458,9 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
               cls: 'border-sky-500/25 bg-sky-500/8 text-sky-700 dark:text-sky-300',
             },
           ].map((item) => (
-            <div key={item.label} className={`rounded-2xl border p-4 space-y-1 ${item.cls}`}>
+            <div key={item.label} className={`rounded-2xl border p-3.5 sm:p-4 space-y-1 last:col-span-2 sm:last:col-span-1 ${item.cls}`}>
               <p className="text-[11.5px] font-bold opacity-85 truncate">{item.label}</p>
-              <p className="font-mono-num text-[24px] font-extrabold leading-none">{item.value}</p>
+              <p className="font-mono-num text-[22px] sm:text-[24px] font-extrabold leading-none">{item.value}</p>
               <p className="text-[11px] opacity-75 truncate">{item.sub}</p>
             </div>
           ))}
@@ -469,8 +469,8 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
         {/* Forecast Chart + Priority Review Queue */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* 7-Day Anki Forecast */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-5 flex flex-col justify-between gap-4">
-            <div className="flex items-center justify-between">
+          <div className="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-4 sm:p-5 flex flex-col justify-between gap-4">
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-[15px] font-extrabold text-slate-900 dark:text-white">
                   پیش‌بینی مرور ۷ روز آینده
@@ -482,13 +482,13 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
               <Clock className="w-4.5 h-4.5 text-indigo-500 shrink-0" />
             </div>
 
-            <div className="grid grid-cols-7 gap-2 items-end h-36 pt-2">
+            <div className="grid grid-cols-7 gap-1 sm:gap-2 items-end h-36 pt-2">
               {srsStats.forecast.map((day) => {
                 const heightPct = day.count > 0 ? Math.max(12, Math.round((day.count / maxForecast) * 100)) : 4;
                 const isToday = day.dayIndex === 0;
                 return (
-                  <div key={day.dayIndex} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                    <span className="font-mono-num text-[11px] font-bold text-slate-700 dark:text-slate-200">
+                  <div key={day.dayIndex} className="flex flex-col items-center gap-1.5 h-full justify-end min-w-0">
+                    <span className="font-mono-num text-[10.5px] sm:text-[11px] font-bold text-slate-700 dark:text-slate-200">
                       {day.count > 0 ? day.count : '۰'}
                     </span>
                     <div className="w-full max-w-[34px] flex-1 flex items-end">
@@ -504,7 +504,7 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
                         title={`${day.label}: ${day.count} لغت`}
                       />
                     </div>
-                    <span className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                    <span className="text-[9.5px] sm:text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
                       {day.shortLabel}
                     </span>
                   </div>
@@ -514,8 +514,8 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
           </div>
 
           {/* Priority Words Needing Attention */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
+          <div className="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-[15px] font-extrabold text-slate-900 dark:text-white">
                   لغاتی که باید مرور شوند ({totalDueNow})

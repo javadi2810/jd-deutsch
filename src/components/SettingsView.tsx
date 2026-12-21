@@ -273,7 +273,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Audio / TTS Settings */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-6 space-y-5">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-5">
         <h2 className="text-[16.5px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Volume2 className="w-5 h-5 text-emerald-500" />
           صدا و تلفظ هوشمند آلمانی (TTS)
@@ -398,7 +398,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Study Goal & Flashcard Defaults */}
-      <section className="rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-6 space-y-5">
+      <section className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-5">
         <h2 className="text-[16.5px] font-bold text-slate-900 dark:text-white flex items-center gap-2">
           <Target className="w-5 h-5 text-amber-500" />
           هدف روزانه و پیش‌فرض فلش‌کارت
@@ -408,7 +408,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <p className="text-[13.5px] font-semibold text-slate-800 dark:text-slate-200">
             هدف مرور روزانه (تعداد کارت)
           </p>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
             {DAILY_GOALS.map((g) => (
               <button
                 key={g}

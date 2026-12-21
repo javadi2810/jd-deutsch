@@ -1168,18 +1168,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               ))}
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3">
-                <p className="text-[11.5px] text-slate-500">دقت</p>
-                <p className="text-[20px] font-extrabold text-emerald-600 dark:text-emerald-400">{accuracy}٪</p>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-2.5 sm:p-3">
+                <p className="text-[11px] sm:text-[11.5px] text-slate-500">دقت</p>
+                <p className="text-[18px] sm:text-[20px] font-extrabold text-emerald-600 dark:text-emerald-400">{accuracy}٪</p>
               </div>
-              <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-3">
-                <p className="text-[11.5px] text-slate-500">امتیاز</p>
-                <p className="text-[20px] font-extrabold text-amber-600 dark:text-amber-400">+{xpEarned}</p>
+              <div className="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-2.5 sm:p-3">
+                <p className="text-[11px] sm:text-[11.5px] text-slate-500">امتیاز</p>
+                <p className="text-[18px] sm:text-[20px] font-extrabold text-amber-600 dark:text-amber-400">+{xpEarned}</p>
               </div>
-              <div className="rounded-2xl bg-sky-500/10 border border-sky-500/25 p-3">
-                <p className="text-[11.5px] text-slate-500">درست</p>
-                <p className="text-[20px] font-extrabold text-sky-600 dark:text-sky-400">{correctCount}</p>
+              <div className="rounded-2xl bg-sky-500/10 border border-sky-500/25 p-2.5 sm:p-3">
+                <p className="text-[11px] sm:text-[11.5px] text-slate-500">درست</p>
+                <p className="text-[18px] sm:text-[20px] font-extrabold text-sky-600 dark:text-sky-400">{correctCount}</p>
               </div>
             </div>
 
@@ -1647,7 +1647,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
         {/* Duolingo Bottom Action / Feedback Bar */}
         <div
-          className={`fixed bottom-0 inset-x-0 z-40 border-t px-4 py-4 backdrop-blur-md transition-colors ${
+          className={`fixed bottom-0 inset-x-0 z-50 border-t px-3 sm:px-4 pt-3 sm:pt-4 pb-[calc(0.85rem+env(safe-area-inset-bottom))] sm:pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-colors ${
             feedback
               ? feedback.ok
                 ? 'bg-emerald-50/95 dark:bg-emerald-950/95 border-emerald-500/40'
@@ -1655,7 +1655,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               : 'bg-white/95 dark:bg-[#0d1224]/95 border-slate-200 dark:border-slate-800'
           }`}
         >
-          <div className="max-w-2xl mx-auto flex items-center justify-between gap-4">
+          <div className="max-w-2xl mx-auto flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
             {feedback ? (
               <>
                 <div className="flex items-center gap-3 min-w-0">

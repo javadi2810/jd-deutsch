@@ -3,6 +3,12 @@ import { and, asc, eq, type SQL } from 'drizzle-orm';
 import { db, isDatabaseConfigured } from '@/db/index.ts';
 import { catalogMedia } from '@/db/schema.ts';
 import { clampStr, isTokenAdmin, sanitizeId, verifyBearerRequest } from '@/lib/auth-server.ts';
+import {
+  isSupabaseRestConfigured,
+  sbInsert,
+  sbSelect,
+  toMillis,
+} from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -47,6 +53,41 @@ export async function GET(req: Request) {
       if (decoded && (await isTokenAdmin(decoded))) {
         allowUnpublished = true;
       }
+    }
+
+    if (isSupabaseRestConfigured()) {
+      const query: Record<string, string | undefined> = {
+        select: '*',
+        order: 'title.asc,id.asc',
+        limit: String(pageSize + 1),
+        offset: String(offset),
+      };
+      if (!allowUnpublished) query.is_published = 'eq.true';
+      if (kind && VALID_MEDIA_KINDS.has(kind)) query.kind = `eq.${kind}`;
+
+      const rows = await sbSelect<Record<string, unknown>>('catalog_media', query);
+      const hasMore = rows.length > pageSize;
+      const sliced = hasMore ? rows.slice(0, pageSize) : rows;
+      return NextResponse.json({
+        items: sliced.map((x) => ({
+          id: String(x.id || ''),
+          kind: String(x.kind || 'video'),
+          title: String(x.title || ''),
+          level: String(x.level || 'All'),
+          description: x.description ? String(x.description) : undefined,
+          url: x.url ? String(x.url) : undefined,
+          poster: x.poster ? String(x.poster) : undefined,
+          coverColor: String(x.cover_color || '#4f46e5'),
+          artist: x.artist ? String(x.artist) : undefined,
+          duration: x.duration ? String(x.duration) : undefined,
+          tags: Array.isArray(x.tags) ? x.tags : undefined,
+          episodes: Array.isArray(x.episodes) ? x.episodes : undefined,
+          subtitles: Array.isArray(x.subtitles) ? x.subtitles : undefined,
+          createdAt: toMillis(x.created_at),
+        })),
+        lastDoc: hasMore ? String(offset + pageSize) : null,
+        hasMore,
+      });
     }
 
     const conditions: SQL[] = [];
@@ -137,6 +178,34 @@ export async function POST(req: Request) {
       createdAt: now,
       updatedAt: now,
     };
+
+    if (isSupabaseRestConfigured()) {
+      const nowIso = now.toISOString();
+      await sbInsert(
+        'catalog_media',
+        {
+          id: payload.id,
+          kind: payload.kind,
+          title: payload.title,
+          level: payload.level,
+          description: payload.description,
+          url: payload.url,
+          poster: payload.poster,
+          cover_color: payload.coverColor,
+          artist: payload.artist,
+          duration: payload.duration,
+          tags: payload.tags,
+          episodes: payload.episodes,
+          subtitles: payload.subtitles,
+          is_published: payload.isPublished,
+          author_uid: payload.authorUid,
+          created_at: nowIso,
+          updated_at: nowIso,
+        },
+        { upsert: true, onConflict: 'id' }
+      );
+      return NextResponse.json({ ok: true, id: safeId });
+    }
 
     await db
       .insert(catalogMedia)

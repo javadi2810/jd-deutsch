@@ -7,6 +7,7 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbInsert } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -98,6 +99,40 @@ export async function POST(req: Request) {
       fire: Boolean(word.fire),
       updatedAt: now,
     };
+
+    if (isSupabaseRestConfigured()) {
+      await sbInsert(
+        'user_srs',
+        {
+          uid: record.uid,
+          word_key: record.wordKey,
+          book_id: record.bookId,
+          lesson_id: record.lessonId,
+          word_id: record.wordId,
+          status: record.status,
+          box: record.box,
+          next_review: record.nextReview,
+          correct_count: record.correctCount,
+          wrong_count: record.wrongCount,
+          streak: record.streak,
+          ease_factor: record.easeFactor,
+          interval_days: record.intervalDays,
+          lapses: record.lapses,
+          repetitions: record.repetitions,
+          last_rating: record.lastRating,
+          last_review: record.lastReview,
+          last_source: record.lastSource,
+          practice_count: record.practiceCount,
+          last_practice_at: record.lastPracticeAt,
+          heart: record.heart,
+          star: record.star,
+          fire: record.fire,
+          updated_at: now.toISOString(),
+        },
+        { upsert: true, onConflict: 'uid,word_key' }
+      );
+      return NextResponse.json({ ok: true });
+    }
 
     await db
       .insert(userSrs)

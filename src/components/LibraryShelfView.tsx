@@ -10,6 +10,14 @@ import {
   Loader2,
   X,
   BookOpen,
+  Layers,
+  Languages,
+  GraduationCap,
+  Repeat2,
+  FileText,
+  ListChecks,
+  PlayCircle,
+  Upload,
 } from 'lucide-react';
 import type { BookData } from '@/types';
 import type { CatalogBookMeta } from '@/lib/cloudCatalog';
@@ -42,6 +50,16 @@ interface ShelfBook {
   coverColor: string;
   lessons: number;
   words: number;
+  grammar: number;
+  verbs: number;
+  reading: number;
+  exercises: number;
+  media: number;
+  studiedWords: number;
+  masteredWords: number;
+  inProgressWords: number;
+  startedLessons: number;
+  studiedPct?: number;
   masteredPct?: number;
   sourceLabel: string;
   isLockedDownloaded: boolean;
@@ -135,8 +153,37 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
   const items = useMemo<ShelfBook[]>(() => {
     const localList: ShelfBook[] = books.map((b) => {
       const allWords = b.lessons.flatMap((l) => l.words || []);
-      const mastered = allWords.filter((w) => w.status === 'mastered').length;
-      const pct = allWords.length ? Math.round((mastered / allWords.length) * 100) : 0;
+      const isStudiedWord = (w: { status?: string; srs?: { correctCount?: number; wrongCount?: number } }) =>
+        w.status !== 'new' || (w.srs?.correctCount || 0) + (w.srs?.wrongCount || 0) > 0;
+
+      const masteredWords = allWords.filter((w) => w.status === 'mastered').length;
+      const studiedWords = allWords.filter(isStudiedWord).length;
+      const inProgressWords = Math.max(0, studiedWords - masteredWords);
+      const startedLessons = b.lessons.filter((l) => (l.words || []).some(isStudiedWord)).length;
+
+      const grammar = b.lessons.reduce((sum, l) => sum + (l.grammar?.length || 0), 0);
+      const verbs = b.lessons.reduce((sum, l) => sum + (l.verbs?.length || 0), 0);
+      const reading = b.lessons.reduce(
+        (sum, l) =>
+          sum +
+          (l.stories?.length || 0) +
+          (l.dialogues?.length || 0) +
+          (l.chats?.length || 0) +
+          (l.letters?.length || 0),
+        0
+      );
+      const exercises = b.lessons.reduce(
+        (sum, l) => sum + (l.exercises?.length || 0) + (l.quiz?.questions?.length || 0),
+        0
+      );
+      const media = b.lessons.reduce(
+        (sum, l) => sum + (l.videos?.length || 0) + (l.audioCollections?.length || 0),
+        0
+      );
+
+      const masteredPct = allWords.length ? Math.round((masteredWords / allWords.length) * 100) : 0;
+      const studiedPct = allWords.length ? Math.round((studiedWords / allWords.length) * 100) : 0;
+
       return {
         key: `local-${b.id}`,
         name: b.name,
@@ -147,7 +194,17 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
         coverColor: b.coverColor || '#3b5bdb',
         lessons: b.lessons.length,
         words: allWords.length,
-        masteredPct: pct,
+        grammar,
+        verbs,
+        reading,
+        exercises,
+        media,
+        studiedWords,
+        masteredWords,
+        inProgressWords,
+        startedLessons,
+        studiedPct,
+        masteredPct,
         sourceLabel: getBookSourceLabel(b),
         isLockedDownloaded: isDownloadedBook(b),
         isCloudOnly: false,
@@ -171,6 +228,15 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
         coverColor: cb.coverColor || '#3b5bdb',
         lessons: cb.lessonCount,
         words: cb.wordCount,
+        grammar: 0,
+        verbs: 0,
+        reading: 0,
+        exercises: 0,
+        media: 0,
+        studiedWords: 0,
+        masteredWords: 0,
+        inProgressWords: 0,
+        startedLessons: 0,
         sourceLabel: alreadyOwned ? 'اضافه‌شده به کتابخانه شما' : 'کتابخانه عمومی',
         isLockedDownloaded: true,
         isCloudOnly: !alreadyOwned,
@@ -253,26 +319,24 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
   };
 
   return (
-    <div className="space-y-8 pb-8">
+    <div className="space-y-5 pb-8">
       {/* Header */}
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
-        <div className="space-y-1.5">
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-slate-900 dark:text-white">
-            کتابخانه سطح‌بندی‌شده
-          </h1>
-          <p className="text-[14px] text-slate-600 dark:text-slate-300">
-            روی هر کتاب کلیک کن تا وارد محیط مستقل همان کتاب شوی. هر سطح ابتدا ۳ کتاب نمایش می‌دهد.
+      <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="space-y-1 min-w-0">
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h1 className="text-[22px] sm:text-[26px] font-extrabold tracking-tight text-slate-900 dark:text-white">
+              کتابخانه سطح‌بندی‌شده
+            </h1>
+            <span className="text-[12px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+              {items.length} کتاب
+            </span>
+          </div>
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            انتخاب و شروع مطالعه بر اساس سطح A1 تا C2
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenJsonStudio}
-            className="px-3.5 py-2.5 rounded-xl text-[13px] font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11172a] text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer whitespace-nowrap"
-          >
-            ورود از JSON
-          </button>
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
           <button
             type="button"
             onClick={() => {
@@ -282,32 +346,40 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
               }
               setAddOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer whitespace-nowrap"
+            className="h-10 px-4 inline-flex items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white shadow-xs transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
-            ساخت کتاب جدید
+            <Plus className="w-4 h-4 shrink-0" />
+            <span>ساخت کتاب جدید</span>
+          </button>
+          <button
+            type="button"
+            onClick={onOpenJsonStudio}
+            className="h-10 px-4 inline-flex items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-[#11172a] hover:bg-slate-50 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Upload className="w-3.5 h-3.5 shrink-0 opacity-80" />
+            <span>ورود از JSON</span>
           </button>
         </div>
       </header>
 
       {/* Filter Tabs & Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#11172a] border border-slate-200/70 dark:border-slate-800 overflow-x-auto">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div className="grid grid-cols-4 sm:inline-flex items-center gap-1 p-1 h-10 rounded-xl bg-slate-100 dark:bg-[#11172a] border border-slate-200/70 dark:border-slate-800 overflow-x-auto no-scrollbar">
           {(
             [
               { id: 'all', label: 'همه' },
-              { id: 'mine', label: 'کتاب‌های من' },
-              { id: 'downloaded', label: 'دانلودشده‌ها' },
-              { id: 'cloud', label: 'کتابخانه عمومی' },
+              { id: 'mine', label: 'من' },
+              { id: 'downloaded', label: 'دانلودها' },
+              { id: 'cloud', label: 'عمومی' },
             ] as const
           ).map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`h-full px-2.5 sm:px-3.5 rounded-lg text-[12px] sm:text-[12.5px] font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                 tab === t.id
-                  ? 'bg-white dark:bg-indigo-600 text-slate-900 dark:text-white shadow-xs'
+                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -328,7 +400,7 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
         </div>
       </div>
 
-      {/* Level Shelves (max 3 initially with carousel arrows + Expand All) */}
+      {/* Level Shelves (compact bookstore grid, up to 6 initially with carousel + Expand All) */}
       {groupedByLevel.length === 0 ? (
         <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-12 text-center space-y-2 text-slate-500 dark:text-slate-400">
           <BookOpen className="w-7 h-7 mx-auto opacity-50" />
@@ -337,24 +409,25 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
           </p>
         </div>
       ) : (
-        <div className="space-y-10">
+        <div className="space-y-8">
           {groupedByLevel.map(({ level, books: levelBooks }) => {
+            const pageSize = 6;
             const isExpanded = Boolean(expandedLevels[level]);
             const offset = offsets[level] || 0;
-            const maxOffset = Math.max(0, levelBooks.length - 3);
+            const maxOffset = Math.max(0, levelBooks.length - pageSize);
             const visibleBooks = isExpanded
               ? levelBooks
-              : levelBooks.slice(offset, offset + 3);
-            const hasMore = levelBooks.length > 3;
+              : levelBooks.slice(offset, offset + pageSize);
+            const hasMore = levelBooks.length > pageSize;
 
             return (
-              <section key={level} className="space-y-4">
+              <section key={level} className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-baseline gap-2.5">
-                    <h2 className="text-[19px] font-extrabold text-slate-900 dark:text-white">
+                    <h2 className="text-[17px] sm:text-[18.5px] font-extrabold text-slate-900 dark:text-white">
                       {level === 'Other' ? 'سایر کتاب‌ها' : `سطح ${level}`}
                     </h2>
-                    <span className="text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="text-[12px] text-slate-500 dark:text-slate-400 tabular-nums">
                       {levelBooks.length} کتاب
                     </span>
                   </div>
@@ -369,7 +442,7 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
                             onClick={() =>
                               setOffsets((p) => ({
                                 ...p,
-                                [level]: Math.max(0, (p[level] || 0) - 3),
+                                [level]: Math.max(0, (p[level] || 0) - pageSize),
                               }))
                             }
                             className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 disabled:opacity-35 cursor-pointer"
@@ -383,7 +456,7 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
                             onClick={() =>
                               setOffsets((p) => ({
                                 ...p,
-                                [level]: Math.min(maxOffset, (p[level] || 0) + 3),
+                                [level]: Math.min(maxOffset, (p[level] || 0) + pageSize),
                               }))
                             }
                             className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 disabled:opacity-35 cursor-pointer"
@@ -398,73 +471,129 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
                         onClick={() =>
                           setExpandedLevels((p) => ({ ...p, [level]: !p[level] }))
                         }
-                        className="text-[13px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
+                        className="text-[12.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap cursor-pointer"
                       >
-                        {isExpanded ? 'نمایش خلاصه (۳ کتاب)' : `مشاهده همه (${levelBooks.length})`}
+                        {isExpanded ? 'نمایش خلاصه' : `همه (${levelBooks.length})`}
                       </button>
                     </div>
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
                   {visibleBooks.map((item) => {
                     const isOpening = Boolean(item.cloudMeta && openingId === item.cloudMeta.id);
+                    const hasProgress = typeof item.studiedPct === 'number';
+                    const masteredPct = item.masteredPct ?? 0;
+                    const studiedPct = item.studiedPct ?? 0;
+                    const inProgressPct = Math.max(0, studiedPct - masteredPct);
+
+                    const contentStats = [
+                      { icon: Layers, label: `${item.lessons} درس`, show: true },
+                      { icon: Languages, label: `${item.words} لغت`, show: true },
+                      { icon: GraduationCap, label: `${item.grammar} گرامر`, show: item.grammar > 0 },
+                      { icon: Repeat2, label: `${item.verbs} فعل`, show: item.verbs > 0 },
+                      { icon: FileText, label: `${item.reading} متن`, show: item.reading > 0 },
+                      { icon: ListChecks, label: `${item.exercises} تمرین`, show: item.exercises > 0 },
+                      { icon: PlayCircle, label: `${item.media} رسانه`, show: item.media > 0 },
+                    ].filter((s) => s.show);
+
                     return (
                       <button
                         key={item.key}
                         type="button"
                         disabled={isOpening}
                         onClick={() => void handleCardClick(item)}
-                        className="group text-right rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] hover:border-indigo-500/60 overflow-hidden transition-colors cursor-pointer flex flex-col disabled:opacity-70"
+                        className="group text-right rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11172a] hover:border-indigo-500/60 hover:shadow-md hover:shadow-indigo-950/10 overflow-hidden transition-all cursor-pointer flex flex-col disabled:opacity-70"
                       >
                         <div
-                          className="relative h-28 px-5 py-4 flex items-end justify-between text-white overflow-hidden"
+                          className="relative aspect-[4/3] w-full flex items-center justify-center overflow-hidden"
                           style={{
-                            background: `linear-gradient(135deg, ${item.coverColor} 0%, #0f172a 100%)`,
+                            background: `linear-gradient(145deg, ${item.coverColor} 0%, #0f172a 100%)`,
                           }}
                         >
-                          {item.coverImage && (
-                            <>
-                              <img
-                                src={item.coverImage}
-                                alt={item.name}
-                                className="absolute inset-0 w-full h-full object-cover"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-                            </>
+                          {item.coverImage ? (
+                            <img
+                              src={item.coverImage}
+                              alt={item.name}
+                              className="w-full h-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.04]"
+                            />
+                          ) : (
+                            <div className="flex flex-col items-center justify-center gap-1 p-2 text-center text-white/95">
+                              <BookOpen className="w-6 h-6 opacity-85" />
+                              <span className="font-mono-num text-[11px] font-bold">
+                                {item.level}
+                              </span>
+                            </div>
                           )}
-                          <span className="relative z-10 font-mono-num text-[12.5px] font-bold opacity-95">
-                            {item.level}
-                          </span>
-                          {isOpening ? (
-                            <Loader2 className="relative z-10 w-4 h-4 animate-spin" />
-                          ) : item.tierText ? (
-                            <span className="relative z-10 text-[12px] font-semibold opacity-95">
-                              {item.tierText}
-                            </span>
-                          ) : item.isLockedDownloaded ? (
-                            <Lock className="relative z-10 w-4 h-4 opacity-85" />
-                          ) : null}
                         </div>
 
-                        <div className="p-5 space-y-2.5 flex-1 flex flex-col">
-                          <p className="text-[12px] text-slate-500 dark:text-slate-400 tabular-nums">
-                            {item.category} · {item.lessons} درس · {item.words} لغت
-                          </p>
-                          <h3 className="font-de text-[17px] font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                            {item.name}
-                          </h3>
-                          <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
-                            {item.description}
-                          </p>
+                        <div className="p-2 space-y-1 flex-1 flex flex-col">
+                          {/* Title */}
+                          <div className="flex items-center justify-between gap-1">
+                            <h3 className="font-de text-[12.5px] sm:text-[13px] font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                              {item.name}
+                            </h3>
+                            {isOpening ? (
+                              <Loader2 className="w-3 h-3 animate-spin text-indigo-500 shrink-0" />
+                            ) : item.isLockedDownloaded ? (
+                              <Lock className="w-3 h-3 text-slate-400 shrink-0" />
+                            ) : null}
+                          </div>
 
-                          <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-[12px] text-slate-500 dark:text-slate-400">
-                            <span>{item.sourceLabel}</span>
-                            {typeof item.masteredPct === 'number' && (
-                              <span className="font-mono-num font-bold text-slate-800 dark:text-slate-200">
-                                {item.masteredPct}%
+                          {/* Compact inline content breakdown */}
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums leading-tight">
+                            {contentStats.map(({ icon: Icon, label }) => (
+                              <span key={label} className="inline-flex items-center gap-0.5 whitespace-nowrap">
+                                <Icon className="w-2.5 h-2.5 text-indigo-500/75 dark:text-indigo-400/75 shrink-0" />
+                                {label}
                               </span>
+                            ))}
+                          </div>
+
+                          {/* Compact dual-segment study progress + footer */}
+                          <div className="mt-auto pt-1 space-y-1">
+                            {hasProgress && (
+                              <div className="h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex">
+                                {masteredPct > 0 && (
+                                  <div
+                                    className="h-full bg-emerald-500 transition-all duration-300"
+                                    style={{ width: `${masteredPct}%` }}
+                                  />
+                                )}
+                                {inProgressPct > 0 && (
+                                  <div
+                                    className="h-full bg-indigo-500 transition-all duration-300"
+                                    style={{ width: `${inProgressPct}%` }}
+                                  />
+                                )}
+                              </div>
                             )}
+
+                            <div className="flex items-center justify-between gap-1 text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                              {hasProgress ? (
+                                <>
+                                  <span className="truncate">
+                                    {item.studiedWords > 0
+                                      ? `${item.studiedWords}/${item.words} (${item.masteredWords} مسلط)`
+                                      : item.tierText || item.sourceLabel}
+                                  </span>
+                                  <span className="font-mono-num font-bold text-slate-800 dark:text-slate-100 shrink-0">
+                                    {studiedPct}%
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <span className="truncate">
+                                    {item.tierText ? item.tierText : item.sourceLabel}
+                                  </span>
+                                  {item.cloudMeta && !item.isCloudOnly && (
+                                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">
+                                      دارید
+                                    </span>
+                                  )}
+                                </>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </button>
@@ -500,7 +629,7 @@ export const LibraryShelfView: React.FC<LibraryShelfViewProps> = ({
           <form
             onSubmit={handleCreateSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11172a] p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11172a] p-5 sm:p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-[16px] font-bold text-slate-900 dark:text-white">

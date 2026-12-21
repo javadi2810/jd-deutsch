@@ -423,7 +423,7 @@ export const AiTutorView: React.FC<AiTutorViewProps> = ({
       {/* === TAB 1: CHAT === */}
       {tab === 'chat' && (
         <>
-          <div className="flex-1 overflow-y-auto px-3 py-3 sm:px-5 sm:py-4 space-y-3 max-h-[55vh] min-h-[340px]">
+          <div className="flex-1 overflow-y-auto px-3 py-3 sm:px-5 sm:py-4 space-y-3 max-h-[55dvh] min-h-[260px] sm:min-h-[340px]">
             {messages.length === 0 ? (
               <div className="h-full flex flex-col items-center justify-center text-center px-2 space-y-4 py-8">
                 <span className="w-14 h-14 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">

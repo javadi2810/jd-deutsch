@@ -342,28 +342,30 @@ export const SavedFoldersView: React.FC<SavedFoldersViewProps> = ({
                 </button>
               </>
             )}
-            <form onSubmit={handleCreate} className="flex items-center gap-2 w-full sm:w-auto">
+            <form onSubmit={handleCreate} className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="نام پوشه جدید (مثل لغات سفر)..."
-                className="flex-1 min-w-[180px] h-9 px-3.5 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                className="w-full sm:flex-1 min-w-0 h-9 px-3.5 rounded-xl text-[13px] border border-slate-200 dark:border-[#232C3F] bg-[#F7F8FA] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
               />
-              <ColorSwatchPicker
-                value={color}
-                onChange={setColor}
-                colors={FOLDER_COLORS}
-                label="رنگ پوشه"
-              />
-              <button
-                type="submit"
-                disabled={!name.trim()}
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
-              >
-                <FolderPlus className="w-4 h-4" />
-                ایجاد
-              </button>
+              <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+                <ColorSwatchPicker
+                  value={color}
+                  onChange={setColor}
+                  colors={FOLDER_COLORS}
+                  label="رنگ پوشه"
+                />
+                <button
+                  type="submit"
+                  disabled={!name.trim()}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
+                >
+                  <FolderPlus className="w-4 h-4" />
+                  ایجاد
+                </button>
+              </div>
             </form>
           </div>
         </div>

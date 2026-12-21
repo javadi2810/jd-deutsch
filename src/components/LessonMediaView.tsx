@@ -952,7 +952,7 @@ export const LessonMediaView: React.FC<LessonMediaViewProps> = ({
 
       {/* Inline Sticky Audio Player */}
       {playingAudio && (
-        <div className="fixed bottom-16 md:bottom-4 inset-x-3 md:inset-x-auto md:left-6 md:w-[440px] z-40 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-[#11172a]/95 backdrop-blur-md shadow-2xl p-3.5 space-y-2">
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:inset-x-auto md:left-6 md:w-[440px] z-40 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-[#11172a]/95 backdrop-blur-md shadow-2xl p-3.5 space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
@@ -1013,7 +1013,7 @@ export const LessonMediaView: React.FC<LessonMediaViewProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 bg-[#0b1020] text-white shadow-2xl"
+            className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-700 bg-[#0b1020] text-white shadow-2xl"
           >
             <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800">
               <div className="min-w-0">

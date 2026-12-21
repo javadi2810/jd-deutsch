@@ -10,6 +10,13 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import {
+  isSupabaseRestConfigured,
+  sbDelete,
+  sbInsert,
+  sbSelect,
+  toMillis,
+} from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -33,6 +40,62 @@ export async function GET(req: Request) {
   }
 
   try {
+    if (isSupabaseRestConfigured()) {
+      const books = await sbSelect<Record<string, unknown>>('personal_books', {
+        select: '*',
+        uid: `eq.${decoded.uid}`,
+        limit: '100',
+      });
+
+      const out = await Promise.all(
+        books.map(async (b) => {
+          const bId = String(b.id || '');
+          const lessons = await sbSelect<Record<string, unknown>>('personal_lessons', {
+            select: '*',
+            uid: `eq.${decoded.uid}`,
+            book_id: `eq.${bId}`,
+            order: 'order_index.asc',
+            limit: '200',
+          });
+          const updatedMs = toMillis(b.updated_at);
+          return {
+            id: bId,
+            name: String(b.name || 'کتاب شخصی'),
+            level: String(b.level || 'Other'),
+            category: String(b.category || 'کتاب درسی'),
+            description: b.description ? String(b.description) : undefined,
+            coverColor: String(b.cover_color || '#4f46e5'),
+            coverImage: b.cover_image ? String(b.cover_image) : undefined,
+            author: b.author ? String(b.author) : undefined,
+            source: 'created',
+            updatedAt: updatedMs,
+            createdAt: updatedMs,
+            lessons: lessons.map((l) => ({
+              id: String(l.id || ''),
+              title: String(l.title || ''),
+              isSample: Boolean(l.is_sample),
+              metadata: l.metadata || undefined,
+              words: Array.isArray(l.words) ? l.words : [],
+              stories: Array.isArray(l.stories) ? l.stories : [],
+              dialogues: Array.isArray(l.dialogues) ? l.dialogues : [],
+              chats: Array.isArray(l.chats) ? l.chats : [],
+              letters: Array.isArray(l.letters) ? l.letters : [],
+              grammar: Array.isArray(l.grammar) ? l.grammar : [],
+              verbs: Array.isArray(l.verbs) ? l.verbs : [],
+              exercises: Array.isArray(l.exercises) ? l.exercises : [],
+              quiz: l.quiz || undefined,
+              genderTest: l.gender_test || undefined,
+              conjugationTest: l.conjugation_test || undefined,
+              videos: Array.isArray(l.videos) ? l.videos : [],
+              audioCollections: Array.isArray(l.audio_collections) ? l.audio_collections : [],
+            })),
+          };
+        })
+      );
+
+      return NextResponse.json({ items: out });
+    }
+
     const books = await db
       .select()
       .from(personalBooks)
@@ -135,85 +198,141 @@ export async function POST(req: Request) {
       updatedAt: now,
     };
 
-    await db.transaction(async (tx) => {
-      await tx
-        .insert(personalBooks)
-        .values(bookRow)
-        .onConflictDoUpdate({
-          target: [personalBooks.uid, personalBooks.id],
-          set: {
-            name: bookRow.name,
-            level: bookRow.level,
-            category: bookRow.category,
-            description: bookRow.description,
-            coverColor: bookRow.coverColor,
-            coverImage: bookRow.coverImage,
-            author: bookRow.author,
-            lessonCount: bookRow.lessonCount,
-            wordCount: bookRow.wordCount,
-            updatedAt: now,
-          },
+    if (isSupabaseRestConfigured()) {
+      const nowIso = now.toISOString();
+      await sbInsert(
+        'personal_books',
+        {
+          uid: bookRow.uid,
+          id: bookRow.id,
+          name: bookRow.name,
+          level: bookRow.level,
+          category: bookRow.category,
+          description: bookRow.description,
+          cover_color: bookRow.coverColor,
+          cover_image: bookRow.coverImage,
+          author: bookRow.author,
+          lesson_count: bookRow.lessonCount,
+          word_count: bookRow.wordCount,
+          updated_at: nowIso,
+        },
+        { upsert: true, onConflict: 'uid,id' }
+      );
+
+      if (lessons.length > 0) {
+        const lessonRows = lessons.map((l, i) => {
+          const safeLessonId = sanitizeId(String(l.id || `l${i + 1}`), `l${i + 1}`);
+          return {
+            uid: decoded.uid,
+            book_id: safeBookId,
+            id: safeLessonId,
+            title: clampStr(l.title || `Lektion ${i + 1}`, 160),
+            order_index: clampInt(i, 0, 5000),
+            is_sample: Boolean(l.isSample),
+            metadata: (l.metadata as Record<string, unknown>) || null,
+            words: Array.isArray(l.words) ? l.words.slice(0, 1000) : [],
+            stories: Array.isArray(l.stories) ? l.stories.slice(0, 100) : [],
+            dialogues: Array.isArray(l.dialogues) ? l.dialogues.slice(0, 100) : [],
+            chats: Array.isArray(l.chats) ? l.chats.slice(0, 100) : [],
+            letters: Array.isArray(l.letters) ? l.letters.slice(0, 100) : [],
+            grammar: Array.isArray(l.grammar) ? l.grammar.slice(0, 100) : [],
+            verbs: Array.isArray(l.verbs) ? l.verbs.slice(0, 300) : [],
+            exercises: Array.isArray(l.exercises) ? l.exercises.slice(0, 300) : [],
+            quiz: (l.quiz as Record<string, unknown>) || null,
+            gender_test: (l.genderTest as Record<string, unknown>) || null,
+            conjugation_test: (l.conjugationTest as Record<string, unknown>) || null,
+            videos: Array.isArray(l.videos) ? l.videos.slice(0, 50) : [],
+            audio_collections: Array.isArray(l.audioCollections)
+              ? l.audioCollections.slice(0, 50)
+              : [],
+            updated_at: nowIso,
+          };
         });
-
-      for (let i = 0; i < lessons.length; i++) {
-        const l = lessons[i];
-        const safeLessonId = sanitizeId(String(l.id || `l${i + 1}`), `l${i + 1}`);
-        const lRow = {
-          uid: decoded.uid,
-          bookId: safeBookId,
-          id: safeLessonId,
-          title: clampStr(l.title || `Lektion ${i + 1}`, 160),
-          orderIndex: clampInt(i, 0, 5000),
-          isSample: Boolean(l.isSample),
-          metadata: (l.metadata as Record<string, unknown>) || null,
-          words: Array.isArray(l.words) ? l.words.slice(0, 1000) : [],
-          stories: Array.isArray(l.stories) ? l.stories.slice(0, 100) : [],
-          dialogues: Array.isArray(l.dialogues) ? l.dialogues.slice(0, 100) : [],
-          chats: Array.isArray(l.chats) ? l.chats.slice(0, 100) : [],
-          letters: Array.isArray(l.letters) ? l.letters.slice(0, 100) : [],
-          grammar: Array.isArray(l.grammar) ? l.grammar.slice(0, 100) : [],
-          verbs: Array.isArray(l.verbs) ? l.verbs.slice(0, 300) : [],
-          exercises: Array.isArray(l.exercises) ? l.exercises.slice(0, 300) : [],
-          quiz: (l.quiz as Record<string, unknown>) || null,
-          genderTest: (l.genderTest as Record<string, unknown>) || null,
-          conjugationTest: (l.conjugationTest as Record<string, unknown>) || null,
-          videos: Array.isArray(l.videos) ? l.videos.slice(0, 50) : [],
-          audioCollections: Array.isArray(l.audioCollections)
-            ? l.audioCollections.slice(0, 50)
-            : [],
-          updatedAt: now,
-        };
-
+        await sbInsert('personal_lessons', lessonRows, {
+          upsert: true,
+          onConflict: 'uid,book_id,id',
+        });
+      }
+    } else {
+      await db.transaction(async (tx) => {
         await tx
-          .insert(personalLessons)
-          .values(lRow)
+          .insert(personalBooks)
+          .values(bookRow)
           .onConflictDoUpdate({
-            target: [personalLessons.uid, personalLessons.bookId, personalLessons.id],
+            target: [personalBooks.uid, personalBooks.id],
             set: {
-              title: lRow.title,
-              orderIndex: lRow.orderIndex,
-              isSample: lRow.isSample,
-              metadata: lRow.metadata,
-              words: lRow.words,
-              stories: lRow.stories,
-              dialogues: lRow.dialogues,
-              chats: lRow.chats,
-              letters: lRow.letters,
-              grammar: lRow.grammar,
-              verbs: lRow.verbs,
-              exercises: lRow.exercises,
-              quiz: lRow.quiz,
-              genderTest: lRow.genderTest,
-              conjugationTest: lRow.conjugationTest,
-              videos: lRow.videos,
-              audioCollections: lRow.audioCollections,
+              name: bookRow.name,
+              level: bookRow.level,
+              category: bookRow.category,
+              description: bookRow.description,
+              coverColor: bookRow.coverColor,
+              coverImage: bookRow.coverImage,
+              author: bookRow.author,
+              lessonCount: bookRow.lessonCount,
+              wordCount: bookRow.wordCount,
               updatedAt: now,
             },
           });
-      }
-    });
 
-    // Grow shared dictionary anonymously with any newly created book words (generic definitions only)
+        for (let i = 0; i < lessons.length; i++) {
+          const l = lessons[i];
+          const safeLessonId = sanitizeId(String(l.id || `l${i + 1}`), `l${i + 1}`);
+          const lRow = {
+            uid: decoded.uid,
+            bookId: safeBookId,
+            id: safeLessonId,
+            title: clampStr(l.title || `Lektion ${i + 1}`, 160),
+            orderIndex: clampInt(i, 0, 5000),
+            isSample: Boolean(l.isSample),
+            metadata: (l.metadata as Record<string, unknown>) || null,
+            words: Array.isArray(l.words) ? l.words.slice(0, 1000) : [],
+            stories: Array.isArray(l.stories) ? l.stories.slice(0, 100) : [],
+            dialogues: Array.isArray(l.dialogues) ? l.dialogues.slice(0, 100) : [],
+            chats: Array.isArray(l.chats) ? l.chats.slice(0, 100) : [],
+            letters: Array.isArray(l.letters) ? l.letters.slice(0, 100) : [],
+            grammar: Array.isArray(l.grammar) ? l.grammar.slice(0, 100) : [],
+            verbs: Array.isArray(l.verbs) ? l.verbs.slice(0, 300) : [],
+            exercises: Array.isArray(l.exercises) ? l.exercises.slice(0, 300) : [],
+            quiz: (l.quiz as Record<string, unknown>) || null,
+            genderTest: (l.genderTest as Record<string, unknown>) || null,
+            conjugationTest: (l.conjugationTest as Record<string, unknown>) || null,
+            videos: Array.isArray(l.videos) ? l.videos.slice(0, 50) : [],
+            audioCollections: Array.isArray(l.audioCollections)
+              ? l.audioCollections.slice(0, 50)
+              : [],
+            updatedAt: now,
+          };
+
+          await tx
+            .insert(personalLessons)
+            .values(lRow)
+            .onConflictDoUpdate({
+              target: [personalLessons.uid, personalLessons.bookId, personalLessons.id],
+              set: {
+                title: lRow.title,
+                orderIndex: lRow.orderIndex,
+                isSample: lRow.isSample,
+                metadata: lRow.metadata,
+                words: lRow.words,
+                stories: lRow.stories,
+                dialogues: lRow.dialogues,
+                chats: lRow.chats,
+                letters: lRow.letters,
+                grammar: lRow.grammar,
+                verbs: lRow.verbs,
+                exercises: lRow.exercises,
+                quiz: lRow.quiz,
+                genderTest: lRow.genderTest,
+                conjugationTest: lRow.conjugationTest,
+                videos: lRow.videos,
+                audioCollections: lRow.audioCollections,
+                updatedAt: now,
+              },
+            });
+        }
+      });
+    }
+
     const allPersonalWords = lessons.flatMap((l) => (Array.isArray(l.words) ? l.words : []));
     if (allPersonalWords.length > 0) {
       void indexLessonWordsIntoDictionary(allPersonalWords, {
@@ -243,6 +362,18 @@ export async function DELETE(req: Request) {
   const safeBookId = sanitizeId(id, 'pbook');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      await sbDelete('personal_lessons', {
+        uid: `eq.${decoded.uid}`,
+        book_id: `eq.${safeBookId}`,
+      });
+      await sbDelete('personal_books', {
+        uid: `eq.${decoded.uid}`,
+        id: `eq.${safeBookId}`,
+      });
+      return NextResponse.json({ ok: true });
+    }
+
     await db.transaction(async (tx) => {
       await tx
         .delete(personalLessons)

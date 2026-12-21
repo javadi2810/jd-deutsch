@@ -3,6 +3,13 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import { subscriptions } from '@/db/schema.ts';
 import { clampStr, isTokenAdmin, sanitizeId, verifyBearerRequest } from '@/lib/auth-server.ts';
+import {
+  isSupabaseRestConfigured,
+  sbInsert,
+  sbSelect,
+  sbSelectOne,
+  toMillis,
+} from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -20,6 +27,20 @@ function mapSub(row: typeof subscriptions.$inferSelect) {
   };
 }
 
+function mapSbSub(row: Record<string, unknown>) {
+  return {
+    uid: String(row.uid || ''),
+    email: row.email ? String(row.email) : undefined,
+    displayName: row.display_name ? String(row.display_name) : undefined,
+    status: row.status === 'active' || row.status === 'revoked' ? row.status : 'expired',
+    planName: String(row.plan_name || 'اشتراک ویژه'),
+    expiresAt: Number(row.expires_at || 0),
+    note: row.note ? String(row.note) : undefined,
+    updatedBy: String(row.updated_by || ''),
+    updatedAt: toMillis(row.updated_at),
+  };
+}
+
 export async function GET(req: Request) {
   const decoded = await verifyBearerRequest(req);
   if (!decoded) {
@@ -30,6 +51,24 @@ export async function GET(req: Request) {
   const scope = url.searchParams.get('scope') || 'me';
 
   try {
+    if (isSupabaseRestConfigured()) {
+      if (scope === 'all') {
+        if (!(await isTokenAdmin(decoded))) {
+          return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+        }
+        const rows = await sbSelect<Record<string, unknown>>('subscriptions', {
+          select: '*',
+          limit: '200',
+        });
+        return NextResponse.json({ items: rows.map(mapSbSub) });
+      }
+      const row = await sbSelectOne<Record<string, unknown>>('subscriptions', {
+        select: '*',
+        uid: `eq.${decoded.uid}`,
+      });
+      return NextResponse.json({ item: row ? mapSbSub(row) : null });
+    }
+
     if (scope === 'all') {
       if (!(await isTokenAdmin(decoded))) {
         return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
@@ -82,6 +121,25 @@ export async function POST(req: Request) {
       updatedBy: decoded.uid,
       updatedAt: now,
     };
+
+    if (isSupabaseRestConfigured()) {
+      await sbInsert(
+        'subscriptions',
+        {
+          uid: record.uid,
+          email: record.email,
+          display_name: record.displayName,
+          status: record.status,
+          plan_name: record.planName,
+          expires_at: record.expiresAt,
+          note: record.note,
+          updated_by: record.updatedBy,
+          updated_at: now.toISOString(),
+        },
+        { upsert: true, onConflict: 'uid' }
+      );
+      return NextResponse.json({ ok: true });
+    }
 
     await db
       .insert(subscriptions)

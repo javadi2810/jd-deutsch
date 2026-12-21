@@ -8,6 +8,7 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbDelete, sbInsert } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -46,6 +47,25 @@ export async function POST(req: Request) {
       updatedAt: now,
     };
 
+    if (isSupabaseRestConfigured()) {
+      await sbInsert(
+        'user_folders',
+        {
+          uid: record.uid,
+          id: record.id,
+          name: record.name,
+          color: record.color,
+          section: record.section,
+          book_id: record.bookId,
+          lesson_id: record.lessonId,
+          items: record.items,
+          updated_at: now.toISOString(),
+        },
+        { upsert: true, onConflict: 'uid,id' }
+      );
+      return NextResponse.json({ ok: true, id: safeId });
+    }
+
     await db
       .insert(userFolders)
       .values(record)
@@ -82,6 +102,13 @@ export async function DELETE(req: Request) {
   const safeId = sanitizeId(id, 'folder');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      await sbDelete('user_folders', {
+        uid: `eq.${decoded.uid}`,
+        id: `eq.${safeId}`,
+      });
+      return NextResponse.json({ ok: true });
+    }
     await db
       .delete(userFolders)
       .where(and(eq(userFolders.uid, decoded.uid), eq(userFolders.id, safeId)));

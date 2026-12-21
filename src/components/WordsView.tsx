@@ -611,62 +611,28 @@ export const WordsView: React.FC<WordsViewProps> = ({
 
   return (
     <div className={`space-y-3 sm:space-y-5 ${playerOpen ? 'pb-28' : ''}`}>
-      {/* Header & Filter Bar */}
-      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-5 space-y-3 sm:space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 className="text-[20px] font-extrabold text-slate-900 dark:text-white">
+      {/* Header & Organized Toolbar (100% features preserved) */}
+      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#131a30] p-3.5 sm:p-5 space-y-3">
+        {/* Row 1: Title + View Toggle + Primary Action */}
+        <div className="flex items-start sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-[19px] sm:text-[21px] font-extrabold text-slate-900 dark:text-white leading-tight">
               لغات درس
             </h1>
-            <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-              {filtered.length} از {words.length} واژه · تلفظ خودکار آلمانی (TTS) فعال برای تمام لغات و مثال‌ها
+            <p className="text-[12px] sm:text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums truncate sm:whitespace-normal">
+              {filtered.length} از {words.length} واژه · تلفظ خودکار آلمانی (TTS) فعال
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Sequential Play Button */}
-            <button
-              type="button"
-              onClick={() => {
-                if (isPlaying) {
-                  stopQueue(false);
-                } else if (playerOpen) {
-                  setIsPlaying(true);
-                } else {
-                  startPlayFromWord();
-                }
-              }}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-bold transition-all whitespace-nowrap cursor-pointer ${
-                isPlaying
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/30'
-                  : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25'
-              }`}
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Headphones className="w-4 h-4" />}
-              {isPlaying ? 'توقف پخش' : 'پخش پشت‌سرهم لغات'}
-            </button>
-
-            {/* Show all examples toggle */}
-            <button
-              type="button"
-              onClick={() => setShowAllExDefault((v) => !v)}
-              className={`px-3 py-2 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
-                showAllExDefault
-                  ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                  : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
-              }`}
-            >
-              {showAllExDefault ? 'مثال‌ها: همه باز' : 'نمایش همه مثال‌ها'}
-            </button>
-
+          <div className="flex items-center gap-2 shrink-0">
             {/* View toggle */}
-            <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0d1224] p-0.5">
+            <div className="inline-flex h-10 items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#0d1224] p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                className={`h-8.5 w-8.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-white dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                    ? 'bg-white dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 shadow-xs'
                     : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
                 title="نمای کارتی"
@@ -677,9 +643,9 @@ export const WordsView: React.FC<WordsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                className={`h-8.5 w-8.5 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-white dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 shadow-xs'
+                    ? 'bg-white dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 shadow-xs'
                     : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
                 title="نمای جدولی"
@@ -689,62 +655,102 @@ export const WordsView: React.FC<WordsViewProps> = ({
               </button>
             </div>
 
-            {onCreateFolder && onAddItemsToFolder && (
-              <button
-                type="button"
-                onClick={() => {
-                  setModalFolderName('');
-                  setModalSearch('');
-                  setModalArtFilter('all');
-                  setModalSelectedIds({});
-                  setShowCreateFolderModal(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap cursor-pointer"
-              >
-                <FolderPlus className="w-4 h-4" />
-                ساخت پوشه لغات
-              </button>
-            )}
-
-            {onAddItemsToFolder && (
-              <button
-                type="button"
-                onClick={() => {
-                  setBulkMode((v) => !v);
-                  setSelectedIds({});
-                }}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
-                  bulkMode
-                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
-                    : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                <Folder className="w-4 h-4" />
-                {bulkMode ? 'خروج از پوشه‌بندی' : 'پوشه‌بندی گروهی'}
-              </button>
-            )}
-
-            {onOpenCompleteLesson && (
-              <button
-                type="button"
-                onClick={onOpenCompleteLesson}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[12.5px] font-bold bg-gradient-to-l from-violet-600 to-indigo-600 hover:opacity-95 text-white transition-opacity whitespace-nowrap cursor-pointer"
-                title="ساخت داستان، مکالمه، چت، نامه، تمرین و آزمون مطابق قالب JSON درس 13/2"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                ساخت و تکمیل کتاب / درس
-              </button>
-            )}
-
             <button
               type="button"
               onClick={() => setShowAdd((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 sm:px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors whitespace-nowrap cursor-pointer"
             >
-              {showAdd ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-              {showAdd ? 'بستن' : 'لغت جدید'}
+              {showAdd ? <X className="w-4 h-4 shrink-0" /> : <Plus className="w-4 h-4 shrink-0" />}
+              <span>{showAdd ? 'بستن' : 'لغت جدید'}</span>
             </button>
           </div>
+        </div>
+
+        {/* Row 2: Balanced Action Tools Grid (Playback · Examples · Folders · AI) */}
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          {/* Sequential Play Button */}
+          <button
+            type="button"
+            onClick={() => {
+              if (isPlaying) {
+                stopQueue(false);
+              } else if (playerOpen) {
+                setIsPlaying(true);
+              } else {
+                startPlayFromWord();
+              }
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${
+              isPlaying
+                ? 'border-emerald-600 bg-emerald-600 hover:bg-emerald-500 text-white'
+                : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/18'
+            }`}
+          >
+            {isPlaying ? <Pause className="w-4 h-4 shrink-0" /> : <Headphones className="w-4 h-4 shrink-0" />}
+            <span className="truncate">{isPlaying ? 'توقف پخش' : 'پخش پشت‌سرهم'}</span>
+          </button>
+
+          {/* Show all examples toggle */}
+          <button
+            type="button"
+            onClick={() => setShowAllExDefault((v) => !v)}
+            className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${
+              showAllExDefault
+                ? 'border-indigo-500/50 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300'
+                : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+            }`}
+          >
+            <span className="truncate">{showAllExDefault ? 'مثال‌ها: همه باز' : 'نمایش همه مثال‌ها'}</span>
+          </button>
+
+          {onCreateFolder && onAddItemsToFolder && (
+            <button
+              type="button"
+              onClick={() => {
+                setModalFolderName('');
+                setModalSearch('');
+                setModalArtFilter('all');
+                setModalSelectedIds({});
+                setShowCreateFolderModal(true);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-emerald-500/50 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors whitespace-nowrap cursor-pointer min-w-0"
+            >
+              <FolderPlus className="w-4 h-4 text-emerald-500 shrink-0" />
+              <span className="truncate">ساخت پوشه لغات</span>
+            </button>
+          )}
+
+          {onAddItemsToFolder && (
+            <button
+              type="button"
+              onClick={() => {
+                setBulkMode((v) => !v);
+                setSelectedIds({});
+              }}
+              className={`inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl text-[12.5px] font-semibold border transition-colors whitespace-nowrap cursor-pointer min-w-0 ${
+                bulkMode
+                  ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                  : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+              }`}
+            >
+              <Folder className="w-4 h-4 text-indigo-500 dark:text-indigo-400 shrink-0" />
+              <span className="truncate">{bulkMode ? 'خروج از گروهی' : 'پوشه‌بندی گروهی'}</span>
+            </button>
+          )}
+
+          {onOpenCompleteLesson && (
+            <button
+              type="button"
+              onClick={onOpenCompleteLesson}
+              className={`inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl text-[12.5px] font-semibold border border-violet-500/35 bg-violet-500/10 hover:bg-violet-500/18 text-violet-700 dark:text-violet-300 transition-colors whitespace-nowrap cursor-pointer min-w-0 sm:mr-auto ${
+                Boolean(onCreateFolder && onAddItemsToFolder) ? 'col-span-2 sm:col-span-1' : ''
+              }`}
+              title="ساخت داستان، مکالمه، چت، نامه، تمرین و آزمون مطابق قالب JSON درس 13/2"
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">ساخت و تکمیل کتاب / درس</span>
+            </button>
+          )}
         </div>
 
         {/* Add form with AI Auto-Fill + Preview + Conversational Edit */}
@@ -1089,21 +1095,21 @@ export const WordsView: React.FC<WordsViewProps> = ({
           </div>
         )}
 
-        {/* Search & Filters */}
-        <div className="flex flex-col lg:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="جستجو در لغت آلمانی، معنی فارسی، همه مثال‌ها یا تگ..."
-              className="w-full pr-10 pl-3 py-2.5 rounded-xl text-[13.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
-            />
-          </div>
+        {/* Row 3: Search & Flush Symmetrical Filters */}
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 space-y-2.5">
+          <div className="flex flex-col lg:flex-row gap-2.5">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="جستجو در لغت آلمانی، معنی فارسی، همه مثال‌ها یا تگ..."
+                className="w-full h-10 pr-10 pl-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+              />
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5">
+            <div className="grid grid-cols-5 sm:inline-flex h-10 items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-0.5 shrink-0">
               {(
                 [
                   { id: 'all', label: 'همه' },
@@ -1117,7 +1123,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setArtFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`h-8.5 px-2 sm:px-3.5 rounded-lg text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center ${
                     tab.id === 'der' || tab.id === 'die' || tab.id === 'das' ? 'font-de' : ''
                   } ${
                     artFilter === tab.id
@@ -1129,11 +1135,16 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 </button>
               ))}
             </div>
+          </div>
 
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <select
               value={stateFilter}
               onChange={(e) => setStateFilter(e.target.value as typeof stateFilter)}
-              className="px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200"
+              className={`h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[155px] cursor-pointer ${
+                categories.length === 0 && scopedFolders.length === 0 ? 'col-span-2 sm:col-span-1' : ''
+              }`}
+              aria-label="فیلتر وضعیت"
             >
               <option value="all">همه وضعیت‌ها</option>
               <option value="due">آماده مرور SRS</option>
@@ -1145,7 +1156,8 @@ export const WordsView: React.FC<WordsViewProps> = ({
               <select
                 value={catFilter}
                 onChange={(e) => setCatFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[180px]"
+                className="h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[155px] sm:max-w-[200px] cursor-pointer"
+                aria-label="فیلتر دسته‌بندی"
               >
                 <option value="all">همه دسته‌ها</option>
                 {categories.map((c) => (
@@ -1160,7 +1172,10 @@ export const WordsView: React.FC<WordsViewProps> = ({
               <select
                 value={folderFilter}
                 onChange={(e) => setFolderFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[190px]"
+                className={`h-10 px-3 rounded-xl text-[12.5px] font-medium border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 w-full sm:w-auto sm:min-w-[175px] sm:max-w-[220px] cursor-pointer ${
+                  categories.length > 0 ? 'col-span-2 sm:col-span-1' : ''
+                }`}
+                aria-label="فیلتر پوشه"
               >
                 <option value="all">همه پوشه‌های این درس</option>
                 <option value="unassigned">بدون پوشه</option>
@@ -1180,7 +1195,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4">
           <form
             onSubmit={handleModalCreateFolder}
-            className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl max-h-[88dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] shadow-2xl overflow-hidden"
           >
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <div>
@@ -1202,7 +1217,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
             </div>
 
             <div className="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                 <input
                   type="text"
                   required
@@ -1210,7 +1225,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
                   value={modalFolderName}
                   onChange={(e) => setModalFolderName(e.target.value)}
                   placeholder="نام پوشه (مثلاً: افعال مهم یا لغات آدرس‌دهی)..."
-                  className="flex-1 h-10 px-3.5 rounded-xl text-[13.5px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
+                  className="w-full sm:flex-1 min-w-0 h-10 px-3.5 rounded-xl text-[13.5px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
                 />
                 <ColorSwatchPicker
                   value={modalFolderColor}
@@ -1221,7 +1236,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="relative flex-1 min-w-[200px]">
+                <div className="relative flex-1 min-w-0 basis-48">
                   <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
@@ -1807,7 +1822,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
 
       {/* Docked Sequential Auto-Play Audio Bar */}
       {playerOpen && (
-        <div className="fixed bottom-16 lg:bottom-4 inset-x-3 lg:right-[17rem] lg:left-5 z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl shadow-slate-950/40 p-3.5 sm:px-5">
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[min(calc(100vw-2rem),1212px)] z-40 rounded-2xl border border-emerald-500/35 bg-white/95 dark:bg-[#10172d]/95 backdrop-blur-lg shadow-2xl shadow-slate-950/40 p-3.5 sm:px-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             {/* Currently speaking info */}
             <div className="flex items-center gap-3 min-w-0">

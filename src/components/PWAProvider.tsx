@@ -30,9 +30,9 @@ export function PWAProvider() {
   if (isOnline) return null;
 
   return (
-    <div className="fixed bottom-20 lg:bottom-4 left-4 z-50 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl backdrop-blur-sm">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-4 inset-x-3 sm:inset-x-auto sm:left-4 z-50 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/95 px-3.5 py-2 text-[12px] font-semibold text-white shadow-xl backdrop-blur-sm max-w-sm">
       <WifiOff className="w-4 h-4 shrink-0" />
-      <span>حالت آفلاین — از اطلاعات ذخیره‌شده استفاده می‌شود</span>
+      <span className="leading-snug">حالت آفلاین — از اطلاعات ذخیره‌شده استفاده می‌شود</span>
     </div>
   );
 }

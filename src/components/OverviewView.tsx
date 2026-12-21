@@ -181,7 +181,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
           {/* Daily Goal + Account Controls */}
           <div className="flex flex-col sm:flex-row lg:items-center gap-3 shrink-0">
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] px-4 py-3 min-w-[200px] space-y-1.5">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] px-4 py-3 w-full sm:w-auto sm:min-w-[200px] space-y-1.5">
               <div className="flex items-center justify-between text-[12px]">
                 <span className="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300">
                   <Target className="w-3.5 h-3.5 text-emerald-500" />

@@ -9,6 +9,13 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import {
+  isSupabaseRestConfigured,
+  sbInsert,
+  sbSelect,
+  sbSelectOne,
+  toMillis,
+} from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -20,6 +27,26 @@ export async function GET(
   const safeBookId = sanitizeId(bookId, 'book');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      const rows = await sbSelect<Record<string, unknown>>('book_reviews', {
+        select: '*',
+        book_id: `eq.${safeBookId}`,
+        order: 'created_at.desc',
+        limit: '100',
+      });
+      return NextResponse.json({
+        items: rows.map((r) => ({
+          id: String(r.id || ''),
+          bookId: String(r.book_id || ''),
+          authorUid: String(r.author_uid || ''),
+          authorName: String(r.author_name || 'کاربر JD Deutsch'),
+          rating: Number(r.rating || 5),
+          comment: String(r.comment || ''),
+          createdAt: toMillis(r.created_at),
+        })),
+      });
+    }
+
     const rows = await db
       .select()
       .from(bookReviews)
@@ -58,16 +85,6 @@ export async function POST(
 
   try {
     await upsertUserFromToken(decoded);
-    const [book] = await db
-      .select({ id: catalogBooks.id })
-      .from(catalogBooks)
-      .where(eq(catalogBooks.id, safeBookId))
-      .limit(1);
-
-    if (!book) {
-      return NextResponse.json({ error: 'Book not found' }, { status: 404 });
-    }
-
     const body = (await req.json()) as {
       authorName?: string;
       rating?: number;
@@ -84,6 +101,44 @@ export async function POST(
     );
     const cleanRating = clampInt(body.rating ?? 5, 1, 5);
     const now = new Date();
+
+    if (isSupabaseRestConfigured()) {
+      const book = await sbSelectOne<{ id: string }>('catalog_books', {
+        select: 'id',
+        id: `eq.${safeBookId}`,
+      });
+      if (!book) {
+        return NextResponse.json({ error: 'Book not found' }, { status: 404 });
+      }
+      await sbInsert('book_reviews', {
+        id: reviewId,
+        book_id: safeBookId,
+        author_uid: decoded.uid,
+        author_name: cleanName,
+        rating: cleanRating,
+        comment: cleanComment,
+        created_at: now.toISOString(),
+      });
+      return NextResponse.json({
+        id: reviewId,
+        bookId: safeBookId,
+        authorUid: decoded.uid,
+        authorName: cleanName,
+        rating: cleanRating,
+        comment: cleanComment,
+        createdAt: now.getTime(),
+      });
+    }
+
+    const [book] = await db
+      .select({ id: catalogBooks.id })
+      .from(catalogBooks)
+      .where(eq(catalogBooks.id, safeBookId))
+      .limit(1);
+
+    if (!book) {
+      return NextResponse.json({ error: 'Book not found' }, { status: 404 });
+    }
 
     await db.insert(bookReviews).values({
       id: reviewId,

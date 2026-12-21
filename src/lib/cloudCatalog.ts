@@ -518,3 +518,17 @@ export async function deletePersonalBookCloud(_uid: string, bookId: string): Pro
     // non-fatal cleanup
   }
 }
+
+export async function saveWordToSharedDictionary(
+  word: Partial<WordItem>,
+  level?: string
+): Promise<void> {
+  try {
+    await authFetch('/api/dictionary', {
+      method: 'POST',
+      body: JSON.stringify({ word, level }),
+    });
+  } catch {
+    // non-fatal background dictionary contribution
+  }
+}

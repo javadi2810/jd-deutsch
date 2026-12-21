@@ -8,6 +8,7 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbInsert } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -30,6 +31,7 @@ export async function POST(req: Request) {
       date?: number;
     };
     const safeId = sanitizeId(body.id || '', 'quiz');
+    const now = new Date();
     const record = {
       uid: decoded.uid,
       id: safeId,
@@ -40,8 +42,28 @@ export async function POST(req: Request) {
       total: clampInt(body.total, 0, 1000),
       pct: clampInt(body.pct, 0, 100),
       dateMs: Math.max(0, Math.floor(Number(body.date) || Date.now())),
-      createdAt: new Date(),
+      createdAt: now,
     };
+
+    if (isSupabaseRestConfigured()) {
+      await sbInsert(
+        'user_quiz_history',
+        {
+          uid: record.uid,
+          id: record.id,
+          book_id: record.bookId,
+          lesson_id: record.lessonId,
+          mode: record.mode,
+          correct: record.correct,
+          total: record.total,
+          pct: record.pct,
+          date_ms: record.dateMs,
+          created_at: now.toISOString(),
+        },
+        { ignoreDuplicates: true, onConflict: 'uid,id' }
+      );
+      return NextResponse.json({ ok: true, id: safeId });
+    }
 
     await db
       .insert(userQuizHistory)

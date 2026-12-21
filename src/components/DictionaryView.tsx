@@ -330,7 +330,7 @@ export const DictionaryView: React.FC<DictionaryViewProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#11172a] border border-slate-200/70 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#11172a] border border-slate-200/70 dark:border-slate-800 overflow-x-auto no-scrollbar">
           {ART_FILTERS.map((f) => (
             <button
               key={f.id}

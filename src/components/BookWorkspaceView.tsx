@@ -422,142 +422,194 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
             filteredLessons.map((lesson, idx) => {
               const wordCount = lesson.words?.length || 0;
               const masteredCount = (lesson.words || []).filter((w) => w.status === 'mastered').length;
+              const studiedCount = (lesson.words || []).filter(
+                (w) => w.status !== 'new' || (w.srs?.correctCount || 0) + (w.srs?.wrongCount || 0) > 0
+              ).length;
+              const studiedPct = wordCount ? Math.round((studiedCount / wordCount) * 100) : 0;
+              const masteredPct = wordCount ? Math.round((masteredCount / wordCount) * 100) : 0;
+              const inProgressPct = Math.max(0, studiedPct - masteredPct);
               const readingCount =
                 (lesson.stories?.length || 0) +
                 (lesson.dialogues?.length || 0) +
                 (lesson.chats?.length || 0) +
                 (lesson.letters?.length || 0);
+              const grammarCount = lesson.grammar?.length || 0;
+              const verbCount = lesson.verbs?.length || 0;
+              const mediaCount =
+                (lesson.videos?.length || 0) + (lesson.audioCollections?.length || 0);
+
+              const metaParts = [
+                `${wordCount} لغت`,
+                readingCount > 0 ? `${readingCount} متن` : null,
+                grammarCount > 0 ? `${grammarCount} گرامر` : null,
+                verbCount > 0 ? `${verbCount} فعل` : null,
+                mediaCount > 0 ? `${mediaCount} رسانه` : null,
+              ].filter(Boolean) as string[];
+
               const isActive = activeLessonId === lesson.id;
               const isEditing = editingLessonId === lesson.id;
+
+              const actionItems: Array<{
+                route: ActiveRoute;
+                label: string;
+                icon: React.ComponentType<{ className?: string }>;
+                primary?: boolean;
+              }> = [
+                { route: 'words', label: 'لغات', icon: Languages, primary: true },
+                { route: 'flashcards', label: 'کارت', icon: Layers },
+                { route: 'reading', label: 'متون', icon: BookOpen },
+                { route: 'lesson-media', label: 'رسانه', icon: Film },
+                { route: 'quiz', label: 'آزمون', icon: ClipboardCheck },
+              ];
 
               return (
                 <div
                   key={lesson.id}
-                  className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors ${
+                  className={`p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 transition-colors ${
                     isActive ? 'bg-indigo-50/50 dark:bg-indigo-500/8' : ''
                   }`}
                 >
-                  <div className="min-w-0 flex items-start gap-3.5">
-                    <span className="font-mono-num text-[13px] font-bold text-slate-400 w-7 pt-0.5 shrink-0">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-
-                    <div className="min-w-0 space-y-1">
-                      {isEditing ? (
-                        <form
-                          onSubmit={(e) => {
-                            e.preventDefault();
-                            if (!editingLessonTitle.trim()) return;
-                            onRenameLesson(book.id, lesson.id, editingLessonTitle.trim());
-                            setEditingLessonId(null);
-                          }}
-                          className="flex items-center gap-2"
+                  {/* Lesson header + meta + progress */}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="min-w-0 flex items-start gap-2.5 flex-1">
+                        <span
+                          className={`font-mono-num text-[11.5px] font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                            isActive
+                              ? 'bg-indigo-600 text-white'
+                              : 'bg-slate-100 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400'
+                          }`}
                         >
-                          <input
-                            type="text"
-                            autoFocus
-                            value={editingLessonTitle}
-                            onChange={(e) => setEditingLessonTitle(e.target.value)}
-                            className="h-8 px-2.5 rounded-lg border border-indigo-400 bg-white dark:bg-[#0b1020] text-[14px] text-slate-900 dark:text-white"
-                          />
-                          <button type="submit" className="text-emerald-600 cursor-pointer">
-                            <Check className="w-4 h-4" />
-                          </button>
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+
+                        <div className="min-w-0 flex-1 space-y-1">
+                          {isEditing ? (
+                            <form
+                              onSubmit={(e) => {
+                                e.preventDefault();
+                                if (!editingLessonTitle.trim()) return;
+                                onRenameLesson(book.id, lesson.id, editingLessonTitle.trim());
+                                setEditingLessonId(null);
+                              }}
+                              className="flex items-center gap-1.5"
+                            >
+                              <input
+                                type="text"
+                                dir="auto"
+                                autoFocus
+                                value={editingLessonTitle}
+                                onChange={(e) => setEditingLessonTitle(e.target.value)}
+                                className="flex-1 min-w-0 h-8 px-2.5 rounded-lg border border-indigo-400 bg-white dark:bg-[#0b1020] text-[13.5px] text-slate-900 dark:text-white"
+                              />
+                              <button
+                                type="submit"
+                                className="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-600 text-white shrink-0 cursor-pointer"
+                                aria-label="ذخیره نام"
+                              >
+                                <Check className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setEditingLessonId(null)}
+                                className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white shrink-0 cursor-pointer"
+                                aria-label="انصراف"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </form>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => onEnterLesson(lesson.id, 'words')}
+                              dir="auto"
+                              className="block w-full text-right font-de text-[15px] sm:text-[15.5px] font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 leading-snug cursor-pointer transition-colors"
+                            >
+                              {lesson.title}
+                            </button>
+                          )}
+
+                          <p className="text-[11.5px] sm:text-[12px] text-slate-500 dark:text-slate-400 tabular-nums leading-relaxed">
+                            {metaParts.join(' · ')}
+                            {studiedCount > 0 && (
+                              <>
+                                {' · '}
+                                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                                  {masteredCount} مسلط
+                                </span>
+                              </>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+
+                      {allowEdit && !isEditing && (
+                        <div className="flex items-center gap-0.5 shrink-0">
                           <button
                             type="button"
-                            onClick={() => setEditingLessonId(null)}
-                            className="text-slate-400 cursor-pointer"
+                            onClick={() => {
+                              setEditingLessonId(lesson.id);
+                              setEditingLessonTitle(lesson.title);
+                            }}
+                            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+                            aria-label="تغییر نام درس"
                           >
-                            <X className="w-4 h-4" />
+                            <Pencil className="w-3.5 h-3.5" />
                           </button>
-                        </form>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => onEnterLesson(lesson.id, 'words')}
-                          className="font-de text-[16px] font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 text-right cursor-pointer transition-colors"
-                        >
-                          {lesson.title}
-                        </button>
+                          {book.lessons.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() => onDeleteLesson(book.id, lesson.id)}
+                              className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                              aria-label="حذف درس"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
                       )}
-
-                      <p className="text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">
-                        {wordCount} لغت ({masteredCount} مسلط) · {readingCount} متن ·{' '}
-                        {lesson.grammar?.length || 0} گرامر · {lesson.verbs?.length || 0} فعل
-                        {(lesson.videos?.length || 0) + (lesson.audioCollections?.length || 0) > 0 &&
-                          ` · ${(lesson.videos?.length || 0) + (lesson.audioCollections?.length || 0)} رسانه`}
-                      </p>
                     </div>
+
+                    {wordCount > 0 && studiedCount > 0 && (
+                      <div className="flex items-center gap-2 pr-9">
+                        <div className="flex-1 h-1 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex max-w-xs">
+                          {masteredPct > 0 && (
+                            <div
+                              className="h-full bg-emerald-500 transition-all duration-300"
+                              style={{ width: `${masteredPct}%` }}
+                            />
+                          )}
+                          {inProgressPct > 0 && (
+                            <div
+                              className="h-full bg-indigo-500 transition-all duration-300"
+                              style={{ width: `${inProgressPct}%` }}
+                            />
+                          )}
+                        </div>
+                        <span className="font-mono-num text-[10.5px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                          {studiedPct}%
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  {/* Quick study actions for this lesson */}
-                  <div className="flex flex-wrap items-center gap-2 shrink-0 pr-10 md:pr-0">
-                    <button
-                      type="button"
-                      onClick={() => onEnterLesson(lesson.id, 'words')}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12.5px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
-                    >
-                      <Languages className="w-3.5 h-3.5" />
-                      لغات
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterLesson(lesson.id, 'flashcards')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      کارت
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterLesson(lesson.id, 'reading')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      متون
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterLesson(lesson.id, 'lesson-media')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
-                    >
-                      <Film className="w-3.5 h-3.5" />
-                      رسانه
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterLesson(lesson.id, 'quiz')}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
-                    >
-                      <ClipboardCheck className="w-3.5 h-3.5" />
-                      آزمون
-                    </button>
-
-                    {allowEdit && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingLessonId(lesson.id);
-                            setEditingLessonTitle(lesson.title);
-                          }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
-                          aria-label="تغییر نام درس"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                        {book.lessons.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => onDeleteLesson(book.id, lesson.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 cursor-pointer"
-                            aria-label="حذف درس"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </>
-                    )}
+                  {/* Symmetric quick study action bar (5 equal flush tiles on mobile, inline row on desktop) */}
+                  <div className="grid grid-cols-5 sm:flex sm:items-center gap-1.5 w-full lg:w-auto shrink-0">
+                    {actionItems.map(({ route, label, icon: Icon, primary }) => (
+                      <button
+                        key={route}
+                        type="button"
+                        onClick={() => onEnterLesson(lesson.id, route)}
+                        className={`inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-0 sm:h-9 px-1 sm:px-3 rounded-xl text-[11px] sm:text-[12px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                          primary
+                            ? 'bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white shadow-xs'
+                            : 'border border-slate-200/90 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-800/40 text-slate-700 dark:text-slate-200 hover:border-indigo-400/70 hover:text-indigo-600 dark:hover:text-indigo-300'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                        <span>{label}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
               );

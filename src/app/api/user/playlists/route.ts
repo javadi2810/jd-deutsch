@@ -8,6 +8,7 @@ import {
   upsertUserFromToken,
   verifyBearerRequest,
 } from '@/lib/auth-server.ts';
+import { isSupabaseRestConfigured, sbDelete, sbInsert } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
 
@@ -38,6 +39,24 @@ export async function POST(req: Request) {
       createdAt: now,
       updatedAt: now,
     };
+
+    if (isSupabaseRestConfigured()) {
+      await sbInsert(
+        'user_playlists',
+        {
+          uid: record.uid,
+          id: record.id,
+          name: record.name,
+          description: record.description,
+          color: record.color,
+          items: record.items,
+          created_at: now.toISOString(),
+          updated_at: now.toISOString(),
+        },
+        { upsert: true, onConflict: 'uid,id' }
+      );
+      return NextResponse.json({ ok: true, id: safeId });
+    }
 
     await db
       .insert(userPlaylists)
@@ -73,6 +92,13 @@ export async function DELETE(req: Request) {
   const safeId = sanitizeId(id, 'pl');
 
   try {
+    if (isSupabaseRestConfigured()) {
+      await sbDelete('user_playlists', {
+        uid: `eq.${decoded.uid}`,
+        id: `eq.${safeId}`,
+      });
+      return NextResponse.json({ ok: true });
+    }
     await db
       .delete(userPlaylists)
       .where(and(eq(userPlaylists.uid, decoded.uid), eq(userPlaylists.id, safeId)));

@@ -169,23 +169,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <div className="lg:col-span-5 relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[380px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200/80 dark:border-slate-800">
           <img
             src={HERO_IMG}
             alt="محیط مطالعه زبان آلمانی JD Deutsch"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover lg:h-full"
+            className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
-          <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white space-y-2">
+          <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 text-white space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p dir="ltr" className="font-de text-[18px] font-bold tracking-tight">
+              <p dir="ltr" className="font-de text-[17px] sm:text-[18px] font-bold tracking-tight">
                 der Bahnhof
               </p>
               <button
                 type="button"
                 onClick={() => speakGerman('der Bahnhof')}
-                className="w-9 h-9 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 aria-label="تلفظ آلمانی"
               >
                 <Volume2 className="w-4 h-4" />
@@ -200,10 +200,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 2. Instant Shared Dictionary Search */}
-      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-6 sm:p-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-5 sm:p-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1.5 max-w-xl">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-slate-900 dark:text-white">
+            <h2 className="text-[19px] sm:text-[22px] font-bold text-slate-900 dark:text-white">
               جستجو در دیکشنری مشترک JD Deutsch
             </h2>
             <p className="text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
@@ -216,7 +216,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onSubmit={handleDictSubmit}
             className="w-full lg:max-w-md flex items-center gap-2"
           >
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-w-0">
               <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -366,7 +366,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
             {featuredBooks.map((item) => (
               <button
                 key={item.key}
@@ -378,38 +378,47 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     onOpenBook(item.localId);
                   }
                 }}
-                className="group text-right rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] hover:border-indigo-500/60 overflow-hidden transition-colors cursor-pointer flex flex-col"
+                className="group text-right rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] hover:border-indigo-500/60 overflow-hidden transition-all hover:shadow-md hover:shadow-indigo-950/10 cursor-pointer flex items-stretch gap-3 p-2.5 sm:p-3"
               >
                 <div
-                  className="relative h-28 p-5 flex items-end justify-between text-white overflow-hidden"
+                  className="relative w-20 sm:w-24 aspect-[3/4] rounded-xl flex items-center justify-center text-white overflow-hidden shrink-0"
                   style={{
-                    background: `linear-gradient(135deg, ${item.coverColor} 0%, #0f172a 100%)`,
+                    background: `linear-gradient(145deg, ${item.coverColor} 0%, #0f172a 100%)`,
                   }}
                 >
-                  {item.coverImage && (
+                  {item.coverImage ? (
                     <>
                       <img
                         src={item.coverImage}
-                        alt={item.name}
-                        className="absolute inset-0 w-full h-full object-cover"
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-45"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent" />
+                      <img
+                        src={item.coverImage}
+                        alt={item.name}
+                        className="relative z-[1] w-full h-full object-contain p-1 drop-shadow"
+                      />
                     </>
+                  ) : (
+                    <GraduationCap className="relative z-[1] w-6 h-6 opacity-90" />
                   )}
-                  <span className="relative z-10 font-mono-num text-[13px] font-bold opacity-95">
-                    سطح {item.level}
-                  </span>
-                  <GraduationCap className="relative z-10 w-5 h-5 opacity-85" />
                 </div>
-                <div className="p-5 space-y-2 flex-1 flex flex-col">
-                  <p className="text-[12px] text-slate-500 dark:text-slate-400">
-                    {item.category} · {item.lessons} درس · {item.words} لغت
-                  </p>
-                  <h3 className="font-de text-[17px] font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <div className="py-0.5 space-y-1.5 flex-1 flex flex-col min-w-0">
+                  <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="font-mono-num font-bold text-indigo-600 dark:text-indigo-400">
+                      سطح {item.level}
+                    </span>
+                    <span className="truncate">{item.category}</span>
+                  </div>
+                  <h3 className="font-de text-[15px] sm:text-[16px] font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
                     {item.name}
                   </h3>
-                  <p className="text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 mt-auto">
+                  <p className="text-[12px] leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2">
                     {item.description}
+                  </p>
+                  <p className="mt-auto pt-1 text-[11.5px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    {item.lessons} درس · {item.words} لغت
                   </p>
                 </div>
               </button>
@@ -419,11 +428,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       )}
 
       {/* 6. Quiet Minimal Footer */}
-      <footer className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-slate-500 dark:text-slate-400">
+      <footer className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-slate-500 dark:text-slate-400 text-center sm:text-right">
         <span className="font-de font-bold text-slate-800 dark:text-slate-200">
           JD Deutsch
         </span>
-        <div className="flex flex-wrap items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
           <button
             type="button"
             onClick={() => onNavigate('overview')}

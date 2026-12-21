@@ -4,6 +4,15 @@ import { db, isDatabaseConfigured } from '@/db/index.ts';
 import { dictionaryEntries } from '@/db/schema.ts';
 import { upsertDictionaryWord } from '@/lib/dictionary-server.ts';
 import { verifyBearerRequest } from '@/lib/auth-server.ts';
+import {
+  isSupabaseRestConfigured,
+  pgRestLikeContains,
+  pgRestLikePrefix,
+  pgRestQuote,
+  sbCount,
+  sbSelect,
+  toIsoString,
+} from '@/lib/supabase-rest.ts';
 import type { WordItem } from '@/types';
 
 export const runtime = 'nodejs';
@@ -23,6 +32,48 @@ export async function GET(req: Request) {
     const art = (url.searchParams.get('art') || '').trim().toLowerCase();
     const level = (url.searchParams.get('level') || '').trim();
     const limit = Math.min(80, Math.max(1, Number(url.searchParams.get('limit')) || 36));
+
+    if (isSupabaseRestConfigured()) {
+      const query: Record<string, string | undefined> = {
+        select: '*',
+        order: 'usage_count.desc,updated_at.desc',
+        limit: String(limit),
+      };
+      if (q) {
+        const pat = pgRestQuote(pgRestLikeContains(q));
+        query.or = `(de.ilike.${pat},word_key.ilike.${pat},fa.ilike.${pat},plural.ilike.${pat})`;
+      }
+      if (art && art !== 'all') {
+        query.art = `eq.${art}`;
+      }
+      if (level && level !== 'all') {
+        query.difficulty = `ilike.${pgRestLikePrefix(level)}`;
+      }
+
+      const [rows, total] = await Promise.all([
+        sbSelect<Record<string, unknown>>('dictionary_entries', query),
+        sbCount('dictionary_entries'),
+      ]);
+
+      return NextResponse.json({
+        available: true,
+        total,
+        items: rows.map((r) => ({
+          wordKey: String(r.word_key || ''),
+          de: String(r.de || ''),
+          art: String(r.art || '–'),
+          plural: String(r.plural || '–'),
+          fa: String(r.fa || ''),
+          ipa: r.ipa ? String(r.ipa) : undefined,
+          category: r.category ? String(r.category) : undefined,
+          difficulty: r.difficulty ? String(r.difficulty) : undefined,
+          source: String(r.source || 'catalog'),
+          usageCount: Number(r.usage_count || 1),
+          data: (r.data && typeof r.data === 'object' ? r.data : {}) as Record<string, unknown>,
+          updatedAt: toIsoString(r.updated_at),
+        })),
+      });
+    }
 
     const filters: SQL[] = [];
     if (q) {
