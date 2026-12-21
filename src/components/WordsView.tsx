@@ -34,6 +34,7 @@ import {
 import type {
   BookData,
   CustomFolder,
+  FolderScopeSection,
   LessonData,
   SavedBookmarkItem,
   SentenceObj,
@@ -53,6 +54,8 @@ import {
 } from '../lib/audio';
 import { hasRichAnalysis } from '../lib/analyzer';
 
+import { ColorSwatchPicker } from './ColorSwatchPicker';
+
 interface WordsViewProps {
   book: BookData | null;
   lesson: LessonData | null;
@@ -63,10 +66,16 @@ interface WordsViewProps {
   onAddWord: (word: Omit<WordItem, 'id' | 'srs' | 'status'>, targetFolderId?: string) => void;
   onBookmark: (item: Omit<SavedBookmarkItem, 'key'>) => void;
   onAddItemsToFolder?: (folderId: string, items: Array<Omit<SavedBookmarkItem, 'key'>>) => void;
-  onCreateFolder?: (name: string, color: string) => string;
+  onCreateFolder?: (
+    name: string,
+    color: string,
+    scope?: { section?: FolderScopeSection; bookId?: string; lessonId?: string }
+  ) => string;
   onAnalyze: (sentence: SentenceObj, sourceLabel?: string) => void;
   onOpenCompleteLesson?: () => void;
 }
+
+const FOLDER_COLORS = ['#6366f1', '#10b981', '#f59e0b', '#f43f5e', '#0ea5e9', '#a855f7'];
 
 type AutoPlayMode = 'word' | 'word-first-ex' | 'word-all-ex' | 'word-fa';
 
@@ -119,8 +128,16 @@ export const WordsView: React.FC<WordsViewProps> = ({
   // Bulk select mode for organizing words into personal folders
   const [bulkMode, setBulkMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Record<string, boolean>>({});
-  const [bulkFolderId, setBulkFolderId] = useState<string>(folders[0]?.id || '');
+  const [bulkFolderId, setBulkFolderId] = useState<string>('');
   const [bulkNewFolderName, setBulkNewFolderName] = useState('');
+
+  // Dedicated Create Folder + Easy Word Picker Modal
+  const [showCreateFolderModal, setShowCreateFolderModal] = useState(false);
+  const [modalFolderName, setModalFolderName] = useState('');
+  const [modalFolderColor, setModalFolderColor] = useState(FOLDER_COLORS[0]);
+  const [modalSearch, setModalSearch] = useState('');
+  const [modalArtFilter, setModalArtFilter] = useState<'all' | 'der' | 'die' | 'das'>('all');
+  const [modalSelectedIds, setModalSelectedIds] = useState<Record<string, boolean>>({});
 
   // Add word form
   const [newArt, setNewArt] = useState('der');
@@ -135,6 +152,19 @@ export const WordsView: React.FC<WordsViewProps> = ({
   const [aiDraft, setAiDraft] = useState<Partial<WordItem> | null>(null);
   const [aiWordBusy, setAiWordBusy] = useState(false);
   const [aiWordError, setAiWordError] = useState<string | null>(null);
+  const [aiWordSource, setAiWordSource] = useState<'dictionary' | 'ai' | null>(null);
+  const [aiSuggestions, setAiSuggestions] = useState<
+    Array<{
+      wordKey: string;
+      de: string;
+      art: string;
+      plural: string;
+      fa: string;
+      difficulty: string;
+      usageCount: number;
+      draft: Partial<WordItem>;
+    }>
+  >([]);
   const [aiEditMsg, setAiEditMsg] = useState('');
 
   // Sequential Auto-Play Queue State
@@ -169,9 +199,38 @@ export const WordsView: React.FC<WordsViewProps> = ({
     return Array.from(set);
   }, [words]);
 
+  // Only folders scoped to Words section of this book/lesson (plus legacy untagged folders matching this lesson)
+  const scopedFolders = useMemo(() => {
+    return folders.filter((f) => {
+      if (f.section) {
+        if (f.section !== 'words') return false;
+        if (f.bookId && book?.id && f.bookId !== book.id) return false;
+        if (f.lessonId && lesson?.id && f.lessonId !== lesson.id) return false;
+        return true;
+      }
+      // Legacy folder with no section tag: show only if empty or contains words from this lesson
+      if (f.items.length === 0) return true;
+      return f.items.some(
+        (it) =>
+          it.type === 'word' &&
+          (!lesson?.id || !it.lessonId || it.lessonId === lesson.id) &&
+          (!book?.id || !it.bookId || it.bookId === book.id)
+      );
+    });
+  }, [folders, book?.id, lesson?.id]);
+
+  useEffect(() => {
+    if (!scopedFolders.some((f) => f.id === bulkFolderId)) {
+      setBulkFolderId(scopedFolders[0]?.id || '');
+    }
+    if (folderFilter !== 'all' && folderFilter !== 'unassigned' && !scopedFolders.some((f) => f.id === folderFilter)) {
+      setFolderFilter('all');
+    }
+  }, [scopedFolders, bulkFolderId, folderFilter]);
+
   const wordFoldersMap = useMemo(() => {
     const map = new Map<string, CustomFolder[]>();
-    for (const f of folders) {
+    for (const f of scopedFolders) {
       for (const it of f.items) {
         if (it.type === 'word' && it.refId) {
           const arr = map.get(it.refId) || [];
@@ -181,7 +240,22 @@ export const WordsView: React.FC<WordsViewProps> = ({
       }
     }
     return map;
-  }, [folders]);
+  }, [scopedFolders]);
+
+  const modalCandidates = useMemo(() => {
+    const q = modalSearch.trim().toLowerCase();
+    return words.filter((w) => {
+      if (modalArtFilter !== 'all' && (w.art || '').toLowerCase() !== modalArtFilter) return false;
+      if (!q) return true;
+      return (
+        w.de.toLowerCase().includes(q) ||
+        w.fa.toLowerCase().includes(q) ||
+        (w.plural || '').toLowerCase().includes(q) ||
+        (w.category || '').toLowerCase().includes(q) ||
+        (w.tags || []).some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [words, modalSearch, modalArtFilter]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -376,20 +450,25 @@ export const WordsView: React.FC<WordsViewProps> = ({
     if (d.exMean) setNewExMean(String(d.exMean));
   };
 
-  const runAiWordFill = async (editInstruction?: string) => {
-    const targetWord = newDe.trim() || String(aiDraft?.de || '').trim();
+  const runAiWordFill = async (editInstruction?: string, forceGenerate = false) => {
+    const targetWord =
+      newDe.trim() || newFa.trim() || String(aiDraft?.de || aiDraft?.fa || '').trim();
     if (!targetWord) {
-      setAiWordError('اول یک لغت آلمانی (مثل Bahnhof یا abbiegen) بنویس.');
+      setAiWordError('یک لغت آلمانی یا فارسی (مثل Bahnhof یا ایستگاه قطار) بنویس.');
       return;
     }
     setAiWordBusy(true);
     setAiWordError(null);
+    if (forceGenerate) setAiSuggestions([]);
     try {
       const res = await fetch('/api/ai-word-fill', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          germanWord: targetWord,
+          query: targetWord,
+          germanWord: newDe.trim() || undefined,
+          persianWord: newFa.trim() || undefined,
+          forceGenerate,
           level: book?.level || 'A1.2',
           lessonTitle: lesson?.title || 'Lektion 1',
           lessonGrammar: (lesson?.grammar || []).map((g) => ({ id: g.id, title: g.title })),
@@ -401,12 +480,37 @@ export const WordsView: React.FC<WordsViewProps> = ({
       });
       const data = (await res.json().catch(() => null)) as {
         draft?: Partial<WordItem>;
+        suggestions?: Array<{
+          wordKey: string;
+          de: string;
+          art: string;
+          plural: string;
+          fa: string;
+          difficulty: string;
+          usageCount: number;
+          draft: Partial<WordItem>;
+        }>;
+        source?: 'dictionary' | 'ai';
         error?: string;
       } | null;
-      if (!res.ok || !data?.draft) {
+
+      if (!res.ok) {
         throw new Error(data?.error || 'تولید خودکار اطلاعات لغت انجام نشد.');
       }
+
+      if (Array.isArray(data?.suggestions) && data!.suggestions.length > 0) {
+        setAiSuggestions(data!.suggestions);
+        setAiWordSource('dictionary');
+        return;
+      }
+
+      if (!data?.draft) {
+        throw new Error(data?.error || 'پاسخ معتبری از سرویس دریافت نشد.');
+      }
+
+      setAiSuggestions([]);
       setAiDraft(data.draft);
+      setAiWordSource(data.source === 'dictionary' ? 'dictionary' : 'ai');
       applyDraftToFields(data.draft);
       if (editInstruction) setAiEditMsg('');
     } catch (err) {
@@ -441,6 +545,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
     setNewExMean('');
     setNewTargetFolderId('');
     setAiDraft(null);
+    setAiWordSource(null);
     setAiEditMsg('');
     setAiWordError(null);
     setShowAdd(false);
@@ -468,7 +573,11 @@ export const WordsView: React.FC<WordsViewProps> = ({
     if (!onAddItemsToFolder || selectedWords.length === 0) return;
     let targetId = bulkFolderId;
     if (bulkNewFolderName.trim() && onCreateFolder) {
-      targetId = onCreateFolder(bulkNewFolderName.trim(), '#6366f1');
+      targetId = onCreateFolder(bulkNewFolderName.trim(), '#6366f1', {
+        section: 'words',
+        bookId: book?.id,
+        lessonId: lesson?.id,
+      });
       setBulkNewFolderName('');
       setBulkFolderId(targetId);
     }
@@ -476,6 +585,26 @@ export const WordsView: React.FC<WordsViewProps> = ({
     onAddItemsToFolder(targetId, toBookmarkItems(selectedWords));
     setSelectedIds({});
     setBulkMode(false);
+  };
+
+  const handleModalCreateFolder = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = modalFolderName.trim();
+    if (!trimmed || !onCreateFolder) return;
+    const newId = onCreateFolder(trimmed, modalFolderColor, {
+      section: 'words',
+      bookId: book?.id,
+      lessonId: lesson?.id,
+    });
+    const picked = words.filter((w) => modalSelectedIds[w.id]);
+    if (picked.length > 0 && onAddItemsToFolder) {
+      onAddItemsToFolder(newId, toBookmarkItems(picked));
+    }
+    setModalFolderName('');
+    setModalSearch('');
+    setModalArtFilter('all');
+    setModalSelectedIds({});
+    setShowCreateFolderModal(false);
   };
 
   if (!lesson) return null;
@@ -560,6 +689,23 @@ export const WordsView: React.FC<WordsViewProps> = ({
               </button>
             </div>
 
+            {onCreateFolder && onAddItemsToFolder && (
+              <button
+                type="button"
+                onClick={() => {
+                  setModalFolderName('');
+                  setModalSearch('');
+                  setModalArtFilter('all');
+                  setModalSelectedIds({});
+                  setShowCreateFolderModal(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 whitespace-nowrap cursor-pointer"
+              >
+                <FolderPlus className="w-4 h-4" />
+                ساخت پوشه لغات
+              </button>
+            )}
+
             {onAddItemsToFolder && (
               <button
                 type="button"
@@ -573,7 +719,7 @@ export const WordsView: React.FC<WordsViewProps> = ({
                     : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-[#0d1224] text-slate-700 dark:text-slate-300'
                 }`}
               >
-                <FolderPlus className="w-4 h-4" />
+                <Folder className="w-4 h-4" />
                 {bulkMode ? 'خروج از پوشه‌بندی' : 'پوشه‌بندی گروهی'}
               </button>
             )}
@@ -609,12 +755,12 @@ export const WordsView: React.FC<WordsViewProps> = ({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800/70">
               <p className="text-[12.5px] font-bold text-slate-700 dark:text-slate-200">
-                فقط لغت آلمانی را بنویس و بگذار هوش مصنوعی مطابق دقیق قالب JSON پر کند:
+                لغت را به آلمانی یا فارسی بنویس — اول دیکشنری مشترک بررسی و پیشنهاد داده می‌شود:
               </p>
               <button
                 type="button"
-                disabled={aiWordBusy || !newDe.trim()}
-                onClick={() => void runAiWordFill()}
+                disabled={aiWordBusy || (!newDe.trim() && !newFa.trim())}
+                onClick={() => void runAiWordFill(undefined, false)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12px] font-bold bg-gradient-to-l from-violet-600 to-indigo-600 text-white hover:opacity-95 disabled:opacity-45 cursor-pointer"
               >
                 {aiWordBusy ? (
@@ -622,9 +768,57 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 ) : (
                   <Sparkles className="w-3.5 h-3.5" />
                 )}
-                {aiWordBusy ? 'در حال پر کردن...' : 'پر کردن با هوش مصنوعی'}
+                {aiWordBusy ? 'در حال جستجو...' : 'بررسی و پر کردن با هوش مصنوعی'}
               </button>
             </div>
+
+            {aiSuggestions.length > 0 && (
+              <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/6 dark:bg-indigo-500/10 p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[12.5px] font-bold text-indigo-800 dark:text-indigo-200">
+                    این لغت‌ها قبلاً در دیکشنری کامل شده‌اند (بدون مصرف توکن):
+                  </p>
+                  <button
+                    type="button"
+                    disabled={aiWordBusy}
+                    onClick={() => void runAiWordFill(undefined, true)}
+                    className="inline-flex items-center gap-1 text-[11.5px] font-bold text-violet-700 dark:text-violet-300 hover:underline cursor-pointer"
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    تولید جدید با هوش مصنوعی
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {aiSuggestions.map((s) => (
+                    <div
+                      key={s.wordKey}
+                      className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] p-2.5 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <p dir="ltr" className="font-de text-[13.5px] font-bold text-slate-900 dark:text-white text-right truncate">
+                          {s.art && s.art !== '–' ? `${s.art} ${s.de}` : s.de}
+                        </p>
+                        <p className="text-[12px] text-slate-600 dark:text-slate-300 truncate">
+                          {s.fa}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAiDraft(s.draft);
+                          setAiWordSource('dictionary');
+                          applyDraftToFields(s.draft);
+                          setAiSuggestions([]);
+                        }}
+                        className="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11.5px] font-bold whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        انتخاب
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {aiWordError && (
               <p className="text-[12px] text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded-xl px-3 py-2">
@@ -709,11 +903,16 @@ export const WordsView: React.FC<WordsViewProps> = ({
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <p className="text-[12.5px] font-extrabold text-emerald-800 dark:text-emerald-200 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
-                    پیش‌نمایش کامل JSON تولیدشده (آماده بررسی یا ویرایش)
+                    {aiWordSource === 'dictionary'
+                      ? 'بازیابی آنی از دیکشنری مشترک (بدون مصرف توکن هوش مصنوعی)'
+                      : 'پیش‌نمایش کامل تولیدشده با هوش مصنوعی (در دیکشنری مشترک ذخیره شد)'}
                   </p>
                   <button
                     type="button"
-                    onClick={() => setAiDraft(null)}
+                    onClick={() => {
+                      setAiDraft(null);
+                      setAiWordSource(null);
+                    }}
                     className="text-[11px] text-slate-500 hover:text-rose-500 cursor-pointer"
                   >
                     حذف پیش‌نویس
@@ -793,14 +992,14 @@ export const WordsView: React.FC<WordsViewProps> = ({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              {folders.length > 0 ? (
+              {scopedFolders.length > 0 ? (
                 <select
                   value={newTargetFolderId}
                   onChange={(e) => setNewTargetFolderId(e.target.value)}
                   className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-800 dark:text-slate-200"
                 >
-                  <option value="">بدون قرار دادن در پوشه شخصی</option>
-                  {folders.map((f) => (
+                  <option value="">بدون قرار دادن در پوشه این درس</option>
+                  {scopedFolders.map((f) => (
                     <option key={f.id} value={f.id}>
                       ذخیره در پوشه: {f.name}
                     </option>
@@ -855,13 +1054,13 @@ export const WordsView: React.FC<WordsViewProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {folders.length > 0 && (
+              {scopedFolders.length > 0 && (
                 <select
                   value={bulkFolderId}
                   onChange={(e) => setBulkFolderId(e.target.value)}
                   className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-800 dark:text-slate-100"
                 >
-                  {folders.map((f) => (
+                  {scopedFolders.map((f) => (
                     <option key={f.id} value={f.id}>
                       {f.name}
                     </option>
@@ -957,15 +1156,15 @@ export const WordsView: React.FC<WordsViewProps> = ({
               </select>
             )}
 
-            {folders.length > 0 && (
+            {scopedFolders.length > 0 && (
               <select
                 value={folderFilter}
                 onChange={(e) => setFolderFilter(e.target.value)}
                 className="px-3 py-2 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 max-w-[190px]"
               >
-                <option value="all">همه پوشه‌های شخصی</option>
-                <option value="unassigned">بدون پوشه شخصی</option>
-                {folders.map((f) => (
+                <option value="all">همه پوشه‌های این درس</option>
+                <option value="unassigned">بدون پوشه</option>
+                {scopedFolders.map((f) => (
                   <option key={f.id} value={f.id}>
                     📁 {f.name}
                   </option>
@@ -975,6 +1174,177 @@ export const WordsView: React.FC<WordsViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Create Folder + Easy Multi-Select & Search Modal */}
+      {showCreateFolderModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-3 sm:p-4">
+          <form
+            onSubmit={handleModalCreateFolder}
+            className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] shadow-2xl overflow-hidden"
+          >
+            <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[16.5px] font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <FolderPlus className="w-5 h-5 text-emerald-500" />
+                  ساخت پوشه جدید در لغات «{lesson.title}»
+                </h2>
+                <p className="text-[12px] text-slate-500 mt-0.5">
+                  این پوشه فقط در بخش لغات همین درس نمایش داده می‌شود.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCreateFolderModal(false)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 space-y-3.5 overflow-y-auto flex-1">
+              <div className="flex items-center gap-2.5">
+                <input
+                  type="text"
+                  required
+                  autoFocus
+                  value={modalFolderName}
+                  onChange={(e) => setModalFolderName(e.target.value)}
+                  placeholder="نام پوشه (مثلاً: افعال مهم یا لغات آدرس‌دهی)..."
+                  className="flex-1 h-10 px-3.5 rounded-xl text-[13.5px] border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
+                />
+                <ColorSwatchPicker
+                  value={modalFolderColor}
+                  onChange={setModalFolderColor}
+                  colors={FOLDER_COLORS}
+                  label="رنگ پوشه"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="relative flex-1 min-w-[200px]">
+                  <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={modalSearch}
+                    onChange={(e) => setModalSearch(e.target.value)}
+                    placeholder="جست‌وجوی سریع لغت آلمانی، فارسی یا تگ..."
+                    className="w-full h-9 pr-9 pl-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224]"
+                  />
+                </div>
+                <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] p-0.5 text-[12px]">
+                  {(['all', 'der', 'die', 'das'] as const).map((a) => (
+                    <button
+                      key={a}
+                      type="button"
+                      onClick={() => setModalArtFilter(a)}
+                      className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
+                        modalArtFilter === a ? 'bg-indigo-600 text-white' : 'text-slate-500'
+                      }`}
+                    >
+                      {a === 'all' ? 'همه' : a}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[12.5px] px-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allChecked =
+                      modalCandidates.length > 0 && modalCandidates.every((w) => modalSelectedIds[w.id]);
+                    if (allChecked) {
+                      const next = { ...modalSelectedIds };
+                      modalCandidates.forEach((w) => delete next[w.id]);
+                      setModalSelectedIds(next);
+                    } else {
+                      const next = { ...modalSelectedIds };
+                      modalCandidates.forEach((w) => {
+                        next[w.id] = true;
+                      });
+                      setModalSelectedIds(next);
+                    }
+                  }}
+                  className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {modalCandidates.length > 0 && modalCandidates.every((w) => modalSelectedIds[w.id])
+                    ? 'لغو انتخاب نمایش‌داده‌شده‌ها'
+                    : `انتخاب همه (${modalCandidates.length})`}
+                </button>
+                <span className="font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+                  {Object.values(modalSelectedIds).filter(Boolean).length} لغت انتخاب شده
+                </span>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800/80 max-h-72 overflow-y-auto">
+                {modalCandidates.length === 0 ? (
+                  <p className="py-8 text-center text-[13px] text-slate-500">
+                    لغتی با این جست‌وجو پیدا نشد.
+                  </p>
+                ) : (
+                  modalCandidates.map((w) => {
+                    const checked = Boolean(modalSelectedIds[w.id]);
+                    const realArt = isNounArticle(w.art) ? `${w.art} ` : '';
+                    return (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() =>
+                          setModalSelectedIds((prev) => ({ ...prev, [w.id]: !prev[w.id] }))
+                        }
+                        className={`w-full px-3.5 py-2.5 flex items-center gap-3 text-right transition-colors cursor-pointer ${
+                          checked
+                            ? 'bg-emerald-500/10'
+                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        }`}
+                      >
+                        {checked ? (
+                          <CheckSquare className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
+                        ) : (
+                          <SquareOutline className="w-4.5 h-4.5 text-slate-400 shrink-0" />
+                        )}
+                        <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
+                          <span className="text-[13px] text-slate-700 dark:text-slate-200 truncate">
+                            {w.fa}
+                          </span>
+                          <span
+                            dir="ltr"
+                            className="font-de text-[13.5px] font-bold text-slate-900 dark:text-white shrink-0"
+                          >
+                            {realArt}
+                            {w.de}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 bg-slate-50/70 dark:bg-[#0d1224]">
+              <button
+                type="button"
+                onClick={() => setShowCreateFolderModal(false)}
+                className="px-4 py-2 rounded-xl text-[13px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer"
+              >
+                انصراف
+              </button>
+              <button
+                type="submit"
+                disabled={!modalFolderName.trim()}
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-[13px] font-bold bg-emerald-600 hover:bg-emerald-500 disabled:opacity-45 text-white cursor-pointer"
+              >
+                <FolderPlus className="w-4 h-4" />
+                ساخت پوشه
+                {Object.values(modalSelectedIds).filter(Boolean).length > 0
+                  ? ` (${Object.values(modalSelectedIds).filter(Boolean).length} لغت)`
+                  : ''}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Empty */}
       {filtered.length === 0 ? (

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { and, asc, eq, type SQL } from 'drizzle-orm';
 import { db, isDatabaseConfigured } from '@/db/index.ts';
 import { catalogBooks, catalogLessons } from '@/db/schema.ts';
+import { indexLessonWordsIntoDictionary } from '@/lib/dictionary-server.ts';
 import {
   clampInt,
   clampStr,
@@ -119,6 +120,7 @@ export async function POST(req: Request) {
         coverImage?: string;
         coverColor?: string;
         author?: string;
+        source?: string;
         lessons?: Array<Record<string, unknown>>;
       };
       opts?: {
@@ -139,6 +141,13 @@ export async function POST(req: Request) {
     }
 
     const isAdmin = await isTokenAdmin(decoded);
+    if (!isAdmin && book.source === 'downloaded') {
+      return NextResponse.json(
+        { error: 'کتاب‌های دانلودشده از کتابخانه عمومی امکان انتشار مجدد ندارند.' },
+        { status: 403 }
+      );
+    }
+
     const safeBookId = sanitizeId(book.cloudBookId || book.id || '', 'book');
 
     const [existing] = await db
@@ -176,7 +185,13 @@ export async function POST(req: Request) {
       level: normalizeLevel(book.level),
       category: clampStr((opts.category || book.category || 'کتاب درسی').trim() || 'عمومی', 80),
       description: clampStr(opts.description ?? book.description ?? '', 800),
-      coverImage: clampStr(book.coverImage || '', 500),
+      coverImage: (() => {
+        const raw = typeof book.coverImage === 'string' ? book.coverImage.trim() : '';
+        if (raw.startsWith('https://') || raw.startsWith('http://') || raw.startsWith('data:image/')) {
+          return clampStr(raw, 250000);
+        }
+        return '';
+      })(),
       coverColor: clampStr(book.coverColor || '#4f46e5', 32),
       lessonCount: clampInt(lessons.length, 0, 10000),
       wordCount: clampInt(totalWords, 0, 500000),
@@ -275,6 +290,16 @@ export async function POST(req: Request) {
           });
       }
     });
+
+    // Index all published lesson words into the shared dictionary asynchronously
+    const allPublishedWords = lessons.flatMap((l) => (Array.isArray(l.words) ? l.words : []));
+    if (allPublishedWords.length > 0) {
+      void indexLessonWordsIntoDictionary(allPublishedWords, {
+        createdBy: decoded.uid,
+        fallbackLevel: record.level,
+        source: 'catalog',
+      });
+    }
 
     return NextResponse.json({
       id: record.id,

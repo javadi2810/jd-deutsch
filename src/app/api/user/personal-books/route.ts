@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { and, asc, eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import { personalBooks, personalLessons } from '@/db/schema.ts';
+import { indexLessonWordsIntoDictionary } from '@/lib/dictionary-server.ts';
 import {
   clampInt,
   clampStr,
@@ -121,7 +122,13 @@ export async function POST(req: Request) {
       category: clampStr(book.category || 'کتاب درسی', 80),
       description: clampStr(book.description || '', 800),
       coverColor: clampStr(book.coverColor || '#4f46e5', 32),
-      coverImage: clampStr(book.coverImage || '', 500),
+      coverImage: (() => {
+        const raw = typeof book.coverImage === 'string' ? book.coverImage.trim() : '';
+        if (raw.startsWith('https://') || raw.startsWith('http://') || raw.startsWith('data:image/')) {
+          return clampStr(raw, 250000);
+        }
+        return '';
+      })(),
       author: clampStr(book.author || '', 120),
       lessonCount: clampInt(lessons.length, 0, 10000),
       wordCount: clampInt(totalWords, 0, 500000),
@@ -205,6 +212,16 @@ export async function POST(req: Request) {
           });
       }
     });
+
+    // Grow shared dictionary anonymously with any newly created book words (generic definitions only)
+    const allPersonalWords = lessons.flatMap((l) => (Array.isArray(l.words) ? l.words : []));
+    if (allPersonalWords.length > 0) {
+      void indexLessonWordsIntoDictionary(allPersonalWords, {
+        createdBy: 'community',
+        fallbackLevel: String(book.level || ''),
+        source: 'user',
+      });
+    }
 
     return NextResponse.json({ ok: true, id: safeBookId });
   } catch (error) {

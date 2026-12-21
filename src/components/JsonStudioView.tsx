@@ -14,10 +14,12 @@ import {
 } from 'lucide-react';
 import type { AppState, BookData } from '../types';
 import { normalizeBookPayload } from '../lib/storage';
+import { canExportBookJson, DOWNLOADED_LOCK_NOTICE } from '../lib/bookPermissions';
 
 interface JsonStudioViewProps {
   state: AppState;
   activeBook: BookData | null;
+  isAdmin?: boolean;
   onImportBook: (book: BookData, mode: 'new' | 'merge') => void;
   onResetDefault: () => Promise<void>;
   onToggleTheme: () => void;
@@ -26,6 +28,7 @@ interface JsonStudioViewProps {
 export const JsonStudioView: React.FC<JsonStudioViewProps> = ({
   state,
   activeBook,
+  isAdmin = false,
   onImportBook,
   onResetDefault,
   onToggleTheme,
@@ -72,8 +75,15 @@ export const JsonStudioView: React.FC<JsonStudioViewProps> = ({
     reader.readAsText(file);
   };
 
+  const canExportActive = canExportBookJson(activeBook, isAdmin);
+
   const handleExport = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    // Protect downloaded books from raw JSON extraction in personal backup
+    const safeState: AppState = {
+      ...state,
+      books: isAdmin ? state.books : state.books.filter((b) => b.source !== 'downloaded'),
+    };
+    const blob = new Blob([JSON.stringify(safeState, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -83,7 +93,7 @@ export const JsonStudioView: React.FC<JsonStudioViewProps> = ({
   };
 
   const handleExportActiveBook = () => {
-    if (!activeBook) return;
+    if (!activeBook || !canExportActive) return;
     const blob = new Blob([JSON.stringify(activeBook, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -223,22 +233,26 @@ export const JsonStudioView: React.FC<JsonStudioViewProps> = ({
             دانلود پشتیبان کامل (JSON)
           </h3>
           <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            شامل تمام کتاب‌ها، پیشرفت SRS، پوشه‌ها و تاریخچه آزمون‌ها
+            شامل کتاب‌های ساخته‌شده شما، پیشرفت SRS، پوشه‌ها و تاریخچه آزمون‌ها (کتاب‌های دانلودشده شامل نمی‌شوند)
           </p>
         </button>
 
         <button
           type="button"
-          disabled={!activeBook}
+          disabled={!activeBook || !canExportActive}
           onClick={handleExportActiveBook}
-          className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] hover:border-[#2B4C7E]/50 dark:hover:border-[#6BA3FF]/50 p-5 text-right space-y-2 transition-colors disabled:opacity-50"
+          className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] hover:border-[#2B4C7E]/50 dark:hover:border-[#6BA3FF]/50 p-5 text-right space-y-2 transition-colors disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer"
         >
           <FileJson className="w-5 h-5 text-[#2B4C7E] dark:text-[#6BA3FF]" />
           <h3 className="text-[14.5px] font-bold text-slate-900 dark:text-slate-100">
             خروجی کتاب فعال
           </h3>
           <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            {activeBook ? `دانلود فایل JSON کتاب ${activeBook.name}` : 'کتابی انتخاب نشده'}
+            {!activeBook
+              ? 'کتابی انتخاب نشده'
+              : canExportActive
+                ? `دانلود فایل JSON کتاب ${activeBook.name}`
+                : DOWNLOADED_LOCK_NOTICE}
           </p>
         </button>
 

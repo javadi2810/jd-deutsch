@@ -10,6 +10,7 @@ import type {
   GlobalMediaItem,
   MediaPlaylist,
   QuizHistoryEntry,
+  SrsSource,
   SubscriptionRequest,
   UserSettings,
   UserSubscription,
@@ -50,6 +51,17 @@ export interface CatalogPage<T> {
   hasMore: boolean;
 }
 
+export interface DuolingoStageCloudEntry {
+  stars: number;
+  bestAccuracy: number;
+  completedAt: number;
+}
+
+export interface DuolingoBookOrderItem {
+  bookId: string;
+  enabled: boolean;
+}
+
 export interface UserCloudState {
   activeBookId?: string;
   activeLessonId?: string;
@@ -60,6 +72,7 @@ export interface UserCloudState {
   lastStudyDate?: string;
   settings?: Partial<UserSettings>;
   grammarSeen?: Record<string, boolean>;
+  duolingoBookOrder?: DuolingoBookOrderItem[];
 }
 
 export interface WordSrsRecord {
@@ -73,6 +86,15 @@ export interface WordSrsRecord {
   correctCount: number;
   wrongCount: number;
   streak: number;
+  easeFactor?: number;
+  intervalDays?: number;
+  lapses?: number;
+  repetitions?: number;
+  lastRating?: string;
+  lastReview?: number;
+  lastSource?: SrsSource;
+  practiceCount?: number;
+  lastPracticeAt?: number;
   heart?: boolean;
   star?: boolean;
   fire?: boolean;
@@ -367,6 +389,7 @@ export async function loadUserCloudBundle(_uid: string): Promise<{
   playlists: MediaPlaylist[];
   quizHistory: QuizHistoryEntry[];
   srsMap: Record<string, WordSrsRecord>;
+  duolingoProgress?: Record<string, DuolingoStageCloudEntry>;
 }> {
   const res = await authFetch('/api/user/sync');
   return readJsonOrThrow(res, 'خطا در همگام‌سازی اطلاعات کاربر');
@@ -432,6 +455,37 @@ export async function saveWordSrsCloud(
     body: JSON.stringify({ bookId, lessonId, word }),
   });
   await readJsonOrThrow(res, 'خطا در ذخیره پیشرفت لغت');
+}
+
+export async function saveDuolingoStageCloud(
+  stageId: string,
+  entry: DuolingoStageCloudEntry & { bookId?: string; lessonId?: string }
+): Promise<void> {
+  const res = await authFetch('/api/user/duolingo-progress', {
+    method: 'POST',
+    body: JSON.stringify({ stageId, ...entry }),
+  });
+  await readJsonOrThrow(res, 'خطا در ذخیره پیشرفت تمرین');
+}
+
+export async function saveDuolingoProgressBatchCloud(
+  stages: Record<string, DuolingoStageCloudEntry>
+): Promise<void> {
+  const res = await authFetch('/api/user/duolingo-progress', {
+    method: 'POST',
+    body: JSON.stringify({ stages }),
+  });
+  await readJsonOrThrow(res, 'خطا در همگام‌سازی پیشرفت تمرین');
+}
+
+export async function saveDuolingoBookOrderCloud(
+  bookOrder: DuolingoBookOrderItem[]
+): Promise<void> {
+  const res = await authFetch('/api/user/duolingo-progress', {
+    method: 'PUT',
+    body: JSON.stringify({ bookOrder }),
+  });
+  await readJsonOrThrow(res, 'خطا در ذخیره ترتیب کتاب‌ها');
 }
 
 // ---------- STRICTLY PRIVATE PERSONAL BOOKS ----------

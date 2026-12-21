@@ -35,11 +35,15 @@ import {
 import type { ActiveRoute, BookAccessTier, BookData, CustomFolder } from '../types';
 import type { CatalogBookMeta } from '@/lib/cloudCatalog';
 import { BookReviewsSection } from './BookReviewsSection';
+import { canExportBookJson, canPublishBook, DOWNLOADED_LOCK_NOTICE } from '@/lib/bookPermissions';
+import { CoverImagePicker } from './CoverImagePicker';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
 
 export interface AddBookExtra {
   category?: string;
   author?: string;
   coverColor?: string;
+  coverImage?: string;
 }
 
 interface LibraryViewProps {
@@ -212,6 +216,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   const [bookAuthor, setBookAuthor] = useState('');
   const [bookDesc, setBookDesc] = useState('');
   const [bookColor, setBookColor] = useState(COVER_COLORS[0]);
+  const [bookCoverImage, setBookCoverImage] = useState('');
 
   // Edit Book modal
   const [editingBook, setEditingBook] = useState(false);
@@ -371,10 +376,12 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       category: bookCategory,
       author: bookAuthor.trim() || undefined,
       coverColor: bookColor,
+      coverImage: bookCoverImage.trim() || undefined,
     });
     setBookName('');
     setBookAuthor('');
     setBookDesc('');
+    setBookCoverImage('');
     setShowAddBook(false);
     if (typeof createdId === 'string' && createdId) {
       setSelectedLocalBookId(createdId);
@@ -493,7 +500,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
           </button>
 
           <div className="flex items-center gap-2 flex-wrap">
-            {onPublishBook && (
+            {onPublishBook && canPublishBook(selectedLocalBook, isAdmin) && (
               <button
                 type="button"
                 disabled={publishingId === selectedLocalBook.id}
@@ -508,14 +515,20 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 {isPublished ? 'مدیریت انتشار / قیمت' : 'انتشار در مارکت‌پلیس (رایگان / فروشی)'}
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => downloadBookJson(selectedLocalBook)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
-            >
-              <Download className="w-4 h-4" />
-              خروجی JSON
-            </button>
+            {canExportBookJson(selectedLocalBook, isAdmin) ? (
+              <button
+                type="button"
+                onClick={() => downloadBookJson(selectedLocalBook)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-700 dark:text-slate-200 hover:border-indigo-400 cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                خروجی JSON
+              </button>
+            ) : (
+              <span className="text-[12px] text-slate-500 dark:text-slate-400">
+                {DOWNLOADED_LOCK_NOTICE}
+              </span>
+            )}
             {onUpdateBook && (
               <button
                 type="button"
@@ -1450,25 +1463,24 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               placeholder="نام نویسنده یا ناشر (اختیاری)"
               className="px-3.5 py-2.5 rounded-xl text-[13.5px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-900 dark:text-white"
             />
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224]">
-              <span className="text-[12px] text-slate-500 shrink-0">رنگ جلد:</span>
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {COVER_COLORS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setBookColor(c)}
-                    className={`w-6 h-6 rounded-full cursor-pointer border-2 transition-transform ${
-                      bookColor === c
-                        ? 'border-slate-900 dark:border-white scale-110'
-                        : 'border-transparent'
-                    }`}
-                    style={{ backgroundColor: c }}
-                  />
-                ))}
-              </div>
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224]">
+              <span className="text-[12px] text-slate-500 shrink-0">رنگ پیش‌فرض جلد:</span>
+              <ColorSwatchPicker
+                value={bookColor}
+                onChange={setBookColor}
+                colors={COVER_COLORS}
+                size="sm"
+                label="رنگ جلد"
+              />
             </div>
           </div>
+
+          <CoverImagePicker
+            value={bookCoverImage}
+            onChange={setBookCoverImage}
+            fallbackColor={bookColor}
+            label="عکس روی جلد کتاب (اختیاری)"
+          />
 
           <input
             type="text"

@@ -6,6 +6,7 @@ import {
   jsonb,
   pgTable,
   primaryKey,
+  real,
   text,
   timestamp,
 } from 'drizzle-orm/pg-core';
@@ -44,6 +45,10 @@ export const userState = pgTable('user_state', {
   lastStudyDate: text('last_study_date').notNull().default(''),
   settings: jsonb('settings').$type<Record<string, unknown>>().notNull().default({}),
   grammarSeen: jsonb('grammar_seen').$type<Record<string, boolean>>().notNull().default({}),
+  duolingoBookOrder: jsonb('duolingo_book_order')
+    .$type<Array<{ bookId: string; enabled: boolean }>>()
+    .notNull()
+    .default([]),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });
 
@@ -56,10 +61,16 @@ export const userFolders = pgTable(
     id: text('id').notNull(),
     name: text('name').notNull().default('پوشه'),
     color: text('color').notNull().default('#6366f1'),
+    section: text('section').notNull().default('saved'),
+    bookId: text('book_id').notNull().default(''),
+    lessonId: text('lesson_id').notNull().default(''),
     items: jsonb('items').$type<unknown[]>().notNull().default([]),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [primaryKey({ columns: [table.uid, table.id] })]
+  (table) => [
+    primaryKey({ columns: [table.uid, table.id] }),
+    index('idx_user_folders_section').on(table.uid, table.section),
+  ]
 );
 
 export const userPlaylists = pgTable(
@@ -117,12 +128,44 @@ export const userSrs = pgTable(
     correctCount: integer('correct_count').notNull().default(0),
     wrongCount: integer('wrong_count').notNull().default(0),
     streak: integer('streak').notNull().default(0),
+    easeFactor: real('ease_factor').notNull().default(2.5),
+    intervalDays: real('interval_days').notNull().default(0),
+    lapses: integer('lapses').notNull().default(0),
+    repetitions: integer('repetitions').notNull().default(0),
+    lastRating: text('last_rating').notNull().default(''),
+    lastReview: bigint('last_review', { mode: 'number' }).notNull().default(0),
+    lastSource: text('last_source').notNull().default(''),
+    practiceCount: integer('practice_count').notNull().default(0),
+    lastPracticeAt: bigint('last_practice_at', { mode: 'number' }).notNull().default(0),
     heart: boolean('heart').notNull().default(false),
     star: boolean('star').notNull().default(false),
     fire: boolean('fire').notNull().default(false),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [primaryKey({ columns: [table.uid, table.wordKey] })]
+  (table) => [
+    primaryKey({ columns: [table.uid, table.wordKey] }),
+    index('idx_user_srs_next_review').on(table.uid, table.nextReview),
+  ]
+);
+
+export const userDuolingoProgress = pgTable(
+  'user_duolingo_progress',
+  {
+    uid: text('uid')
+      .notNull()
+      .references(() => users.uid, { onDelete: 'cascade' }),
+    stageId: text('stage_id').notNull(),
+    bookId: text('book_id').notNull().default(''),
+    lessonId: text('lesson_id').notNull().default(''),
+    stars: integer('stars').notNull().default(1),
+    bestAccuracy: integer('best_accuracy').notNull().default(0),
+    completedAt: bigint('completed_at', { mode: 'number' }).notNull().default(0),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.uid, table.stageId] }),
+    index('idx_user_duo_book').on(table.uid, table.bookId),
+  ]
 );
 
 // ---------- Global Book Catalog ----------
@@ -321,5 +364,33 @@ export const personalLessons = pgTable(
   (table) => [
     primaryKey({ columns: [table.uid, table.bookId, table.id] }),
     index('idx_personal_lessons_order').on(table.uid, table.bookId, table.orderIndex),
+  ]
+);
+
+// ---------- Shared Community & AI-Cached Dictionary ----------
+
+export const dictionaryEntries = pgTable(
+  'dictionary_entries',
+  {
+    wordKey: text('word_key').primaryKey(),
+    de: text('de').notNull(),
+    art: text('art').notNull().default('–'),
+    plural: text('plural').notNull().default('–'),
+    fa: text('fa').notNull().default(''),
+    ipa: text('ipa').notNull().default(''),
+    category: text('category').notNull().default(''),
+    difficulty: text('difficulty').notNull().default(''),
+    source: text('source').notNull().default('catalog'),
+    usageCount: integer('usage_count').notNull().default(1),
+    data: jsonb('data').$type<Record<string, unknown>>().notNull().default({}),
+    createdBy: text('created_by').notNull().default('system'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_dictionary_de').on(table.de),
+    index('idx_dictionary_art').on(table.art),
+    index('idx_dictionary_difficulty').on(table.difficulty),
+    index('idx_dictionary_usage').on(table.usageCount),
   ]
 );

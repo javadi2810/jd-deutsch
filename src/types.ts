@@ -101,6 +101,9 @@ export interface SentenceObj extends RichSentenceAnalysis {
   fire?: boolean;
 }
 
+export type SrsRating = 'bad' | 'medium' | 'good' | 'easy';
+export type SrsSource = 'flashcard' | 'duolingo' | 'review';
+
 export interface SrsState {
   box: number;
   nextReview: number;
@@ -113,6 +116,9 @@ export interface SrsState {
   lastRating?: string;
   lastReview?: number;
   repetitions?: number;
+  lastSource?: SrsSource;
+  practiceCount?: number;
+  lastPracticeAt?: number;
 }
 
 export type WordStatus = 'new' | 'learning' | 'bad' | 'medium' | 'good' | 'mastered';
@@ -383,11 +389,16 @@ export interface SavedBookmarkItem {
   exMean?: string;
 }
 
+export type FolderScopeSection = 'words' | 'reading' | 'flashcards' | 'saved' | 'dictionary';
+
 export interface CustomFolder {
   id: string;
   name: string;
   color: string;
   items: SavedBookmarkItem[];
+  section?: FolderScopeSection;
+  bookId?: string;
+  lessonId?: string;
 }
 
 export interface QuizHistoryEntry {
@@ -491,9 +502,27 @@ export interface AppState {
   activeProfileId: string;
 }
 
+export interface DictionaryEntry {
+  wordKey: string;
+  de: string;
+  art: string;
+  plural: string;
+  fa: string;
+  ipa?: string;
+  category?: string;
+  difficulty?: string;
+  source: 'ai' | 'catalog' | 'user' | 'local';
+  usageCount: number;
+  data: Partial<WordItem>;
+  updatedAt?: string | number;
+}
+
 export type ActiveRoute =
+  | 'home'
   | 'overview'
   | 'library'
+  | 'dictionary'
+  | 'book'
   | 'words'
   | 'flashcards'
   | 'practice'
@@ -501,6 +530,7 @@ export type ActiveRoute =
   | 'grammar'
   | 'verbs'
   | 'quiz'
+  | 'lesson-media'
   | 'media'
   | 'saved'
   | 'json'

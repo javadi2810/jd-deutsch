@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { X, BookOpen, Plus, Trash2, Check, FileJson } from 'lucide-react';
 import type { BookData } from '../types';
+import { CoverImagePicker } from './CoverImagePicker';
 
 interface BookLibraryModalProps {
   open: boolean;
@@ -11,7 +12,12 @@ interface BookLibraryModalProps {
   activeLessonId: string | null;
   onClose: () => void;
   onSelect: (bookId: string, lessonId: string) => void;
-  onAddBook: (name: string, level: string, description: string) => void;
+  onAddBook: (
+    name: string,
+    level: string,
+    description: string,
+    extra?: { coverImage?: string }
+  ) => void;
   onDeleteBook: (bookId: string) => void;
   onAddLesson: (bookId: string, title: string) => void;
   onDeleteLesson: (bookId: string, lessonId: string) => void;
@@ -34,6 +40,7 @@ export const BookLibraryModal: React.FC<BookLibraryModalProps> = ({
   const [newBookName, setNewBookName] = useState('');
   const [newBookLevel, setNewBookLevel] = useState('A1.2');
   const [newBookDesc, setNewBookDesc] = useState('');
+  const [newBookCoverImage, setNewBookCoverImage] = useState('');
   const [showAddBook, setShowAddBook] = useState(false);
 
   const [newLessonTitle, setNewLessonTitle] = useState('');
@@ -45,9 +52,12 @@ export const BookLibraryModal: React.FC<BookLibraryModalProps> = ({
   const handleCreateBook = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBookName.trim()) return;
-    onAddBook(newBookName.trim(), newBookLevel.trim() || 'A1.2', newBookDesc.trim());
+    onAddBook(newBookName.trim(), newBookLevel.trim() || 'A1.2', newBookDesc.trim(), {
+      coverImage: newBookCoverImage.trim() || undefined,
+    });
     setNewBookName('');
     setNewBookDesc('');
+    setNewBookCoverImage('');
     setShowAddBook(false);
   };
 
@@ -277,6 +287,11 @@ export const BookLibraryModal: React.FC<BookLibraryModalProps> = ({
                 onChange={(e) => setNewBookDesc(e.target.value)}
                 placeholder="توضیح کوتاه (اختیاری)"
                 className="w-full px-3 py-2 rounded-lg text-[13px] border border-slate-300 dark:border-[#232C3F] bg-white dark:bg-[#131926] text-slate-900 dark:text-slate-100"
+              />
+              <CoverImagePicker
+                value={newBookCoverImage}
+                onChange={setNewBookCoverImage}
+                label="عکس روی جلد کتاب (اختیاری)"
               />
               <div className="flex items-center justify-end gap-2">
                 <button

@@ -11,6 +11,14 @@ import {
 export const runtime = 'nodejs';
 
 const VALID_STATUS = new Set(['new', 'learning', 'bad', 'medium', 'good', 'mastered']);
+const VALID_RATINGS = new Set(['', 'bad', 'medium', 'good', 'easy']);
+const VALID_SOURCES = new Set(['', 'flashcard', 'duolingo', 'review']);
+
+function clampFloat(val: unknown, min: number, max: number, fallback: number): number {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, Number(n.toFixed(2))));
+}
 
 export async function POST(req: Request) {
   const decoded = await verifyBearerRequest(req);
@@ -32,6 +40,15 @@ export async function POST(req: Request) {
           correctCount?: number;
           wrongCount?: number;
           streak?: number;
+          easeFactor?: number;
+          intervalDays?: number;
+          lapses?: number;
+          repetitions?: number;
+          lastRating?: string;
+          lastReview?: number;
+          lastSource?: string;
+          practiceCount?: number;
+          lastPracticeAt?: number;
         };
         heart?: boolean;
         star?: boolean;
@@ -49,6 +66,10 @@ export async function POST(req: Request) {
     const safeWord = sanitizeId(word.id || '', 'w');
     const wordKey = sanitizeId(`${safeBook}_${safeLesson}_${safeWord}`, 'srs');
     const status = VALID_STATUS.has(String(word.status)) ? String(word.status) : 'new';
+    const lastRatingRaw = String(word.srs?.lastRating || '');
+    const lastRating = VALID_RATINGS.has(lastRatingRaw) ? lastRatingRaw : '';
+    const lastSourceRaw = String(word.srs?.lastSource || '');
+    const lastSource = VALID_SOURCES.has(lastSourceRaw) ? lastSourceRaw : '';
     const now = new Date();
 
     const record = {
@@ -63,6 +84,15 @@ export async function POST(req: Request) {
       correctCount: clampInt(word.srs?.correctCount ?? 0, 0, 100000),
       wrongCount: clampInt(word.srs?.wrongCount ?? 0, 0, 100000),
       streak: clampInt(word.srs?.streak ?? 0, 0, 100000),
+      easeFactor: clampFloat(word.srs?.easeFactor, 1.3, 3.5, 2.5),
+      intervalDays: clampFloat(word.srs?.intervalDays, 0, 3650, 0),
+      lapses: clampInt(word.srs?.lapses ?? 0, 0, 100000),
+      repetitions: clampInt(word.srs?.repetitions ?? 0, 0, 100000),
+      lastRating,
+      lastReview: Math.max(0, Math.floor(Number(word.srs?.lastReview) || 0)),
+      lastSource,
+      practiceCount: clampInt(word.srs?.practiceCount ?? 0, 0, 100000),
+      lastPracticeAt: Math.max(0, Math.floor(Number(word.srs?.lastPracticeAt) || 0)),
       heart: Boolean(word.heart),
       star: Boolean(word.star),
       fire: Boolean(word.fire),
@@ -81,6 +111,15 @@ export async function POST(req: Request) {
           correctCount: record.correctCount,
           wrongCount: record.wrongCount,
           streak: record.streak,
+          easeFactor: record.easeFactor,
+          intervalDays: record.intervalDays,
+          lapses: record.lapses,
+          repetitions: record.repetitions,
+          lastRating: record.lastRating,
+          lastReview: record.lastReview,
+          lastSource: record.lastSource,
+          practiceCount: record.practiceCount,
+          lastPracticeAt: record.lastPracticeAt,
           heart: record.heart,
           star: record.star,
           fire: record.fire,

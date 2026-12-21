@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import {
+  userDuolingoProgress,
   userFolders,
   userPlaylists,
   userQuizHistory,
@@ -27,9 +28,9 @@ export async function GET(req: Request) {
     await upsertUserFromToken(decoded);
     const uid = decoded.uid;
 
-    const [stateRows, folderRows, playlistRows, quizRows, srsRows] = await Promise.all([
+    const [stateRows, folderRows, playlistRows, quizRows, srsRows, duoRows] = await Promise.all([
       db.select().from(userState).where(eq(userState.uid, uid)).limit(1),
-      db.select().from(userFolders).where(eq(userFolders.uid, uid)).limit(50),
+      db.select().from(userFolders).where(eq(userFolders.uid, uid)).limit(100),
       db.select().from(userPlaylists).where(eq(userPlaylists.uid, uid)).limit(50),
       db
         .select()
@@ -37,7 +38,8 @@ export async function GET(req: Request) {
         .where(eq(userQuizHistory.uid, uid))
         .orderBy(desc(userQuizHistory.dateMs))
         .limit(60),
-      db.select().from(userSrs).where(eq(userSrs.uid, uid)).limit(1000),
+      db.select().from(userSrs).where(eq(userSrs.uid, uid)).limit(5000),
+      db.select().from(userDuolingoProgress).where(eq(userDuolingoProgress.uid, uid)).limit(5000),
     ]);
 
     const s = stateRows[0];
@@ -54,9 +56,27 @@ export async function GET(req: Request) {
         correctCount: x.correctCount,
         wrongCount: x.wrongCount,
         streak: x.streak,
+        easeFactor: Number(x.easeFactor ?? 2.5),
+        intervalDays: Number(x.intervalDays ?? 0),
+        lapses: Number(x.lapses ?? 0),
+        repetitions: Number(x.repetitions ?? 0),
+        lastRating: x.lastRating || undefined,
+        lastReview: Number(x.lastReview || 0) || undefined,
+        lastSource: x.lastSource || undefined,
+        practiceCount: Number(x.practiceCount ?? 0),
+        lastPracticeAt: Number(x.lastPracticeAt || 0) || undefined,
         heart: Boolean(x.heart),
         star: Boolean(x.star),
         fire: Boolean(x.fire),
+      };
+    }
+
+    const duolingoProgress: Record<string, { stars: number; bestAccuracy: number; completedAt: number }> = {};
+    for (const d of duoRows) {
+      duolingoProgress[d.stageId] = {
+        stars: clampInt(d.stars, 0, 3),
+        bestAccuracy: clampInt(d.bestAccuracy, 0, 100),
+        completedAt: Number(d.completedAt || d.updatedAt.getTime()),
       };
     }
 
@@ -72,12 +92,16 @@ export async function GET(req: Request) {
             lastStudyDate: s.lastStudyDate || undefined,
             settings: s.settings || {},
             grammarSeen: s.grammarSeen || {},
+            duolingoBookOrder: Array.isArray(s.duolingoBookOrder) ? s.duolingoBookOrder : [],
           }
         : null,
       folders: folderRows.map((f) => ({
         id: f.id,
         name: f.name,
         color: f.color,
+        section: f.section || undefined,
+        bookId: f.bookId || undefined,
+        lessonId: f.lessonId || undefined,
         items: Array.isArray(f.items) ? f.items : [],
       })),
       playlists: playlistRows.map((p) => ({
@@ -99,6 +123,7 @@ export async function GET(req: Request) {
         pct: q.pct,
       })),
       srsMap,
+      duolingoProgress,
     });
   } catch (error) {
     console.error('GET /api/user/sync error:', error);
@@ -124,7 +149,15 @@ export async function PUT(req: Request) {
       lastStudyDate?: string;
       settings?: Record<string, unknown>;
       grammarSeen?: Record<string, boolean>;
+      duolingoBookOrder?: Array<{ bookId: string; enabled: boolean }>;
     };
+
+    const safeBookOrder = Array.isArray(body.duolingoBookOrder)
+      ? body.duolingoBookOrder
+          .slice(0, 200)
+          .filter((x) => x && typeof x.bookId === 'string')
+          .map((x) => ({ bookId: clampStr(x.bookId, 128), enabled: x.enabled !== false }))
+      : undefined;
 
     const now = new Date();
     const record = {
@@ -139,6 +172,7 @@ export async function PUT(req: Request) {
       settings: body.settings && typeof body.settings === 'object' ? body.settings : {},
       grammarSeen:
         body.grammarSeen && typeof body.grammarSeen === 'object' ? body.grammarSeen : {},
+      ...(safeBookOrder !== undefined ? { duolingoBookOrder: safeBookOrder } : {}),
       updatedAt: now,
     };
 
@@ -157,6 +191,7 @@ export async function PUT(req: Request) {
           lastStudyDate: record.lastStudyDate,
           settings: record.settings,
           grammarSeen: record.grammarSeen,
+          ...(safeBookOrder !== undefined ? { duolingoBookOrder: safeBookOrder } : {}),
           updatedAt: now,
         },
       });

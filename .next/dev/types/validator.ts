@@ -99,6 +99,26 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../src/app/api/ai-grammar/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/ai-grammar">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/ai-grammar/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/api/ai-reading/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/ai-reading">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/ai-reading/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../src/app/api/ai-word-fill/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/ai-word-fill">> = Specific
@@ -189,6 +209,16 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../src/app/api/dictionary/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/dictionary">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/dictionary/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../src/app/api/subscriptions/requests/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/subscriptions/requests">> = Specific
@@ -203,6 +233,16 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/subscriptions">> = Specific
   const handler = {} as typeof import("../../../src/app/api/subscriptions/route.js")
+  type __Check = __IsExpected<typeof handler>
+  
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/api/user/duolingo-progress/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/user/duolingo-progress">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/user/duolingo-progress/route.js")
   type __Check = __IsExpected<typeof handler>
   
   // @ts-ignore

@@ -11,6 +11,8 @@ import {
 
 export const runtime = 'nodejs';
 
+const VALID_SECTIONS = new Set(['words', 'reading', 'flashcards', 'saved', 'dictionary']);
+
 export async function POST(req: Request) {
   const decoded = await verifyBearerRequest(req);
   if (!decoded || !decoded.email_verified) {
@@ -23,15 +25,23 @@ export async function POST(req: Request) {
       id?: string;
       name?: string;
       color?: string;
+      section?: string;
+      bookId?: string;
+      lessonId?: string;
       items?: unknown[];
     };
     const safeId = sanitizeId(body.id || '', 'folder');
+    const safeSection =
+      body.section && VALID_SECTIONS.has(body.section) ? body.section : 'saved';
     const now = new Date();
     const record = {
       uid: decoded.uid,
       id: safeId,
       name: clampStr((body.name || 'پوشه').trim(), 100),
       color: clampStr(body.color || '#6366f1', 32),
+      section: safeSection,
+      bookId: clampStr(body.bookId || '', 128),
+      lessonId: clampStr(body.lessonId || '', 128),
       items: Array.isArray(body.items) ? body.items.slice(0, 500) : [],
       updatedAt: now,
     };
@@ -44,6 +54,9 @@ export async function POST(req: Request) {
         set: {
           name: record.name,
           color: record.color,
+          section: record.section,
+          bookId: record.bookId,
+          lessonId: record.lessonId,
           items: record.items,
           updatedAt: now,
         },

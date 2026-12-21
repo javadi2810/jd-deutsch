@@ -17,6 +17,12 @@ import {
   BookOpen,
   Languages,
   CheckCheck,
+  Sparkles,
+  Loader2,
+  FolderPlus,
+  ChevronDown,
+  ChevronUp,
+  Trash2,
 } from 'lucide-react';
 import type {
   BookData,
@@ -58,6 +64,25 @@ interface ReadingViewProps {
   ) => void;
   onAddStory: (story: StoryItem) => void;
   onAddChat: (chat: ChatItem) => void;
+  onAddDialogue?: (dialogue: DialogueItem) => void;
+  onAddLetter?: (letter: LetterItem) => void;
+  aiStyle?: 'beginner' | 'balanced' | 'advanced';
+}
+
+interface CustomReadingSection {
+  id: string;
+  name: string;
+  entryKeys: string[];
+}
+
+const CUSTOM_SECTIONS_KEY = 'jd_custom_reading_sections_v1';
+
+function normMatchText(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[.,!?;:"„“'()[\]{}\-–—]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 const KIND_META: Record<
@@ -106,16 +131,28 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   onToggleSentenceMark,
   onAddStory,
   onAddChat,
+  onAddDialogue,
+  onAddLetter,
+  aiStyle,
 }) => {
   const validInitial: ReadingTab =
     initialTab === 'story' || initialTab === 'dialogue' || initialTab === 'chat' || initialTab === 'letter'
       ? initialTab
       : 'all';
 
-  const [tab, setTab] = useState<ReadingTab>(validInitial);
+  const [tab, setTab] = useState<string>(validInitial);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [showFa, setShowFa] = useState(true);
-  const [showAdd, setShowAdd] = useState<'story' | 'chat' | null>(null);
+  const [showAdd, setShowAdd] = useState<'story' | 'dialogue' | 'chat' | 'letter' | null>(null);
+  const [addMode, setAddMode] = useState<'ai-unused' | 'ai-complete' | 'manual'>('ai-unused');
+  const [aiTopic, setAiTopic] = useState('');
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [aiLastReport, setAiLastReport] = useState<{ title: string; usedCount: number } | null>(null);
+  const [showCoverage, setShowCoverage] = useState(false);
+  const [customSections, setCustomSections] = useState<CustomReadingSection[]>([]);
+  const [showNewSection, setShowNewSection] = useState(false);
+  const [newSectionName, setNewSectionName] = useState('');
 
   useEffect(() => {
     if (
@@ -132,7 +169,36 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
   useEffect(() => {
     setSelectedKey(null);
+    setAiLastReport(null);
   }, [lesson?.id]);
+
+  // Load & persist custom sections per book:lesson
+  const storageScopeKey = `${book?.id || 'none'}:${lesson?.id || 'none'}`;
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOM_SECTIONS_KEY);
+      if (!raw) {
+        setCustomSections([]);
+        return;
+      }
+      const all = JSON.parse(raw) as Record<string, CustomReadingSection[]>;
+      setCustomSections(Array.isArray(all[storageScopeKey]) ? all[storageScopeKey] : []);
+    } catch {
+      setCustomSections([]);
+    }
+  }, [storageScopeKey]);
+
+  const persistCustomSections = (next: CustomReadingSection[]) => {
+    setCustomSections(next);
+    try {
+      const raw = localStorage.getItem(CUSTOM_SECTIONS_KEY);
+      const all = raw ? (JSON.parse(raw) as Record<string, CustomReadingSection[]>) : {};
+      all[storageScopeKey] = next;
+      localStorage.setItem(CUSTOM_SECTIONS_KEY, JSON.stringify(all));
+    } catch {
+      // ignore
+    }
+  };
 
   const [customTitle, setCustomTitle] = useState('');
   const [customBody, setCustomBody] = useState('');
@@ -191,10 +257,49 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     return list;
   }, [lesson]);
 
-  const filtered = useMemo(
-    () => (tab === 'all' ? entries : entries.filter((e) => e.kind === tab)),
-    [entries, tab]
-  );
+  const coverage = useMemo(() => {
+    const words = lesson?.words || [];
+    const chunks: string[] = [];
+    for (const s of lesson?.stories || []) {
+      for (const ln of s.sentences || []) chunks.push(ln.de || '');
+    }
+    for (const d of lesson?.dialogues || []) {
+      for (const ln of d.lines || []) chunks.push(ln.de || '');
+    }
+    for (const c of lesson?.chats || []) {
+      for (const ln of c.lines || []) chunks.push(ln.de || '');
+    }
+    for (const lt of lesson?.letters || []) {
+      chunks.push(lt.de || '');
+      for (const ln of lt.sentences || []) chunks.push(ln.de || '');
+    }
+    const haystack = ` ${normMatchText(chunks.join(' '))} `;
+    const used: WordItem[] = [];
+    const unused: WordItem[] = [];
+    for (const w of words) {
+      const n = normMatchText(w.de || '');
+      let hit = Boolean(n && haystack.includes(` ${n} `));
+      if (!hit && n.length >= 4 && !n.includes(' ')) {
+        const stem = n.endsWith('en') ? n.slice(0, -2) : n.endsWith('n') || n.endsWith('e') ? n.slice(0, -1) : n;
+        if (stem.length >= 3 && haystack.includes(` ${stem}`)) hit = true;
+      }
+      if (hit) used.push(w);
+      else unused.push(w);
+    }
+    const pct = words.length ? Math.round((used.length / words.length) * 100) : 0;
+    return { used, unused, pct, total: words.length };
+  }, [lesson]);
+
+  const filtered = useMemo(() => {
+    if (tab === 'all') return entries;
+    if (tab.startsWith('custom:')) {
+      const secId = tab.slice('custom:'.length);
+      const sec = customSections.find((s) => s.id === secId);
+      const keys = new Set(sec?.entryKeys || []);
+      return entries.filter((e) => keys.has(`${e.kind}:${e.id}`));
+    }
+    return entries.filter((e) => e.kind === tab);
+  }, [entries, tab, customSections]);
 
   const activeEntry = useMemo(
     () => entries.find((e) => `${e.kind}:${e.id}` === selectedKey) || null,
@@ -203,9 +308,97 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
   if (!book || !lesson) return null;
 
-  const handleAddSubmit = (e: React.FormEvent) => {
+  const commitCreatedEntry = (
+    kind: 'story' | 'dialogue' | 'chat' | 'letter',
+    entry: StoryItem | DialogueItem | ChatItem | LetterItem
+  ) => {
+    if (kind === 'story') {
+      onAddStory(entry as StoryItem);
+    } else if (kind === 'dialogue') {
+      if (onAddDialogue) onAddDialogue(entry as DialogueItem);
+      else onAddStory({ id: entry.id, title: entry.title, type: 'dialogue', sentences: (entry as DialogueItem).lines });
+    } else if (kind === 'chat') {
+      onAddChat(entry as ChatItem);
+    } else if (kind === 'letter') {
+      if (onAddLetter) onAddLetter(entry as LetterItem);
+      else {
+        const lt = entry as LetterItem;
+        onAddStory({
+          id: lt.id,
+          title: lt.title,
+          type: lt.type,
+          sentences: lt.sentences?.length ? lt.sentences : [{ id: uid(), de: lt.de, fa: lt.fa }],
+        });
+      }
+    }
+
+    const entryKey = `${kind}:${entry.id}`;
+    if (tab.startsWith('custom:')) {
+      const secId = tab.slice('custom:'.length);
+      persistCustomSections(
+        customSections.map((s) =>
+          s.id === secId && !s.entryKeys.includes(entryKey)
+            ? { ...s, entryKeys: [...s.entryKeys, entryKey] }
+            : s
+        )
+      );
+    }
+    setSelectedKey(entryKey);
+  };
+
+  const handleAddSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customTitle.trim() || !customBody.trim() || !showAdd) return;
+    if (!showAdd) return;
+    setAiError('');
+    setAiLastReport(null);
+
+    if (addMode === 'ai-unused' || addMode === 'ai-complete') {
+      if (addMode === 'ai-complete' && !customBody.trim()) {
+        setAiError('لطفاً متن اولیه فارسی یا آلمانی را بنویسید.');
+        return;
+      }
+      setAiLoading(true);
+      try {
+        const targetPool = coverage.unused.length > 0 ? coverage.unused.slice(0, 18) : lesson.words.slice(0, 18);
+        const res = await fetch('/api/ai-reading', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: addMode === 'ai-complete' ? 'complete' : 'generate',
+            kind: showAdd,
+            title: customTitle.trim() || undefined,
+            topic: aiTopic.trim() || undefined,
+            rawText: addMode === 'ai-complete' ? customBody.trim() : undefined,
+            level: book.level || 'A1.2',
+            lessonTitle: lesson.title,
+            targetWords: targetPool.map((w) => ({ id: w.id, de: w.de, fa: w.fa, art: w.art })),
+            allLessonWords: lesson.words.map((w) => ({ id: w.id, de: w.de, fa: w.fa, art: w.art })),
+            aiStyle,
+          }),
+        });
+        const data = (await res.json()) as {
+          error?: string;
+          entry?: StoryItem | DialogueItem | ChatItem | LetterItem;
+          usedCount?: number;
+        };
+        if (!res.ok || !data.entry) {
+          throw new Error(data.error || 'خطا در تولید متن با هوش مصنوعی.');
+        }
+        commitCreatedEntry(showAdd, data.entry);
+        setAiLastReport({ title: data.entry.title, usedCount: data.usedCount || 0 });
+        setCustomTitle('');
+        setCustomBody('');
+        setAiTopic('');
+        setShowAdd(null);
+      } catch (err) {
+        setAiError(err instanceof Error ? err.message : 'خطا در ارتباط با هوش مصنوعی.');
+      } finally {
+        setAiLoading(false);
+      }
+      return;
+    }
+
+    if (!customTitle.trim() || !customBody.trim()) return;
     const rawLines = customBody
       .split('\n')
       .map((l) => l.trim())
@@ -216,34 +409,56 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         const [de, fa] = line.split('|').map((s) => s.trim());
         return { id: uid() + '-' + i, de: de || line, fa: fa || '' };
       });
-      const story: StoryItem = {
-        id: uid(),
-        title: customTitle.trim(),
-        type: 'story',
-        sentences,
-      };
-      onAddStory(story);
-      setSelectedKey(`story:${story.id}`);
-    } else {
+      commitCreatedEntry('story', { id: uid(), title: customTitle.trim(), type: 'story', sentences });
+    } else if (showAdd === 'dialogue') {
+      const lines: SentenceObj[] = rawLines.map((line, i) => {
+        const [speakerPart, rest] = line.includes(':') ? line.split(/:(.+)/) : ['', line];
+        const speaker = line.includes(':') ? speakerPart.trim() : i % 2 === 0 ? 'Person A' : 'Person B';
+        const [de, fa] = (rest || line).split('|').map((s) => s.trim());
+        return { id: uid() + '-' + i, speaker, de: de || '', fa: fa || '' };
+      });
+      commitCreatedEntry('dialogue', { id: uid(), title: customTitle.trim(), type: 'dialogue', lines });
+    } else if (showAdd === 'chat') {
       const lines: SentenceObj[] = rawLines.map((line, i) => {
         const [speakerPart, rest] = line.includes(':') ? line.split(/:(.+)/) : ['', line];
         const speaker = line.includes(':') ? speakerPart.trim() : i % 2 === 0 ? 'Ich' : 'Freund';
         const [de, fa] = (rest || line).split('|').map((s) => s.trim());
         return { id: uid() + '-' + i, speaker, sender: speaker, de: de || '', fa: fa || '' };
       });
-      const chat: ChatItem = {
+      commitCreatedEntry('chat', { id: uid(), title: customTitle.trim(), type: 'chat', lines });
+    } else {
+      const sentences: SentenceObj[] = rawLines.map((line, i) => {
+        const [de, fa] = line.split('|').map((s) => s.trim());
+        return { id: uid() + '-' + i, de: de || line, fa: fa || '' };
+      });
+      commitCreatedEntry('letter', {
         id: uid(),
         title: customTitle.trim(),
-        type: 'chat',
-        lines,
-      };
-      onAddChat(chat);
-      setSelectedKey(`chat:${chat.id}`);
+        type: 'letter-informal',
+        topic: aiTopic.trim() || customTitle.trim(),
+        de: sentences.map((s) => s.de).join('\n'),
+        fa: sentences.map((s) => s.fa).join('\n'),
+        sentences,
+      });
     }
 
     setCustomTitle('');
     setCustomBody('');
+    setAiTopic('');
     setShowAdd(null);
+  };
+
+  const handleToggleEntryInCustomSection = (sectionId: string, entryKey: string) => {
+    persistCustomSections(
+      customSections.map((s) => {
+        if (s.id !== sectionId) return s;
+        const exists = s.entryKeys.includes(entryKey);
+        return {
+          ...s,
+          entryKeys: exists ? s.entryKeys.filter((k) => k !== entryKey) : [...s.entryKeys, entryKey],
+        };
+      })
+    );
   };
 
   if (activeEntry) {
@@ -312,6 +527,31 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                 {activeEntry.title}
               </h1>
             </div>
+
+            {customSections.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="text-[11px] font-bold text-slate-500 ml-1">بخش‌های دلخواه:</span>
+                {customSections.map((sec) => {
+                  const key = `${activeEntry.kind}:${activeEntry.id}`;
+                  const active = sec.entryKeys.includes(key);
+                  return (
+                    <button
+                      key={sec.id}
+                      type="button"
+                      onClick={() => handleToggleEntryInCustomSection(sec.id, key)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+                        active
+                          ? 'border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : 'border-slate-200 dark:border-slate-700 text-slate-500 hover:border-indigo-400'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}
+                      {sec.name}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {activeEntry.data.audio && (
               <div className="rounded-xl bg-slate-50 dark:bg-[#0d1224] border border-slate-200 dark:border-slate-800 p-2.5">
@@ -635,104 +875,358 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               {entries.length} محتوای خواندنی در {lesson.title} با تحلیل کلمه‌به‌کلمه
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setShowAdd(showAdd === 'story' ? null : 'story')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+              onClick={() => {
+                setAddMode('ai-unused');
+                setShowAdd(showAdd === 'story' ? null : 'story');
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap cursor-pointer"
             >
-              <Plus className="w-3.5 h-3.5" />
-              داستان جدید
+              <Sparkles className="w-3.5 h-3.5" />
+              ساخت متن با هوش مصنوعی
             </button>
             <button
               type="button"
-              onClick={() => setShowAdd(showAdd === 'chat' ? null : 'chat')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap cursor-pointer"
+              onClick={() => {
+                setAddMode('manual');
+                setShowAdd(showAdd ? null : 'story');
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1224] text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              چت جدید
+              افزودن دستی
             </button>
           </div>
         </div>
 
+        {/* Lesson Word Coverage Bar */}
+        {coverage.total > 0 && (
+          <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/6 dark:bg-indigo-500/10 p-3.5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span className="text-[12.5px] font-extrabold text-indigo-700 dark:text-indigo-200">
+                  پوشش لغات درس در متون: {coverage.used.length} از {coverage.total} ({coverage.pct}٪)
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                {coverage.unused.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddMode('ai-unused');
+                      setShowAdd(tab === 'dialogue' || tab === 'chat' || tab === 'letter' ? tab : 'story');
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11.5px] font-bold cursor-pointer"
+                  >
+                    <Sparkles className="w-3 h-3" />
+                    متن بعدی با {coverage.unused.length} لغت باقیمانده
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowCoverage((v) => !v)}
+                  className="inline-flex items-center gap-1 text-[11.5px] font-bold text-indigo-600 dark:text-indigo-300 cursor-pointer"
+                >
+                  {showCoverage ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  {showCoverage ? 'بستن لیست' : 'مشاهده لغات'}
+                </button>
+              </div>
+            </div>
+
+            <div className="h-2 rounded-full bg-white/80 dark:bg-slate-800 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-l from-emerald-400 to-indigo-500 transition-all"
+                style={{ width: `${coverage.pct}%` }}
+              />
+            </div>
+
+            {showCoverage && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <div className="rounded-xl bg-white/80 dark:bg-[#0d1224] p-3 border border-emerald-500/20 space-y-2">
+                  <p className="text-[12px] font-extrabold text-emerald-600 dark:text-emerald-400">
+                    به‌کاررفته در متون ({coverage.used.length})
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                    {coverage.used.length === 0 ? (
+                      <span className="text-[11.5px] text-slate-400">هنوز لغتی در متون استفاده نشده است.</span>
+                    ) : (
+                      coverage.used.map((w) => (
+                        <button
+                          key={w.id}
+                          type="button"
+                          onClick={() => onOpenWord(w, lesson)}
+                          dir="ltr"
+                          className="font-de text-[11.5px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 cursor-pointer"
+                        >
+                          {w.de}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-white/80 dark:bg-[#0d1224] p-3 border border-amber-500/25 space-y-2">
+                  <p className="text-[12px] font-extrabold text-amber-600 dark:text-amber-400">
+                    باقیمانده و استفاده‌نشده ({coverage.unused.length})
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                    {coverage.unused.length === 0 ? (
+                      <span className="text-[11.5px] text-emerald-600 font-bold">همه لغات درس در متون به کار رفته‌اند!</span>
+                    ) : (
+                      coverage.unused.map((w) => (
+                        <button
+                          key={w.id}
+                          type="button"
+                          onClick={() => onOpenWord(w, lesson)}
+                          dir="ltr"
+                          className="font-de text-[11.5px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/12 text-amber-700 dark:text-amber-300 cursor-pointer"
+                        >
+                          {w.de}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {aiLastReport && (
+          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-[12.5px] font-semibold text-emerald-700 dark:text-emerald-300">
+            متن «{aiLastReport.title}» ساخته شد و {aiLastReport.usedCount} لغت درس در آن پوشش داده شد.
+          </div>
+        )}
+
         {showAdd && (
           <form
             onSubmit={handleAddSubmit}
-            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-4 space-y-3"
+            className="rounded-2xl border border-indigo-500/30 bg-slate-50 dark:bg-[#0d1224] p-4 space-y-3"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="text-[13.5px] font-bold text-slate-900 dark:text-white">
-                {showAdd === 'story' ? 'افزودن داستان دلخواه' : 'افزودن چت دلخواه'}
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[14px] font-extrabold text-slate-900 dark:text-white">
+                افزودن متن جدید به درس
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAdd(null)}
-                className="text-slate-400 hover:text-slate-700"
+                className="text-slate-400 hover:text-slate-700 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
+
+            {/* Kind Selector */}
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'story', label: 'داستان' },
+                  { id: 'dialogue', label: 'دیالوگ' },
+                  { id: 'chat', label: 'چت' },
+                  { id: 'letter', label: 'نامه / ایمیل' },
+                ] as const
+              ).map((k) => (
+                <button
+                  key={k.id}
+                  type="button"
+                  onClick={() => setShowAdd(k.id)}
+                  className={`px-3 py-1.5 rounded-xl text-[12px] font-bold border cursor-pointer ${
+                    showAdd === k.id
+                      ? 'border-indigo-500 bg-indigo-600 text-white'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {k.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Mode Selector */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {(
+                [
+                  { id: 'ai-unused', label: 'ساخت با هوش مصنوعی', sub: 'از لغات باقیمانده درس' },
+                  { id: 'ai-complete', label: 'تکمیل متن با هوش مصنوعی', sub: 'ورودی فارسی یا آلمانی' },
+                  { id: 'manual', label: 'ورود کاملاً دستی', sub: 'خط‌به‌خط دلخواه' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setAddMode(m.id)}
+                  className={`p-2.5 rounded-xl border text-right cursor-pointer ${
+                    addMode === m.id
+                      ? 'border-emerald-500 bg-emerald-500/10'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30]'
+                  }`}
+                >
+                  <p className="text-[12px] font-extrabold text-slate-900 dark:text-white">{m.label}</p>
+                  <p className="text-[11px] text-slate-500">{m.sub}</p>
+                </button>
+              ))}
+            </div>
+
             <input
               type="text"
               value={customTitle}
               onChange={(e) => setCustomTitle(e.target.value)}
-              placeholder={showAdd === 'story' ? 'عنوان داستان' : 'عنوان چت'}
+              placeholder={addMode === 'manual' ? 'عنوان متن (الزامی)' : 'عنوان دلخواه (اختیاری)'}
               className="w-full px-3.5 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
-              required
+              required={addMode === 'manual'}
             />
-            <textarea
-              rows={4}
-              value={customBody}
-              onChange={(e) => setCustomBody(e.target.value)}
-              placeholder={
-                showAdd === 'story'
-                  ? 'هر خط یک جمله: جمله‌ی آلمانی | ترجمه فارسی'
-                  : 'هر خط یک پیام: نام گوینده: متن آلمانی | ترجمه فارسی'
-              }
-              className="w-full px-3.5 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100 leading-relaxed"
-              required
-            />
+
+            {addMode === 'ai-unused' && (
+              <input
+                type="text"
+                value={aiTopic}
+                onChange={(e) => setAiTopic(e.target.value)}
+                placeholder="موضوع یا فضای دلخواه (مثلاً: خرید در سوپرمارکت یا برنامه‌ریزی سفر — اختیاری)"
+                className="w-full px-3.5 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100"
+              />
+            )}
+
+            {(addMode === 'manual' || addMode === 'ai-complete') && (
+              <textarea
+                rows={4}
+                value={customBody}
+                onChange={(e) => setCustomBody(e.target.value)}
+                placeholder={
+                  addMode === 'ai-complete'
+                    ? 'متن خام خودتان را به فارسی یا آلمانی بنویسید تا هوش مصنوعی آن را با ترجمه، نقش کلمات و گرامر کامل کند...'
+                    : showAdd === 'dialogue' || showAdd === 'chat'
+                    ? 'هر خط یک پیام: نام گوینده: متن آلمانی | ترجمه فارسی'
+                    : 'هر خط یک جمله: جمله‌ی آلمانی | ترجمه فارسی'
+                }
+                className="w-full px-3.5 py-2.5 rounded-xl text-[13px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-slate-100 leading-relaxed"
+                required
+              />
+            )}
+
+            {aiError && (
+              <p className="text-[12.5px] font-semibold text-rose-500">{aiError}</p>
+            )}
+
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowAdd(null)}
-                className="px-3 py-1.5 rounded-xl text-[13px] text-slate-600 dark:text-slate-300"
+                className="px-3 py-1.5 rounded-xl text-[13px] text-slate-600 dark:text-slate-300 cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-xl text-[13px] font-bold bg-indigo-600 text-white"
+                disabled={aiLoading}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[13px] font-bold bg-indigo-600 text-white disabled:opacity-50 cursor-pointer"
               >
-                ذخیره و باز کردن
+                {aiLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+                {addMode === 'manual'
+                  ? 'ذخیره و باز کردن'
+                  : addMode === 'ai-complete'
+                  ? 'تکمیل هوشمند و ذخیره'
+                  : 'تولید با لغات باقیمانده'}
               </button>
             </div>
           </form>
         )}
 
-        <div className="flex flex-wrap gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-1 w-fit">
-          {(
-            [
-              { id: 'all', label: `همه (${entries.length})` },
-              { id: 'story', label: `داستان (${lesson.stories?.length || 0})` },
-              { id: 'dialogue', label: `دیالوگ (${lesson.dialogues?.length || 0})` },
-              { id: 'chat', label: `چت (${lesson.chats?.length || 0})` },
-              { id: 'letter', label: `نامه (${lesson.letters?.length || 0})` },
-            ] as const
-          ).map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors whitespace-nowrap tabular-nums cursor-pointer ${
-                tab === t.id
-                  ? 'bg-white dark:bg-indigo-500/25 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-              }`}
+        {/* Section Tabs + Custom Sections */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0d1224] p-1">
+            {(
+              [
+                { id: 'all', label: `همه (${entries.length})` },
+                { id: 'story', label: `داستان (${lesson.stories?.length || 0})` },
+                { id: 'dialogue', label: `دیالوگ (${lesson.dialogues?.length || 0})` },
+                { id: 'chat', label: `چت (${lesson.chats?.length || 0})` },
+                { id: 'letter', label: `نامه (${lesson.letters?.length || 0})` },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors whitespace-nowrap tabular-nums cursor-pointer ${
+                  tab === t.id
+                    ? 'bg-white dark:bg-indigo-500/25 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+
+            {customSections.map((sec) => {
+              const secTabId = `custom:${sec.id}`;
+              return (
+                <div key={sec.id} className="inline-flex items-center">
+                  <button
+                    type="button"
+                    onClick={() => setTab(secTabId)}
+                    className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      tab === secTabId
+                        ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    {sec.name} ({sec.entryKeys.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      persistCustomSections(customSections.filter((x) => x.id !== sec.id));
+                      if (tab === secTabId) setTab('all');
+                    }}
+                    className="p-1 text-slate-400 hover:text-rose-500 cursor-pointer"
+                    title="حذف بخش دلخواه"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {showNewSection ? (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const name = newSectionName.trim();
+                if (!name) return;
+                const next: CustomReadingSection = { id: uid(), name, entryKeys: [] };
+                persistCustomSections([...customSections, next]);
+                setTab(`custom:${next.id}`);
+                setNewSectionName('');
+                setShowNewSection(false);
+              }}
+              className="inline-flex items-center gap-1.5"
             >
-              {t.label}
+              <input
+                type="text"
+                value={newSectionName}
+                onChange={(e) => setNewSectionName(e.target.value)}
+                placeholder="نام بخش دلخواه..."
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1224] text-[12px]"
+                autoFocus
+              />
+              <button type="submit" className="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[12px] font-bold cursor-pointer">
+                ساخت
+              </button>
+              <button type="button" onClick={() => setShowNewSection(false)} className="text-slate-400 cursor-pointer">
+                <X className="w-4 h-4" />
+              </button>
+            </form>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowNewSection(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-[12px] font-semibold text-slate-600 dark:text-slate-300 hover:border-indigo-400 cursor-pointer"
+            >
+              <FolderPlus className="w-3.5 h-3.5" />
+              بخش دلخواه
             </button>
-          ))}
+          )}
         </div>
       </div>
 

@@ -37,18 +37,27 @@ import {
 import type {
   ActiveRoute,
   AppState,
+  AudioCollection,
   BookAccessTier,
   BookData,
   ChatItem,
+  DialogueItem,
+  ExerciseItem,
+  FolderScopeSection,
   GlobalMediaItem,
   GrammarItem,
   LessonData,
+  LetterItem,
   MediaPlaylistItem,
   QuizHistoryEntry,
   SavedBookmarkItem,
   SentenceObj,
+  SrsRating,
+  SrsSource,
   StoryItem,
   UserSettings,
+  VerbItem,
+  VideoCollection,
   WordItem,
 } from '@/types';
 import {
@@ -71,6 +80,9 @@ import {
   loadPersonalBooksCloud,
   loadUserCloudBundle,
   publishBookToCatalog,
+  saveDuolingoBookOrderCloud,
+  saveDuolingoProgressBatchCloud,
+  saveDuolingoStageCloud,
   savePersonalBookCloud,
   saveUserCloudState,
   saveUserFolderCloud,
@@ -80,8 +92,11 @@ import {
   type CatalogBookMeta,
 } from '@/lib/cloudCatalog';
 import { useFirebaseAuth } from './FirebaseProvider';
-import { OverviewView } from './OverviewView';
-import { LibraryView } from './LibraryView';
+import { HomeView } from './HomeView';
+import { UserDashboardView } from './UserDashboardView';
+import { LibraryShelfView } from './LibraryShelfView';
+import { BookWorkspaceView } from './BookWorkspaceView';
+import { DictionaryView } from './DictionaryView';
 import { WordsView } from './WordsView';
 import { VerbsView } from './VerbsView';
 import { GrammarView } from './GrammarView';
@@ -101,6 +116,53 @@ import { SubscriptionModal } from './SubscriptionModal';
 import { AiTutorView } from './AiTutorView';
 import { CompleteLessonModal } from './CompleteLessonModal';
 import { PWAInstallButton } from './PWAInstallButton';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
+import { LessonMediaView } from './LessonMediaView';
+
+const PRIMARY_NAV_ITEMS: Array<{
+  id: ActiveRoute;
+  label: string;
+  shortLabel: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'home', label: 'خانه', shortLabel: 'خانه', icon: LayoutGrid },
+  { id: 'overview', label: 'داشبورد من', shortLabel: 'داشبورد', icon: Trophy },
+  { id: 'library', label: 'کتابخانه', shortLabel: 'کتابخانه', icon: Library },
+  { id: 'dictionary', label: 'دیکشنری', shortLabel: 'دیکشنری', icon: Search },
+  { id: 'media', label: 'رسانه', shortLabel: 'رسانه', icon: Film },
+];
+
+const BOOK_TAB_ITEMS: Array<{
+  id: ActiveRoute;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
+  { id: 'book', label: 'نمای کتاب', icon: BookOpen },
+  { id: 'words', label: 'لغات', icon: Languages },
+  { id: 'flashcards', label: 'فلش‌کارت', icon: Layers },
+  { id: 'practice', label: 'تمرین', icon: Zap },
+  { id: 'reading', label: 'متون', icon: BookOpen },
+  { id: 'grammar', label: 'گرامر', icon: GraduationCap },
+  { id: 'verbs', label: 'افعال', icon: Sparkles },
+  { id: 'quiz', label: 'آزمون', icon: ClipboardCheck },
+  { id: 'lesson-media', label: 'رسانه', icon: Film },
+  { id: 'saved', label: 'پوشه‌ها', icon: Bookmark },
+  { id: 'ai', label: 'معلم AI', icon: Bot },
+];
+
+const BOOK_CONTEXT_ROUTES = new Set<ActiveRoute>([
+  'book',
+  'words',
+  'flashcards',
+  'practice',
+  'reading',
+  'grammar',
+  'verbs',
+  'quiz',
+  'lesson-media',
+  'saved',
+  'ai',
+]);
 
 const BASE_NAV_ITEMS: Array<{
   id: ActiveRoute;
@@ -108,8 +170,8 @@ const BASE_NAV_ITEMS: Array<{
   shortLabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }> = [
-  { id: 'overview', label: 'داشبورد', shortLabel: 'خانه', icon: LayoutGrid },
-  { id: 'library', label: 'کتابخانه و درس‌ها', shortLabel: 'کتابخانه', icon: Library },
+  ...PRIMARY_NAV_ITEMS,
+  { id: 'book', label: 'محیط کتاب', shortLabel: 'کتاب', icon: BookOpen },
   { id: 'words', label: 'لغات درس', shortLabel: 'لغات', icon: Languages },
   { id: 'flashcards', label: 'فلش‌کارت SRS', shortLabel: 'کارت', icon: Layers },
   { id: 'practice', label: 'آزمایشگاه تمرین', shortLabel: 'تمرین', icon: Zap },
@@ -117,7 +179,7 @@ const BASE_NAV_ITEMS: Array<{
   { id: 'grammar', label: 'گرامر', shortLabel: 'گرامر', icon: GraduationCap },
   { id: 'verbs', label: 'افعال و صرف', shortLabel: 'افعال', icon: Sparkles },
   { id: 'quiz', label: 'آزمون و تمرین', shortLabel: 'آزمون', icon: ClipboardCheck },
-  { id: 'media', label: 'فیلم، سریال و صوت', shortLabel: 'رسانه', icon: Film },
+  { id: 'lesson-media', label: 'رسانه درس', shortLabel: 'رسانه', icon: Film },
   { id: 'saved', label: 'پوشه‌های ذخیره', shortLabel: 'ذخیره', icon: Bookmark },
   { id: 'json', label: 'استودیوی JSON', shortLabel: 'JSON', icon: FileJson },
   { id: 'ai', label: 'معلم هوش مصنوعی', shortLabel: 'AI', icon: Bot },
@@ -177,10 +239,12 @@ export function JDDeutschWorkspace() {
   const [cloudMedia, setCloudMedia] = useState<GlobalMediaItem[]>([]);
   const [cloudSynced, setCloudSynced] = useState(false);
 
-  const [route, setRoute] = useState<ActiveRoute>('overview');
+  const [route, setRoute] = useState<ActiveRoute>('home');
   const [navHistory, setNavHistory] = useState<ActiveRoute[]>([]);
+  const [dictQueryHint, setDictQueryHint] = useState('');
   const [readingTabHint, setReadingTabHint] = useState<string | undefined>(undefined);
   const [flashModeHint, setFlashModeHint] = useState<string | undefined>(undefined);
+  const [practiceTabHint, setPracticeTabHint] = useState<string | undefined>(undefined);
   const [libraryTabHint, setLibraryTabHint] = useState<
     'all' | 'mine' | 'downloaded' | 'cloud' | undefined
   >(undefined);
@@ -387,6 +451,59 @@ export function JDDeutschWorkspace() {
             return { ...prev, books: [...newPrivate, ...prev.books] };
           });
         }
+        // Merge Duolingo stage progress (keeping best stars & accuracy) and upload any local-only stages
+        if (typeof window !== 'undefined') {
+          try {
+            const rawLocal = window.localStorage.getItem('jd_duolingo_progress_v1');
+            const localMap = rawLocal
+              ? (JSON.parse(rawLocal) as Record<
+                  string,
+                  { stars: number; bestAccuracy: number; completedAt: number }
+                >)
+              : {};
+            const cloudMap = bundle.duolingoProgress || {};
+            const merged: Record<
+              string,
+              { stars: number; bestAccuracy: number; completedAt: number }
+            > = { ...localMap };
+            const toUpload: Record<
+              string,
+              { stars: number; bestAccuracy: number; completedAt: number }
+            > = {};
+
+            for (const [sid, cv] of Object.entries(cloudMap)) {
+              const lv = merged[sid];
+              if (!lv) {
+                merged[sid] = cv;
+              } else {
+                merged[sid] = {
+                  stars: Math.max(lv.stars || 0, cv.stars || 0),
+                  bestAccuracy: Math.max(lv.bestAccuracy || 0, cv.bestAccuracy || 0),
+                  completedAt: Math.max(lv.completedAt || 0, cv.completedAt || 0),
+                };
+              }
+            }
+            for (const [sid, lv] of Object.entries(localMap)) {
+              const cv = cloudMap[sid];
+              if (!cv || (lv.stars || 0) > (cv.stars || 0) || (lv.bestAccuracy || 0) > (cv.bestAccuracy || 0)) {
+                toUpload[sid] = lv;
+              }
+            }
+            if (Object.keys(merged).length > 0) {
+              window.localStorage.setItem('jd_duolingo_progress_v1', JSON.stringify(merged));
+            }
+            if (user.emailVerified && Object.keys(toUpload).length > 0) {
+              void saveDuolingoProgressBatchCloud(toUpload).catch(() => {});
+            }
+            const cloudOrder = bundle.state?.duolingoBookOrder;
+            if (Array.isArray(cloudOrder) && cloudOrder.length > 0) {
+              window.localStorage.setItem('jd_duolingo_book_order_v1', JSON.stringify(cloudOrder));
+            }
+          } catch {
+            // ignore storage parse issues
+          }
+        }
+
         if (bundle.state) {
           setTotalXp((prev) => Math.max(prev, bundle.state?.totalXp || 0));
           setDailyStreak((prev) => Math.max(prev, bundle.state?.dailyStreak || 1));
@@ -424,6 +541,15 @@ export function JDDeutschWorkspace() {
                       correctCount: rec.correctCount,
                       wrongCount: rec.wrongCount,
                       streak: rec.streak,
+                      easeFactor: rec.easeFactor ?? w.srs?.easeFactor,
+                      intervalDays: rec.intervalDays ?? w.srs?.intervalDays,
+                      lapses: rec.lapses ?? w.srs?.lapses,
+                      repetitions: rec.repetitions ?? w.srs?.repetitions,
+                      lastRating: rec.lastRating ?? w.srs?.lastRating,
+                      lastReview: rec.lastReview ?? w.srs?.lastReview,
+                      lastSource: rec.lastSource ?? w.srs?.lastSource,
+                      practiceCount: rec.practiceCount ?? w.srs?.practiceCount,
+                      lastPracticeAt: rec.lastPracticeAt ?? w.srs?.lastPracticeAt,
                     },
                   };
                 }),
@@ -576,10 +702,11 @@ export function JDDeutschWorkspace() {
 
   const handleNavigate = (
     next: ActiveRoute,
-    options?: { readingTab?: string; flashMode?: string }
+    options?: { readingTab?: string; flashMode?: string; practiceTab?: string }
   ) => {
     if (options?.readingTab !== undefined) setReadingTabHint(options.readingTab);
     if (options?.flashMode !== undefined) setFlashModeHint(options.flashMode);
+    if (options?.practiceTab !== undefined) setPracticeTabHint(options.practiceTab);
     if (next !== route) {
       setNavHistory((prev) => [...prev.slice(-15), route]);
       setRoute(next);
@@ -648,7 +775,7 @@ export function JDDeutschWorkspace() {
     });
     showToast(`کتاب «${tagged.name}» دانلود و به کتابخانه شما اضافه شد.`);
     setNavHistory((prev) => [...prev.slice(-15), route]);
-    setRoute('overview');
+    setRoute('book');
   };
 
   const handleToggleMarkWord = (
@@ -675,20 +802,44 @@ export function JDDeutschWorkspace() {
   const handleRateWord = (
     wordId: string,
     lessonId: string,
-    rating: 'bad' | 'medium' | 'good'
+    rating: SrsRating,
+    bookIdOverride?: string,
+    options?: { source?: SrsSource; silentXp?: boolean; antiSpam?: boolean }
   ) => {
     const current = stateRef.current;
-    const bId = current.activeBookId || current.books[0]?.id || '';
+    const bId = bookIdOverride || current.activeBookId || current.books[0]?.id || '';
     const book = current.books.find((b) => b.id === bId);
     const lesson = book?.lessons.find((l) => l.id === lessonId);
     const target = lesson?.words.find((w) => w.id === wordId);
-    const updatedWord: WordItem | null = target ? applySrsRating(target, rating) : null;
+    const srsOpts = {
+      source: options?.source || 'flashcard',
+      antiSpam: options?.antiSpam,
+    };
+    const updatedWord: WordItem | null = target ? applySrsRating(target, rating, srsOpts) : null;
 
-    updateLesson(lessonId, (l) => ({
-      ...l,
-      words: l.words.map((w) => (w.id === wordId ? applySrsRating(w, rating) : w)),
+    setState((prev) => ({
+      ...prev,
+      books: prev.books.map((b) =>
+        b.id !== bId
+          ? b
+          : {
+              ...b,
+              lessons: b.lessons.map((l) =>
+                l.id !== lessonId
+                  ? l
+                  : {
+                      ...l,
+                      words: l.words.map((w) =>
+                        w.id === wordId ? applySrsRating(w, rating, srsOpts) : w
+                      ),
+                    }
+              ),
+            }
+      ),
     }));
-    awardXp(rating === 'good' ? 15 : rating === 'medium' ? 10 : 5, true);
+    if (!options?.silentXp) {
+      awardXp(rating === 'easy' ? 18 : rating === 'good' ? 15 : rating === 'medium' ? 10 : 5, true);
+    }
     if (updatedWord && user?.emailVerified && bId) {
       void saveWordSrsCloud(user.uid, bId, lessonId, updatedWord).catch(() => {});
     }
@@ -861,6 +1012,208 @@ export function JDDeutschWorkspace() {
     showToast('چت جدید ذخیره شد.');
   };
 
+  const handleAddDialogue = (dialogue: DialogueItem) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({ ...l, dialogues: [dialogue, ...(l.dialogues || [])] }));
+    showToast('دیالوگ جدید ذخیره شد.');
+  };
+
+  const handleAddLetter = (letter: LetterItem) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({ ...l, letters: [letter, ...(l.letters || [])] }));
+    showToast('نامه جدید ذخیره شد.');
+  };
+
+  const handleAddReadingEntry = (
+    kind: 'story' | 'dialogue' | 'chat' | 'letter',
+    entry: StoryItem | DialogueItem | ChatItem | LetterItem
+  ) => {
+    if (kind === 'story') handleAddStory(entry as StoryItem);
+    else if (kind === 'dialogue') handleAddDialogue(entry as DialogueItem);
+    else if (kind === 'chat') handleAddChat(entry as ChatItem);
+    else handleAddLetter(entry as LetterItem);
+  };
+
+  const handleAddGrammarItems = (items: GrammarItem[]) => {
+    if (!activeLesson || !items.length) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      grammar: [...(l.grammar || []), ...items],
+    }));
+    showToast(`${items.length} نکته گرامری به درس اضافه شد.`);
+  };
+
+  const handleDeleteGrammarItem = (id: string) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      grammar: (l.grammar || []).filter((g) => g.id !== id),
+    }));
+    showToast('نکته گرامری حذف شد.');
+  };
+
+  const handleApplyLessonCompletion = (generated: Record<string, unknown>, sections: string[]) => {
+    if (!activeLesson) return;
+    const wanted = new Set(sections);
+    const ts = Date.now();
+    updateLesson(activeLesson.id, (l) => {
+      const next = { ...l };
+      if (wanted.has('stories') && Array.isArray(generated.stories)) {
+        const added: StoryItem[] = (generated.stories as Array<{ title?: string; coverColor?: string; sentences?: SentenceObj[] }>).map((s, i) => ({
+          id: `ai-st-${ts}-${i}`,
+          title: s.title || 'داستان هوشمند',
+          type: 'story',
+          coverColor: s.coverColor || '#6366f1',
+          sentences: (s.sentences || []).map((ln, j) => ({ ...ln, id: `ai-sts-${ts}-${i}-${j}` })),
+        }));
+        next.stories = [...added, ...(l.stories || [])];
+      }
+      if (wanted.has('dialogues') && Array.isArray(generated.dialogues)) {
+        const added: DialogueItem[] = (generated.dialogues as Array<{ title?: string; coverColor?: string; lines?: SentenceObj[] }>).map((d, i) => ({
+          id: `ai-dg-${ts}-${i}`,
+          title: d.title || 'دیالوگ هوشمند',
+          type: 'dialogue',
+          coverColor: d.coverColor || '#0ea5e9',
+          lines: (d.lines || []).map((ln, j) => ({ ...ln, id: `ai-dgl-${ts}-${i}-${j}` })),
+        }));
+        next.dialogues = [...added, ...(l.dialogues || [])];
+      }
+      if (wanted.has('chats') && Array.isArray(generated.chats)) {
+        const added: ChatItem[] = (generated.chats as Array<{ title?: string; description?: string; coverColor?: string; lines?: SentenceObj[] }>).map((c, i) => ({
+          id: `ai-ch-${ts}-${i}`,
+          title: c.title || 'چت هوشمند',
+          type: 'chat',
+          description: c.description || '',
+          coverColor: c.coverColor || '#10b981',
+          lines: (c.lines || []).map((ln, j) => ({ ...ln, id: `ai-chl-${ts}-${i}-${j}` })),
+        }));
+        next.chats = [...added, ...(l.chats || [])];
+      }
+      if (wanted.has('letters') && Array.isArray(generated.letters)) {
+        const added: LetterItem[] = (generated.letters as Array<{ title?: string; type?: 'letter-formal' | 'letter-informal'; topic?: string; de?: string; fa?: string; sentences?: SentenceObj[] }>).map((lt, i) => ({
+          id: `ai-lt-${ts}-${i}`,
+          title: lt.title || 'نامه هوشمند',
+          type: lt.type === 'letter-formal' ? 'letter-formal' : 'letter-informal',
+          topic: lt.topic || '',
+          de: lt.de || '',
+          fa: lt.fa || '',
+          sentences: (lt.sentences || []).map((ln, j) => ({ ...ln, id: `ai-lts-${ts}-${i}-${j}` })),
+        }));
+        next.letters = [...added, ...(l.letters || [])];
+      }
+      if (wanted.has('grammar') && Array.isArray(generated.grammar)) {
+        const added: GrammarItem[] = (generated.grammar as Array<{ title?: string; priority?: number; explanation?: string; rules?: string[]; examples?: SentenceObj[]; commonMistakes?: string[] }>).map((g, i) => ({
+          id: `ai-gr-${ts}-${i}`,
+          title: g.title || 'نکته گرامری',
+          priority: typeof g.priority === 'number' ? g.priority : (l.grammar?.length || 0) + i + 1,
+          explanation: g.explanation || '',
+          rules: Array.isArray(g.rules) ? g.rules : [],
+          commonMistakes: Array.isArray(g.commonMistakes) ? g.commonMistakes : [],
+          examples: (g.examples || []).map((ex, j) => ({ ...ex, id: `ai-gre-${ts}-${i}-${j}` })),
+        }));
+        next.grammar = [...(l.grammar || []), ...added];
+      }
+      if (wanted.has('verbs') && Array.isArray(generated.verbs)) {
+        const added: VerbItem[] = (generated.verbs as Array<Partial<VerbItem>>).map((v, i) => ({
+          id: `ai-vb-${ts}-${i}`,
+          infinitive: v.infinitive || '',
+          fa: v.fa || '',
+          type: v.type || 'regular',
+          isSeparable: Boolean(v.isSeparable),
+          present: v.present || {},
+          past: v.past || {},
+          perfect: v.perfect || '',
+          note: v.note || '',
+          examples: (v.examples || []).map((ex, j) => ({ ...ex, id: `ai-vbe-${ts}-${i}-${j}` })),
+        }));
+        next.verbs = [...(l.verbs || []), ...added];
+      }
+      if (wanted.has('exercises') && Array.isArray(generated.exercises)) {
+        const added: ExerciseItem[] = (generated.exercises as Array<Partial<ExerciseItem>>).map((ex, i) => ({
+          id: `ai-ex-${ts}-${i}`,
+          type: ex.type || 'fill-in-the-blank',
+          question: ex.question || '',
+          answer: ex.answer || '',
+          options: ex.options,
+          explanation: ex.explanation || '',
+        }));
+        next.exercises = [...(l.exercises || []), ...added];
+      }
+      if (wanted.has('quiz') && Array.isArray(generated.quizQuestions)) {
+        const added: ExerciseItem[] = (generated.quizQuestions as Array<Partial<ExerciseItem>>).map((q, i) => ({
+          id: `ai-qz-${ts}-${i}`,
+          type: 'multiple-choice',
+          question: q.question || '',
+          options: q.options || [],
+          answer: q.answer || '',
+          explanation: q.explanation || '',
+        }));
+        next.quiz = {
+          id: l.quiz?.id || `quiz-${ts}`,
+          title: l.quiz?.title || `آزمون ${l.title}`,
+          passScore: l.quiz?.passScore ?? 70,
+          questions: [...(l.quiz?.questions || []), ...added],
+        };
+      }
+      return next;
+    });
+    showToast('بخش‌های درس با هوش مصنوعی تکمیل شدند.');
+  };
+
+  const handleAddLessonVideo = (item: VideoCollection) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      videos: [item, ...(l.videos || [])],
+    }));
+    showToast(`ویدیو/سریال «${item.title}» به این درس اضافه شد.`);
+  };
+
+  const handleUpdateLessonVideo = (id: string, patch: Partial<VideoCollection>) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      videos: (l.videos || []).map((v) => (v.id === id ? { ...v, ...patch } : v)),
+    }));
+  };
+
+  const handleDeleteLessonVideo = (id: string) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      videos: (l.videos || []).filter((v) => v.id !== id),
+    }));
+    showToast('از رسانه این درس حذف شد.');
+  };
+
+  const handleAddLessonAudio = (item: AudioCollection) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      audioCollections: [item, ...(l.audioCollections || [])],
+    }));
+    showToast(`فایل صوتی «${item.title}» به این درس اضافه شد.`);
+  };
+
+  const handleUpdateLessonAudio = (id: string, patch: Partial<AudioCollection>) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      audioCollections: (l.audioCollections || []).map((a) =>
+        a.id === id ? { ...a, ...patch } : a
+      ),
+    }));
+  };
+
+  const handleDeleteLessonAudio = (id: string) => {
+    if (!activeLesson) return;
+    updateLesson(activeLesson.id, (l) => ({
+      ...l,
+      audioCollections: (l.audioCollections || []).filter((a) => a.id !== id),
+    }));
+    showToast('از رسانه این درس حذف شد.');
+  };
+
   const handleOpenGrammar = (grammar: GrammarItem, lesson: LessonData) => {
     setState((prev) => ({ ...prev, activeLessonId: lesson.id }));
     setFocusedGrammarId(grammar.id);
@@ -934,8 +1287,20 @@ export function JDDeutschWorkspace() {
     showToast(`${toAdd.length} مورد به پوشه «${existingFolder.name}» اضافه شد.`);
   };
 
-  const handleCreateFolder = (name: string, color: string) => {
-    const newFolder = { id: uid(), name: name.trim() || 'پوشه جدید', color, items: [] };
+  const handleCreateFolder = (
+    name: string,
+    color: string,
+    scope?: { section?: FolderScopeSection; bookId?: string; lessonId?: string }
+  ) => {
+    const newFolder = {
+      id: uid(),
+      name: name.trim() || 'پوشه جدید',
+      color,
+      items: [],
+      ...(scope?.section ? { section: scope.section } : {}),
+      ...(scope?.bookId ? { bookId: scope.bookId } : {}),
+      ...(scope?.lessonId ? { lessonId: scope.lessonId } : {}),
+    };
     setState((prev) => ({ ...prev, folders: [...prev.folders, newFolder] }));
     if (user?.emailVerified) {
       void saveUserFolderCloud(user.uid, newFolder).catch(() => {});
@@ -943,6 +1308,17 @@ export function JDDeutschWorkspace() {
     showToast(`پوشه «${newFolder.name}» ساخته شد.`);
     return newFolder.id;
   };
+
+  const activeFolderSection: FolderScopeSection =
+    route === 'words'
+      ? 'words'
+      : route === 'reading'
+      ? 'reading'
+      : route === 'flashcards'
+      ? 'flashcards'
+      : route === 'dictionary'
+      ? 'dictionary'
+      : 'saved';
 
   const handleCreateAndSaveToFolder = (e: React.FormEvent) => {
     e.preventDefault();
@@ -954,6 +1330,9 @@ export function JDDeutschWorkspace() {
       name: trimmed,
       color: quickFolderColor,
       items: [{ ...pendingBookmark, key }],
+      section: activeFolderSection,
+      ...(activeFolderSection === 'words' && activeBook?.id ? { bookId: activeBook.id } : {}),
+      ...(activeFolderSection === 'words' && activeLesson?.id ? { lessonId: activeLesson.id } : {}),
     };
     setState((prev) => ({ ...prev, folders: [...prev.folders, newFolder] }));
     if (user?.emailVerified) {
@@ -976,6 +1355,104 @@ export function JDDeutschWorkspace() {
       void saveUserFolderCloud(user.uid, updatedFolder).catch(() => {});
     }
     showToast('نام و رنگ پوشه به‌روزرسانی شد.');
+  };
+
+  const handleDuplicateFolder = (folderId: string) => {
+    const src = stateRef.current.folders.find((f) => f.id === folderId);
+    if (!src) return undefined;
+    const clone = {
+      id: uid(),
+      name: `${src.name} (کپی)`,
+      color: src.color,
+      items: src.items.map((it) => ({ ...it })),
+    };
+    setState((prev) => ({ ...prev, folders: [...prev.folders, clone] }));
+    if (user?.emailVerified) {
+      void saveUserFolderCloud(user.uid, clone).catch(() => {});
+    }
+    showToast(`کپی پوشه «${src.name}» ساخته شد.`);
+    return clone.id;
+  };
+
+  const handleImportFolder = (raw: { name: string; color?: string; items: SavedBookmarkItem[] }) => {
+    const seen = new Set<string>();
+    const items: SavedBookmarkItem[] = [];
+    for (const it of raw.items) {
+      const key = it.key || `${it.type || 'word'}:${it.refId || it.de}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push({ ...it, key, type: it.type || 'word', bookId: it.bookId || '', lessonId: it.lessonId || '', fa: it.fa || '' });
+    }
+    const newFolder = {
+      id: uid(),
+      name: (raw.name || 'پوشه واردشده').trim(),
+      color: raw.color || '#6366f1',
+      items,
+    };
+    setState((prev) => ({ ...prev, folders: [...prev.folders, newFolder] }));
+    if (user?.emailVerified) {
+      void saveUserFolderCloud(user.uid, newFolder).catch(() => {});
+    }
+    showToast(`پوشه «${newFolder.name}» با ${items.length} مورد وارد شد.`);
+    return newFolder.id;
+  };
+
+  const handleRemoveFolderItemsBulk = (folderId: string, keys: string[]) => {
+    const existing = stateRef.current.folders.find((f) => f.id === folderId);
+    if (!existing || !keys.length) return;
+    const removeSet = new Set(keys);
+    const updated = {
+      ...existing,
+      items: existing.items.filter((it) => !removeSet.has(it.key)),
+    };
+    setState((prev) => ({
+      ...prev,
+      folders: prev.folders.map((f) => (f.id === folderId ? updated : f)),
+    }));
+    if (user?.emailVerified) {
+      void saveUserFolderCloud(user.uid, updated).catch(() => {});
+    }
+    showToast(`${keys.length} مورد از پوشه حذف شد.`);
+  };
+
+  const handleMoveFolderItems = (
+    sourceFolderId: string,
+    targetFolderId: string,
+    keys: string[],
+    copyOnly = false
+  ) => {
+    if (sourceFolderId === targetFolderId || !keys.length) return;
+    const src = stateRef.current.folders.find((f) => f.id === sourceFolderId);
+    const dst = stateRef.current.folders.find((f) => f.id === targetFolderId);
+    if (!src || !dst) return;
+    const keySet = new Set(keys);
+    const picked = src.items.filter((it) => keySet.has(it.key));
+    if (!picked.length) return;
+
+    const dstExisting = new Set(dst.items.map((it) => it.key));
+    const toInsert = picked.filter((it) => !dstExisting.has(it.key));
+    const updatedDst = { ...dst, items: [...toInsert, ...dst.items] };
+    const updatedSrc = copyOnly
+      ? src
+      : { ...src, items: src.items.filter((it) => !keySet.has(it.key)) };
+
+    setState((prev) => ({
+      ...prev,
+      folders: prev.folders.map((f) => {
+        if (f.id === targetFolderId) return updatedDst;
+        if (!copyOnly && f.id === sourceFolderId) return updatedSrc;
+        return f;
+      }),
+    }));
+    if (user?.emailVerified) {
+      void saveUserFolderCloud(user.uid, updatedDst).catch(() => {});
+      if (!copyOnly) void saveUserFolderCloud(user.uid, updatedSrc).catch(() => {});
+    }
+    showToast(
+      copyOnly
+        ? `${toInsert.length} مورد به «${dst.name}» کپی شد.`
+        : `${picked.length} مورد به «${dst.name}» منتقل شد.`
+    );
   };
 
   const handleDeleteFolder = (folderId: string, deleteWordsToo = false) => {
@@ -1147,7 +1624,7 @@ export function JDDeutschWorkspace() {
     name: string,
     level: string,
     description: string,
-    extra?: { category?: string; author?: string; coverColor?: string }
+    extra?: { category?: string; author?: string; coverColor?: string; coverImage?: string }
   ): string => {
     const newLesson: LessonData = {
       id: uid(),
@@ -1169,6 +1646,7 @@ export function JDDeutschWorkspace() {
       category: extra?.category || 'کتاب درسی',
       author: extra?.author || user?.displayName || undefined,
       coverColor: extra?.coverColor || '#4f46e5',
+      coverImage: extra?.coverImage || undefined,
       source: 'created',
       createdAt: now,
       updatedAt: now,
@@ -1196,6 +1674,65 @@ export function JDDeutschWorkspace() {
       ),
     }));
     showToast('اطلاعات کتاب به‌روزرسانی شد.');
+  };
+
+  const handleAddWordToBook = (
+    targetBookId: string,
+    targetLessonId: string,
+    partial: Omit<WordItem, 'id' | 'srs' | 'status'>
+  ) => {
+    const word: WordItem = {
+      ...partial,
+      id: uid(),
+      status: 'new',
+      srs: {
+        box: 1,
+        nextReview: Date.now(),
+        correctCount: 0,
+        wrongCount: 0,
+        streak: 0,
+      },
+    };
+    setState((prev) => ({
+      ...prev,
+      books: prev.books.map((b) =>
+        b.id !== targetBookId
+          ? b
+          : {
+              ...b,
+              updatedAt: Date.now(),
+              lessons: b.lessons.map((l) =>
+                l.id !== targetLessonId
+                  ? l
+                  : { ...l, words: [word, ...(l.words || [])] }
+              ),
+            }
+      ),
+    }));
+    const targetBook = stateRef.current.books.find((b) => b.id === targetBookId);
+    if (user?.emailVerified && targetBook?.source === 'created') {
+      setTimeout(() => {
+        const latest = stateRef.current.books.find((b) => b.id === targetBookId);
+        if (latest) void savePersonalBookCloud(user.uid, latest).catch(() => {});
+      }, 250);
+    }
+    showToast(`لغت «${word.de}» به درس اضافه شد.`);
+  };
+
+  const handleOpenBookWorkspace = (
+    bookId: string,
+    lessonId?: string,
+    subRoute: ActiveRoute = 'book'
+  ) => {
+    const target = stateRef.current.books.find((b) => b.id === bookId);
+    setState((prev) => ({
+      ...prev,
+      activeBookId: bookId,
+      activeLessonId: lessonId || target?.lessons[0]?.id || prev.activeLessonId,
+    }));
+    setNavHistory((prev) => [...prev.slice(-15), route]);
+    setRoute(subRoute);
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleRenameLesson = (bookId: string, lessonId: string, title: string) => {
@@ -1482,97 +2019,64 @@ export function JDDeutschWorkspace() {
     return results.slice(0, 24);
   }, [searchQuery, activeBook, mergedGlobalMedia]);
 
-  const mobileNavItems = [
-    navItems[0],
-    navItems[1],
-    navItems[3],
-    navItems.find((i) => i.id === 'media') || navItems[4],
-    navItems.find((i) => i.id === 'settings') || navItems[navItems.length - 1],
-  ];
+  const mobileNavItems = PRIMARY_NAV_ITEMS;
+  const inBookContext = BOOK_CONTEXT_ROUTES.has(route) && Boolean(activeBook);
 
-  const navBadges: Partial<Record<ActiveRoute, number>> = {
-    library: state.books.length + cloudBooks.length,
-    words: activeLesson?.words?.length || 0,
-    flashcards: dueCount,
-    reading:
-      (activeLesson?.stories?.length || 0) +
-      (activeLesson?.dialogues?.length || 0) +
-      (activeLesson?.chats?.length || 0) +
-      (activeLesson?.letters?.length || 0),
-    grammar: activeLesson?.grammar?.length || 0,
-    verbs: activeLesson?.verbs?.length || 0,
-    quiz: (activeLesson?.exercises?.length || 0) + (activeLesson?.quiz?.questions?.length || 0),
-    media: mergedGlobalMedia.length,
-    saved: state.folders.reduce((acc, f) => acc + f.items.length, 0),
-  };
+  const totalIndexedWordsCount = useMemo(() => {
+    const seen = new Set<string>();
+    for (const b of state.books) {
+      for (const l of b.lessons) {
+        for (const w of l.words || []) {
+          seen.add(String(w.de || '').trim().toLowerCase());
+        }
+      }
+    }
+    const cloudCount = cloudBooks.reduce((s, cb) => s + (cb.wordCount || 0), 0);
+    return Math.max(seen.size, cloudCount + seen.size);
+  }, [state.books, cloudBooks]);
 
   return (
-    <div className="min-h-screen bg-[#f4f5fa] dark:bg-[#0c1021] text-slate-900 dark:text-slate-100 flex flex-col">
-      {/* Clean Top Bar */}
-      <header className="sticky top-0 z-40 h-14 sm:h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#10162b]/90 backdrop-blur-md">
-        <div className="h-full max-w-[1460px] mx-auto px-2.5 sm:px-4 flex items-center justify-between gap-2 sm:gap-4">
-          {/* Brand wordmark + Lesson picker */}
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => handleNavigate('overview')}
-              className="flex items-center gap-2.5 shrink-0 whitespace-nowrap cursor-pointer"
-            >
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-de font-extrabold text-[13.5px] flex items-center justify-center shadow-md shadow-indigo-900/30">
-                JD
-              </span>
-              <span className="hidden sm:inline font-de font-extrabold text-[16px] text-slate-900 dark:text-white tracking-tight">
-                JD Deutsch
-              </span>
-            </button>
+    <div className="min-h-screen bg-[#f8f9fc] dark:bg-[#0b0f1c] text-slate-900 dark:text-slate-100 flex flex-col">
+      {/* Clean 3-Zone Top Bar */}
+      <header className="sticky top-0 z-40 h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b0f1c]/90 backdrop-blur-md">
+        <div className="h-full max-w-[1260px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-8">
+          {/* Zone 1: Brand Wordmark (single text element) */}
+          <button
+            type="button"
+            onClick={() => handleNavigate('home')}
+            className="font-de font-extrabold text-[19px] text-slate-900 dark:text-white tracking-tight whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            JD Deutsch
+          </button>
 
-            <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
+          {/* Zone 2: 5 clean single-line navigation links */}
+          <nav className="hidden md:flex items-center gap-7 text-[14px] font-medium">
+            {PRIMARY_NAV_ITEMS.map((item) => {
+              const active =
+                route === item.id || (item.id === 'library' && inBookContext);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavigate(item.id)}
+                  className={`relative py-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    active
+                      ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute -bottom-[19px] inset-x-0 h-[2px] bg-indigo-600 dark:bg-indigo-400 rounded-full" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
 
-            <button
-              type="button"
-              onClick={() => setLibraryOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161e36] text-slate-800 dark:text-slate-100 hover:border-indigo-400/50 min-w-0 max-w-[180px] sm:max-w-[260px] whitespace-nowrap cursor-pointer transition-colors"
-              title="تغییر کتاب یا درس"
-            >
-              <span className="font-de truncate">
-                {activeLesson ? activeLesson.title : booting ? 'بارگذاری...' : 'انتخاب درس'}
-              </span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            </button>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() =>
-                setAnalyzerTarget({
-                  sentence: { id: `custom-${Date.now()}`, de: '', fa: '' },
-                  sourceLabel: 'تحلیل جمله دلخواه',
-                })
-              }
-              className="hidden sm:inline-flex items-center gap-1.5 h-9.5 px-3 rounded-xl text-[12.5px] font-semibold border border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 whitespace-nowrap cursor-pointer transition-colors"
-              title="تحلیل هوشمند جمله آلمانی"
-            >
-              <SearchCheck className="w-4 h-4" />
-              <span className="hidden lg:inline">تحلیل جمله</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="inline-flex items-center gap-2 h-9.5 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161e36] text-slate-600 dark:text-slate-300 hover:border-indigo-400/40 whitespace-nowrap cursor-pointer transition-colors"
-              aria-label="جستجوی سریع"
-            >
-              <Search className="w-4 h-4" />
-              <span className="hidden md:inline">جستجو</span>
-              <kbd className="hidden md:inline font-mono-num text-[10px] px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-500">
-                ⌘K
-              </kbd>
-            </button>
-
+          {/* Zone 3: Primary Action (plus quiet theme & PWA install) */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <PWAInstallButton />
-
             <button
               type="button"
               onClick={() =>
@@ -1581,270 +2085,240 @@ export function JDDeutschWorkspace() {
                   theme: prev.theme === 'dark' ? 'light' : 'dark',
                 }))
               }
-              className="w-9.5 h-9.5 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161e36] text-slate-600 dark:text-slate-300 hover:text-amber-400 shrink-0 cursor-pointer transition-colors"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 shrink-0 cursor-pointer transition-colors"
               aria-label="تغییر تم"
             >
               {state.theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-
-            {/* Auth Button */}
-            {user ? (
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-2 h-9.5 px-3 rounded-xl text-[12.5px] font-semibold border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#161e36] text-slate-800 dark:text-slate-100 hover:border-indigo-400/50 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">
-                  {(user.displayName || user.email || 'U').slice(0, 1).toUpperCase()}
-                </span>
-                <span className="hidden sm:inline max-w-[110px] truncate">
-                  {user.displayName || 'حساب کاربری'}
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setAuthModalOpen(true)}
-                className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-              >
-                <LogIn className="w-4 h-4" />
-                <span>ورود</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setAuthModalOpen(true)}
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            >
+              {user ? (
+                <span>{(user.displayName || user.email || 'حساب').slice(0, 12)}</span>
+              ) : (
+                <>
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>ورود</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Main Layout */}
-      <div className="flex-1 max-w-[1460px] w-full mx-auto flex">
-        {/* Desktop RTL Sidebar */}
-        <aside className="hidden lg:flex flex-col w-64 shrink-0 border-l border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-[#10162b]/75 backdrop-blur-sm p-3.5 sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto gap-3">
-          {/* Compact XP & Streak card */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-[#131a30] px-3.5 py-3 flex items-center justify-between text-[12px]">
-            <span className="inline-flex items-center gap-1.5 font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-              <Flame className="w-4 h-4" />
-              {dailyStreak} روز
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-bold text-indigo-600 dark:text-indigo-400 font-mono-num">
-              <Trophy className="w-4 h-4" />
-              {totalXp} XP
-            </span>
-          </div>
-
-          <nav className="space-y-0.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = route === item.id;
-              const badge = navBadges[item.id];
-              return (
+      {/* Focused Book Workspace Sub-Header Bar (shown ONLY inside a book) */}
+      {inBookContext && activeBook && (
+        <div className="border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#101627]">
+          <div className="max-w-[1260px] mx-auto px-4 sm:px-6 pt-3 pb-0 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <button
-                  key={item.id}
                   type="button"
-                  onClick={() => handleNavigate(item.id)}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[13.5px] transition-colors whitespace-nowrap cursor-pointer ${
-                    active
-                      ? 'bg-indigo-600 text-white font-bold shadow-sm'
-                      : 'text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
-                  }`}
+                  onClick={() => handleNavigate('library')}
+                  className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{item.label}</span>
-                  </span>
-                  {typeof badge === 'number' && badge > 0 && (
-                    <span
-                      className={`font-mono-num text-[11px] px-1.5 py-0.5 rounded-md ${
-                        active
-                          ? 'bg-white/20 text-white'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
-                      {badge}
-                    </span>
-                  )}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  کتابخانه
                 </button>
-              );
-            })}
-          </nav>
-
-          {/* Cloud sync footer hint */}
-          <div className="mt-auto pt-2 border-t border-slate-200/70 dark:border-slate-800/80 space-y-2">
-            {activeBook && activeLesson && (
-              <button
-                type="button"
-                onClick={() => setLibraryOpen(true)}
-                className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#131a30] hover:border-indigo-400/40 p-3 text-right transition-colors cursor-pointer space-y-0.5"
-              >
-                <p className="font-de text-[13px] font-bold text-slate-900 dark:text-white truncate">
+                <span className="text-slate-300 dark:text-slate-700">/</span>
+                <button
+                  type="button"
+                  onClick={() => setRoute('book')}
+                  className="font-de text-[15px] font-bold text-slate-900 dark:text-white truncate cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400"
+                >
                   {activeBook.name}
-                </p>
-                <p className="text-[11.5px] text-slate-500 dark:text-slate-400 tabular-nums">
-                  سطح {activeBook.level} · {activeBook.lessons.length} درس
-                </p>
-              </button>
-            )}
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 px-1">
-              <Cloud className="w-3.5 h-3.5 shrink-0" />
-              {user ? (cloudSynced ? 'همگام‌سازی ابری فعال' : 'در حال اتصال به ابر...') : 'حالت مهمان (ذخیره محلی)'}
-            </p>
-          </div>
-        </aside>
-
-        {/* Active View Content */}
-        <main className="flex-1 min-w-0 px-2 py-2.5 sm:p-5 lg:p-6 pb-20 lg:pb-10">
-          {/* Clear Back Navigation Bar whenever user leaves dashboard */}
-          {route !== 'overview' && (() => {
-            const prevRoute = navHistory.length > 0 ? navHistory[navHistory.length - 1] : 'overview';
-            const prevLabel =
-              navItems.find((i) => i.id === prevRoute)?.label || 'داشبورد';
-            const currentLabel =
-              navItems.find((i) => i.id === route)?.label || '';
-            return (
-              <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#131a30]/90">
-                <button
-                  type="button"
-                  onClick={handleGoBack}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] sm:text-[12.5px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                  بازگشت به «{prevLabel}»
                 </button>
-                <span className="text-[11.5px] sm:text-[12px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                  {currentLabel}
-                </span>
+                <select
+                  value={activeLesson?.id || ''}
+                  onChange={(e) =>
+                    setState((prev) => ({ ...prev, activeLessonId: e.target.value }))
+                  }
+                  className="h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0b1020] text-[12.5px] font-medium text-slate-800 dark:text-slate-100 max-w-[200px] cursor-pointer"
+                  aria-label="انتخاب درس"
+                >
+                  {activeBook.lessons.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.title}
+                    </option>
+                  ))}
+                </select>
               </div>
-            );
-          })()}
 
-          {/* Mobile horizontal secondary tabs */}
-          <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-2 mb-2">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = route === item.id;
-              return (
+              <div className="flex items-center gap-2 shrink-0">
                 <button
-                  key={item.id}
                   type="button"
-                  onClick={() => handleNavigate(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11.5px] font-semibold border whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'border-indigo-500 bg-indigo-600 text-white'
-                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] text-slate-600 dark:text-slate-300'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  {item.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-
-          {booting && state.books.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-12 text-center text-[14.5px] text-slate-500">
-              در حال بارگذاری داده‌های آموزشی...
-            </div>
-          ) : (
-            <>
-              {route === 'overview' && (
-                <OverviewView
-                  state={state}
-                  book={activeBook}
-                  lesson={activeLesson}
-                  user={user}
-                  isAdmin={isAdmin}
-                  totalXp={totalXp}
-                  dailyStreak={dailyStreak}
-                  reviewedToday={reviewedToday}
-                  cloudBooksCount={cloudBooks.length}
-                  onNavigate={handleNavigate}
-                  onOpenLibrary={() => setLibraryOpen(true)}
-                  onOpenAuth={() => setAuthModalOpen(true)}
-                  onOpenBookInLibrary={(bId) => {
-                    setLibraryTabHint('all');
-                    setLibraryBookIdHint(bId);
-                    handleNavigate('library');
-                  }}
-                  onCreateBookQuick={() => {
-                    if (!isAdmin && !hasActiveSubscription) {
-                      setSubModal({
-                        mode: 'subscription',
-                        reason: 'ساخت کتاب شخصی جدید مخصوص مشترکین ویژه JD Deutsch است.',
-                      });
-                      return;
-                    }
-                    setLibraryTabHint('mine');
-                    setLibraryBookIdHint(null);
-                    setLibraryAddBookHint(true);
-                    handleNavigate('library');
-                  }}
-                  onOpenFolders={() => handleNavigate('saved')}
-                  onOpenCloudLibrary={() => {
-                    setLibraryTabHint('cloud');
-                    setLibraryBookIdHint(null);
-                    handleNavigate('library');
-                  }}
-                  onOpenCustomAnalyzer={() =>
+                  onClick={() =>
                     setAnalyzerTarget({
                       sentence: { id: `custom-${Date.now()}`, de: '', fa: '' },
                       sourceLabel: 'تحلیل جمله دلخواه',
                     })
                   }
-                  onAnalyze={(sentence, sourceLabel) =>
-                    setAnalyzerTarget({ sentence, sourceLabel })
-                  }
-                />
-              )}
+                  className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3 rounded-lg text-[12px] font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 whitespace-nowrap cursor-pointer"
+                >
+                  <SearchCheck className="w-3.5 h-3.5" />
+                  تحلیل جمله
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-[12px] text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                  aria-label="جستجو در کتاب"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">جستجو</span>
+                </button>
+              </div>
+            </div>
 
-              {route === 'library' && (
-                <LibraryView
-                  books={state.books}
-                  folders={state.folders}
-                  cloudBooks={cloudBooks}
-                  cloudHasMore={cloudHasMore}
-                  cloudLoading={cloudLoading}
-                  activeBookId={activeBook?.id || null}
-                  activeLessonId={activeLesson?.id || null}
-                  isAdmin={isAdmin}
-                  hasActiveSubscription={hasActiveSubscription}
-                  userUid={user?.uid || null}
-                  userDisplayName={user?.displayName || user?.email?.split('@')[0] || 'کاربر'}
-                  initialTab={libraryTabHint}
-                  initialBookId={libraryBookIdHint}
-                  initialShowAddBook={libraryAddBookHint}
-                  onClearInitialHints={() => {
-                    setLibraryTabHint(undefined);
-                    setLibraryBookIdHint(null);
-                    setLibraryAddBookHint(false);
-                  }}
-                  onSelectLesson={(bId, lId, routeHint) => {
-                    setState((prev) => ({ ...prev, activeBookId: bId, activeLessonId: lId }));
-                    setNavHistory((prev) => [...prev.slice(-15), route]);
-                    setRoute(routeHint || 'overview');
-                  }}
-                  onAddBook={handleAddBook}
-                  onUpdateBook={handleUpdateBook}
-                  onDeleteBook={handleDeleteBook}
-                  onAddLesson={handleAddLesson}
-                  onRenameLesson={handleRenameLesson}
-                  onDeleteLesson={handleDeleteLesson}
-                  onOpenJsonStudio={() => handleNavigate('json')}
-                  onLoadMoreCloud={() => void handleLoadMoreCloud()}
-                  onOpenCloudBook={handleOpenCloudBook}
-                  onPublishBook={handlePublishBookToCloud}
-                  onRequireSubscription={(reason) =>
-                    setSubModal({ mode: 'subscription', reason })
-                  }
-                  onRequirePaidBook={(meta) =>
+            <nav className="flex items-center gap-1 overflow-x-auto pb-0 -mb-px">
+              {BOOK_TAB_ITEMS.map((t) => {
+                const Icon = t.icon;
+                const active = route === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => handleNavigate(t.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2.5 text-[13px] whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer ${
+                      active
+                        ? 'border-indigo-600 dark:border-indigo-400 text-indigo-600 dark:text-indigo-400 font-bold'
+                        : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    {t.label}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Spacious Centered Main Content */}
+      <main className="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 lg:pb-12">
+        {booting && state.books.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-12 text-center text-[14.5px] text-slate-500">
+            در حال بارگذاری داده‌های آموزشی...
+          </div>
+        ) : (
+          <>
+            {route === 'home' && (
+              <HomeView
+                books={state.books}
+                cloudBooks={cloudBooks}
+                totalWordsIndexed={totalIndexedWordsCount}
+                isSignedIn={Boolean(user)}
+                onNavigate={handleNavigate}
+                onSearchDictionary={(q) => {
+                  setDictQueryHint(q);
+                  handleNavigate('dictionary');
+                }}
+                onOpenBook={(bookId) => handleOpenBookWorkspace(bookId, undefined, 'book')}
+                onOpenCloudBook={handleOpenCloudBook}
+                onOpenAuth={() => setAuthModalOpen(true)}
+              />
+            )}
+
+            {route === 'overview' && (
+              <UserDashboardView
+                state={state}
+                cloudBooks={cloudBooks}
+                user={user}
+                isAdmin={isAdmin}
+                hasActiveSubscription={hasActiveSubscription}
+                subscriptionPlanName={subscriptionInfo?.planName}
+                subscriptionExpiresAt={subscriptionInfo?.expiresAt}
+                totalXp={totalXp}
+                dailyStreak={dailyStreak}
+                reviewedToday={reviewedToday}
+                onNavigate={handleNavigate}
+                onOpenBook={(bId, lId, sub) => handleOpenBookWorkspace(bId, lId, sub || 'book')}
+                onCreateBook={() => {
+                  if (!isAdmin && !hasActiveSubscription) {
                     setSubModal({
-                      mode: 'paid',
-                      paidBook: meta,
-                      reason: `کتاب «${meta.name}» یک کتاب فروشی است. درخواست خود را ثبت کنید تا هماهنگی خرید انجام شود.`,
-                    })
+                      mode: 'subscription',
+                      reason: 'ساخت کتاب شخصی جدید مخصوص مشترکین ویژه JD Deutsch است.',
+                    });
+                    return;
                   }
-                  onRequireSignIn={() => setAuthModalOpen(true)}
-                  onNotify={showToast}
-                />
-              )}
+                  setLibraryTabHint('mine');
+                  setLibraryBookIdHint(null);
+                  setLibraryAddBookHint(true);
+                  handleNavigate('library');
+                }}
+                onOpenSubscription={() =>
+                  setSubModal({
+                    mode: 'subscription',
+                    reason: 'مدیریت و ارتقای اشتراک ویژه JD Deutsch',
+                  })
+                }
+                onOpenAuth={() => setAuthModalOpen(true)}
+              />
+            )}
+
+            {route === 'library' && (
+              <LibraryShelfView
+                books={state.books}
+                cloudBooks={cloudBooks}
+                cloudHasMore={cloudHasMore}
+                cloudLoading={cloudLoading}
+                isAdmin={isAdmin}
+                hasActiveSubscription={hasActiveSubscription}
+                initialTab={libraryTabHint}
+                initialShowAddBook={libraryAddBookHint}
+                onClearInitialHints={() => {
+                  setLibraryTabHint(undefined);
+                  setLibraryBookIdHint(null);
+                  setLibraryAddBookHint(false);
+                }}
+                onOpenLocalBook={(bookId) => handleOpenBookWorkspace(bookId, undefined, 'book')}
+                onOpenCloudBook={handleOpenCloudBook}
+                onAddBook={handleAddBook}
+                onOpenJsonStudio={() => handleNavigate('json')}
+                onLoadMoreCloud={() => void handleLoadMoreCloud()}
+                onRequireSubscription={(reason) =>
+                  setSubModal({ mode: 'subscription', reason })
+                }
+              />
+            )}
+
+            {route === 'dictionary' && (
+              <DictionaryView
+                books={state.books}
+                initialQuery={dictQueryHint}
+                onAddWordToBook={handleAddWordToBook}
+                onBookmark={(item) => setPendingBookmark(item)}
+                onNotify={showToast}
+              />
+            )}
+
+            {route === 'book' && activeBook && (
+              <BookWorkspaceView
+                book={activeBook}
+                activeLessonId={activeLesson?.id || null}
+                cloudBooks={cloudBooks}
+                isAdmin={isAdmin}
+                userUid={user?.uid || null}
+                userDisplayName={user?.displayName || user?.email?.split('@')[0] || 'کاربر'}
+                canDeleteBook={state.books.length > 1}
+                onBack={() => handleNavigate('library')}
+                onEnterLesson={(lessonId, subRoute) => {
+                  setState((prev) => ({ ...prev, activeLessonId: lessonId }));
+                  handleNavigate(subRoute);
+                }}
+                onUpdateBook={handleUpdateBook}
+                onDeleteBook={handleDeleteBook}
+                onAddLesson={handleAddLesson}
+                onRenameLesson={handleRenameLesson}
+                onDeleteLesson={handleDeleteLesson}
+                onPublishBook={handlePublishBookToCloud}
+                onRequireSignIn={() => setAuthModalOpen(true)}
+                onNotify={showToast}
+              />
+            )}
 
               {route === 'words' && (
                 <WordsView
@@ -1883,7 +2357,25 @@ export function JDDeutschWorkspace() {
               )}
 
               {route === 'practice' && (
-                <PracticeView book={activeBook} lesson={activeLesson} />
+                <PracticeView
+                  book={activeBook}
+                  lesson={activeLesson}
+                  books={state.books}
+                  initialTab={practiceTabHint}
+                  onClearInitialTab={() => setPracticeTabHint(undefined)}
+                  onAwardXp={awardXp}
+                  onRateWord={handleRateWord}
+                  onSaveStageProgress={(stageId, entry) => {
+                    if (user?.emailVerified) {
+                      void saveDuolingoStageCloud(stageId, entry).catch(() => {});
+                    }
+                  }}
+                  onSaveBookOrder={(bookOrder) => {
+                    if (user?.emailVerified) {
+                      void saveDuolingoBookOrderCloud(bookOrder).catch(() => {});
+                    }
+                  }}
+                />
               )}
 
               {route === 'reading' && (
@@ -1900,6 +2392,9 @@ export function JDDeutschWorkspace() {
                   onToggleSentenceMark={handleToggleSentenceMark}
                   onAddStory={handleAddStory}
                   onAddChat={handleAddChat}
+                  onAddDialogue={handleAddDialogue}
+                  onAddLetter={handleAddLetter}
+                  aiStyle={state.settings?.aiStyle}
                 />
               )}
 
@@ -1916,6 +2411,9 @@ export function JDDeutschWorkspace() {
                   }
                   onOpenWord={(w, l) => setInspectedWord({ wordId: w.id, lessonId: l.id })}
                   onBookmark={(item) => setPendingBookmark(item)}
+                  onAddGrammar={handleAddGrammarItems}
+                  onDeleteGrammar={handleDeleteGrammarItem}
+                  aiStyle={state.settings?.aiStyle}
                 />
               )}
 
@@ -1937,6 +2435,22 @@ export function JDDeutschWorkspace() {
                   lesson={activeLesson}
                   quizHistory={state.quizHistory}
                   onRecordResult={handleRecordQuiz}
+                />
+              )}
+
+              {route === 'lesson-media' && (
+                <LessonMediaView
+                  book={activeBook}
+                  lesson={activeLesson}
+                  onAddVideo={handleAddLessonVideo}
+                  onUpdateVideo={handleUpdateLessonVideo}
+                  onDeleteVideo={handleDeleteLessonVideo}
+                  onAddAudio={handleAddLessonAudio}
+                  onUpdateAudio={handleUpdateLessonAudio}
+                  onDeleteAudio={handleDeleteLessonAudio}
+                  onAnalyze={(sentence, sourceLabel) =>
+                    setAnalyzerTarget({ sentence, sourceLabel })
+                  }
                 />
               )}
 
@@ -1967,7 +2481,11 @@ export function JDDeutschWorkspace() {
                   onCreateFolder={handleCreateFolder}
                   onUpdateFolder={handleUpdateFolder}
                   onDeleteFolder={handleDeleteFolder}
+                  onDuplicateFolder={handleDuplicateFolder}
+                  onImportFolder={handleImportFolder}
                   onRemoveItem={handleRemoveBookmark}
+                  onRemoveItemsBulk={handleRemoveFolderItemsBulk}
+                  onMoveItems={handleMoveFolderItems}
                   onAddItemsToFolder={handleAddItemsToFolder}
                   onPracticeFolder={(fid) =>
                     handleNavigate('flashcards', { flashMode: `folder:${fid}` })
@@ -1983,6 +2501,7 @@ export function JDDeutschWorkspace() {
                 <JsonStudioView
                   state={state}
                   activeBook={activeBook}
+                  isAdmin={isAdmin}
                   onImportBook={handleImportBook}
                   onResetDefault={handleResetDefault}
                   onToggleTheme={() =>
@@ -2000,6 +2519,9 @@ export function JDDeutschWorkspace() {
                   lesson={activeLesson}
                   settings={state.settings || DEFAULT_SETTINGS}
                   onOpenSettings={() => handleNavigate('settings')}
+                  onApplyLessonCompletion={handleApplyLessonCompletion}
+                  onAddGrammarItems={handleAddGrammarItems}
+                  onAddReadingEntry={handleAddReadingEntry}
                 />
               )}
 
@@ -2029,11 +2551,10 @@ export function JDDeutschWorkspace() {
               )}
             </>
           )}
-        </main>
-      </div>
+      </main>
 
       {/* Compact Mobile Bottom Nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 h-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#10162b]/95 backdrop-blur-md grid grid-cols-5">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-[#0b0f1c]/95 backdrop-blur-md grid grid-cols-5">
         {mobileNavItems.map((item) => {
           const Icon = item.icon;
           const active = route === item.id;
@@ -2303,7 +2824,17 @@ export function JDDeutschWorkspace() {
               {pendingBookmark.de}
             </p>
             <div className="space-y-1.5 max-h-52 overflow-y-auto">
-              {state.folders.map((f) => (
+              {state.folders
+                .filter((f) => {
+                  if (!f.section) return activeFolderSection === 'saved' || f.items.length === 0;
+                  if (f.section !== activeFolderSection) return false;
+                  if (activeFolderSection === 'words') {
+                    if (f.bookId && activeBook?.id && f.bookId !== activeBook.id) return false;
+                    if (f.lessonId && activeLesson?.id && f.lessonId !== activeLesson.id) return false;
+                  }
+                  return true;
+                })
+                .map((f) => (
                 <button
                   key={f.id}
                   type="button"
@@ -2329,37 +2860,27 @@ export function JDDeutschWorkspace() {
                 <FolderPlus className="w-3.5 h-3.5 text-indigo-500" />
                 ساخت پوشه جدید و ذخیره در آن
               </p>
-              <input
-                type="text"
-                value={quickFolderName}
-                onChange={(e) => setQuickFolderName(e.target.value)}
-                placeholder="نام پوشه جدید (مثل لغات سفر)"
-                className="w-full px-3 py-2 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
-              />
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  {QUICK_FOLDER_COLORS.map((c) => (
-                    <button
-                      key={c}
-                      type="button"
-                      onClick={() => setQuickFolderColor(c)}
-                      className={`w-5 h-5 rounded-full border-2 cursor-pointer transition-transform ${
-                        quickFolderColor === c
-                          ? 'border-slate-900 dark:border-white scale-110'
-                          : 'border-transparent'
-                      }`}
-                      style={{ backgroundColor: c }}
-                      aria-label="رنگ پوشه"
-                    />
-                  ))}
-                </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={quickFolderName}
+                  onChange={(e) => setQuickFolderName(e.target.value)}
+                  placeholder="نام پوشه جدید (مثل لغات سفر)"
+                  className="flex-1 min-w-0 h-9 px-3 rounded-xl text-[13px] border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0B0F17] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
+                />
+                <ColorSwatchPicker
+                  value={quickFolderColor}
+                  onChange={setQuickFolderColor}
+                  colors={QUICK_FOLDER_COLORS}
+                  label="رنگ پوشه"
+                />
                 <button
                   type="submit"
                   disabled={!quickFolderName.trim()}
-                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-45 cursor-pointer"
+                  className="inline-flex items-center gap-1 h-9 px-3.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 disabled:opacity-45 cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
-                  ساخت و ذخیره
+                  ذخیره
                 </button>
               </div>
             </form>

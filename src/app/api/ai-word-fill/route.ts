@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getGeminiClient } from '@/lib/gemini';
+import { searchDictionaryCandidates, upsertDictionaryWord } from '@/lib/dictionary-server.ts';
+import type { WordItem } from '@/types';
 
 export const runtime = 'nodejs';
 
@@ -106,6 +108,9 @@ export async function POST(req: Request) {
   try {
     const body = (await req.json().catch(() => null)) as {
       germanWord?: string;
+      persianWord?: string;
+      query?: string;
+      forceGenerate?: boolean;
       level?: string;
       lessonTitle?: string;
       lessonGrammar?: Array<{ id: string; title: string }>;
@@ -115,13 +120,31 @@ export async function POST(req: Request) {
       editInstruction?: string;
     } | null;
 
-    const germanWord = body?.germanWord?.trim() || '';
-    if (!germanWord) {
-      return NextResponse.json({ error: 'لطفاً ابتدا لغت آلمانی را وارد کنید.' }, { status: 400 });
+    const rawInput = (body?.query || body?.germanWord || body?.persianWord || '').trim();
+    if (!rawInput) {
+      return NextResponse.json(
+        { error: 'لطفاً یک لغت آلمانی یا فارسی را وارد کنید.' },
+        { status: 400 }
+      );
     }
 
+    const isPersianQuery = /[\u0600-\u06FF]/.test(rawInput);
     const level = body?.level || 'A1.2';
     const lessonTitle = body?.lessonTitle || 'Lektion 1';
+    const isEditMode = Boolean(body?.existingDraft && body?.editInstruction);
+
+    // Cost-saving cache: check shared dictionary FIRST (German OR Persian!) and return suggestions
+    if (!isEditMode && !body?.forceGenerate) {
+      const candidates = await searchDictionaryCandidates(rawInput, 6);
+      if (candidates.length > 0) {
+        return NextResponse.json({
+          suggestions: candidates,
+          source: 'dictionary',
+          query: rawInput,
+        });
+      }
+    }
+
     const exampleCount = body?.exampleCount === 4 ? 4 : 2;
     const contextCount = exampleCount === 4 ? 2 : 1;
     const extraCount = exampleCount === 4 ? 2 : 1;
@@ -131,6 +154,7 @@ export async function POST(req: Request) {
 
     const systemInstruction = `تو متخصص ساخت دیتای استاندارد JSON برای اپلیکیشن JD Deutsch هستی.
 قالب دقیق JSON ما مطابق فایل Menschen-A1.2.json است:
+- اگر کاربر لغت را به فارسی نوشت، دقیق‌ترین و رایج‌ترین معادل آلمانی در سطح ${level} را پیدا کن و تمام فیلدها را کامل پر کن.
 - فیلد de بدون آرتیکل نوشته شود (مثلاً Bahnhof نه der Bahnhof).
 - آرتیکل یا نوع کلمه در فیلد art قرار بگیرد (der / die / das برای اسم‌ها، verb برای فعل، adj/adv/prep/conj/pron/expr برای بقیه).
 - حالت جمع اسم‌ها کامل با die باشد (مثل die Bahnhöfe) و اگر جمع ندارد "–".
@@ -141,17 +165,22 @@ export async function POST(req: Request) {
 - در note نکته کاربردی برای زبان‌آموز ایرانی بنویس (سطح توضیح: ${body?.aiStyle || 'beginner'}).
 - lessonIntroduced را دقیقاً "${lessonTitle}" بگذار.`;
 
-    const prompt = body?.existingDraft && body?.editInstruction
-      ? `این پیش‌نویس فعلی JSON برای لغت "${germanWord}" است:
-${JSON.stringify(body.existingDraft)}
+    const prompt = isEditMode
+      ? `این پیش‌نویس فعلی JSON برای لغت "${rawInput}" است:
+${JSON.stringify(body!.existingDraft)}
 
 درخواست ویرایش کاربر:
-"${body.editInstruction}"
+"${body!.editInstruction}"
 
 لطفاً کل آبجکت JSON را مطابق درخواست کاربر دقیق و کامل اصلاح و برگردان.`
-      : `لطفاً اطلاعات کامل لغت آلمانی "${germanWord}" را در سطح ${level} برای درس "${lessonTitle}" مطابق دقیق قالب JSON پر کن.${
-          grammarList ? `\nگرامرهای موجود در این درس (در صورت مرتبط بودن id آن‌ها را در grammarPoints بیاور):\n${grammarList}` : ''
-        }`;
+      : isPersianQuery
+        ? `کاربر این عبارت فارسی را نوشته است: "${rawInput}".
+لطفاً رایج‌ترین و دقیق‌ترین معادل آلمانی آن را در سطح ${level} برای درس "${lessonTitle}" پیدا کن و تمام اطلاعات کامل لغت را مطابق دقیق قالب JSON پر کن.${
+            grammarList ? `\nگرامرهای موجود در این درس (در صورت مرتبط بودن id آن‌ها را در grammarPoints بیاور):\n${grammarList}` : ''
+          }`
+        : `لطفاً اطلاعات کامل لغت آلمانی "${rawInput}" را در سطح ${level} برای درس "${lessonTitle}" مطابق دقیق قالب JSON پر کن.${
+            grammarList ? `\nگرامرهای موجود در این درس (در صورت مرتبط بودن id آن‌ها را در grammarPoints بیاور):\n${grammarList}` : ''
+          }`;
 
     const ai = getGeminiClient();
     const interaction = await ai.interactions.create({
@@ -173,7 +202,17 @@ ${JSON.stringify(body.existingDraft)}
     }
 
     const draft = JSON.parse(raw) as Record<string, unknown>;
-    return NextResponse.json({ draft });
+
+    // Persist AI-generated word into shared dictionary so future learners pay 0 tokens
+    if (!isEditMode) {
+      void upsertDictionaryWord(draft as Partial<WordItem>, {
+        source: 'ai',
+        createdBy: 'ai-word-fill',
+        fallbackLevel: level,
+      });
+    }
+
+    return NextResponse.json({ draft, source: 'ai' });
   } catch (err) {
     console.error('ai-word-fill error:', err);
     const message = err instanceof Error ? err.message : 'خطا در پر کردن هوشمند لغت.';

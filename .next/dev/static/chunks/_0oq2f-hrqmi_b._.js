@@ -207,7 +207,9 @@ function FirebaseProvider({ children }) {
                 } else if (code === 'auth/web-storage-unsupported') {
                     setAuthError('مرورگر فعلی ذخیره کوکی/حافظه را مسدود کرده است. سایت را در Chrome یا Safari باز کنید.');
                 } else {
-                    setAuthError(code ? `ورود با گوگل انجام نشد (${code}). لطفاً دوباره تلاش کنید.` : 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.');
+                    const msg = err?.message || '';
+                    const detail = code || msg;
+                    setAuthError(detail ? `ورود با گوگل انجام نشد (${detail}). لطفاً دوباره تلاش کنید.` : 'ورود با گوگل انجام نشد. لطفاً دوباره تلاش کنید.');
                 }
                 return null;
             } finally{
@@ -242,7 +244,7 @@ function FirebaseProvider({ children }) {
         children: children
     }, void 0, false, {
         fileName: "[project]/src/components/FirebaseProvider.tsx",
-        lineNumber: 158,
+        lineNumber: 160,
         columnNumber: 5
     }, this);
 }
@@ -382,6 +384,12 @@ __turbopack_context__.s([
     ()=>publishMediaToCatalog,
     "resolveSubscriptionRequest",
     ()=>resolveSubscriptionRequest,
+    "saveDuolingoBookOrderCloud",
+    ()=>saveDuolingoBookOrderCloud,
+    "saveDuolingoProgressBatchCloud",
+    ()=>saveDuolingoProgressBatchCloud,
+    "saveDuolingoStageCloud",
+    ()=>saveDuolingoStageCloud,
     "savePersonalBookCloud",
     ()=>savePersonalBookCloud,
     "saveUserCloudState",
@@ -644,6 +652,34 @@ async function saveWordSrsCloud(_uid, bookId, lessonId, word) {
         })
     });
     await readJsonOrThrow(res, 'خطا در ذخیره پیشرفت لغت');
+}
+async function saveDuolingoStageCloud(stageId, entry) {
+    const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$firebase$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authFetch"])('/api/user/duolingo-progress', {
+        method: 'POST',
+        body: JSON.stringify({
+            stageId,
+            ...entry
+        })
+    });
+    await readJsonOrThrow(res, 'خطا در ذخیره پیشرفت تمرین');
+}
+async function saveDuolingoProgressBatchCloud(stages) {
+    const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$firebase$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authFetch"])('/api/user/duolingo-progress', {
+        method: 'POST',
+        body: JSON.stringify({
+            stages
+        })
+    });
+    await readJsonOrThrow(res, 'خطا در همگام‌سازی پیشرفت تمرین');
+}
+async function saveDuolingoBookOrderCloud(bookOrder) {
+    const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$firebase$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authFetch"])('/api/user/duolingo-progress', {
+        method: 'PUT',
+        body: JSON.stringify({
+            bookOrder
+        })
+    });
+    await readJsonOrThrow(res, 'خطا در ذخیره ترتیب کتاب‌ها');
 }
 async function savePersonalBookCloud(_uid, book) {
     const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$firebase$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["authFetch"])('/api/user/personal-books', {

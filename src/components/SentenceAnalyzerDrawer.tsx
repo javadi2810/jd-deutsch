@@ -176,31 +176,96 @@ export const SentenceAnalyzerDrawer: React.FC<SentenceAnalyzerDrawerProps> = ({
 
   const ownerLesson = resolvedLocal?.ownerLesson || lesson;
 
-  const bookGrammarContext = useMemo(() => {
-    if (!sentence || !book) return [];
-    const ids = Array.isArray(resolvedLocal?.analysis.grammarPoints)
-      ? resolvedLocal!.analysis.grammarPoints!
-      : Array.isArray(sentence.grammarPoints)
-      ? sentence.grammarPoints
-      : [];
-    const seen = new Set<string>();
-    const out: Array<{ id: string; title: string; explanation: string; rules: string[] }> = [];
-    for (const gp of ids) {
-      if (!gp || seen.has(gp)) continue;
+  const { baseHits, bookGrammarContext } = useMemo(() => {
+    if (!sentence || !book) {
+      return {
+        baseHits: [] as Array<{ refId: string; grammar: GrammarItem; lesson: LessonData }>,
+        bookGrammarContext: [] as Array<{ id: string; title: string; explanation: string; rules: string[] }>,
+      };
+    }
+    const rawIds: string[] = [];
+    const pushIds = (arr?: string[]) => {
+      if (!Array.isArray(arr)) return;
+      for (const id of arr) {
+        if (typeof id === 'string' && id.trim()) rawIds.push(id.trim());
+      }
+    };
+    pushIds(resolvedLocal?.analysis.grammarPoints);
+    pushIds(sentence.grammarPoints);
+
+    const seenRef = new Set<string>();
+    const seenGrammarId = new Set<string>();
+    const hits: Array<{ refId: string; grammar: GrammarItem; lesson: LessonData }> = [];
+
+    for (const gp of rawIds) {
+      if (seenRef.has(gp)) continue;
+      seenRef.add(gp);
       const hit = findGrammarHit(gp, book, ownerLesson || lesson);
-      if (hit && !seen.has(hit.grammar.id)) {
-        seen.add(gp);
-        seen.add(hit.grammar.id);
-        out.push({
-          id: hit.grammar.id,
-          title: hit.grammar.title,
-          explanation: hit.grammar.explanation || '',
-          rules: Array.isArray(hit.grammar.rules) ? hit.grammar.rules.slice(0, 4) : [],
-        });
+      if (hit && !seenGrammarId.has(hit.grammar.id)) {
+        seenGrammarId.add(hit.grammar.id);
+        hits.push({ refId: gp, grammar: hit.grammar, lesson: hit.lesson });
       }
     }
-    return out;
+
+    const ctx = hits.map((h) => ({
+      id: h.grammar.id,
+      title: h.grammar.title,
+      explanation: h.grammar.explanation || '',
+      rules: Array.isArray(h.grammar.rules) ? h.grammar.rules.slice(0, 4) : [],
+    }));
+
+    return {
+      baseHits: hits,
+      bookGrammarContext: ctx,
+    };
   }, [sentence, book, ownerLesson, lesson, resolvedLocal]);
+
+  const { matchedGrammarHits, unmatchedGrammarNotes } = useMemo(() => {
+    if (!sentence) {
+      return {
+        matchedGrammarHits: [] as Array<{ refId: string; grammar: GrammarItem; lesson: LessonData }>,
+        unmatchedGrammarNotes: [] as string[],
+      };
+    }
+    const rawIds: string[] = [];
+    const pushIds = (arr?: string[]) => {
+      if (!Array.isArray(arr)) return;
+      for (const id of arr) {
+        if (typeof id === 'string' && id.trim()) rawIds.push(id.trim());
+      }
+    };
+    pushIds(resolvedLocal?.analysis.grammarPoints);
+    pushIds(sentence.grammarPoints);
+    pushIds(aiAnalysis?.grammarPoints);
+
+    const seenRef = new Set<string>();
+    const seenGrammarId = new Set<string>();
+    const hits: Array<{ refId: string; grammar: GrammarItem; lesson: LessonData }> = baseHits.slice();
+    for (const h of baseHits) {
+      seenRef.add(h.refId);
+      seenGrammarId.add(h.grammar.id);
+    }
+    const unmatched: string[] = [];
+
+    for (const gp of rawIds) {
+      if (seenRef.has(gp)) continue;
+      seenRef.add(gp);
+      const hit = book ? findGrammarHit(gp, book, ownerLesson || lesson) : null;
+      if (hit) {
+        if (!seenGrammarId.has(hit.grammar.id)) {
+          seenGrammarId.add(hit.grammar.id);
+          hits.push({ refId: gp, grammar: hit.grammar, lesson: hit.lesson });
+        }
+      } else {
+        unmatched.push(gp);
+      }
+    }
+
+    return {
+      matchedGrammarHits: hits,
+      unmatchedGrammarNotes: unmatched,
+    };
+  }, [sentence, book, ownerLesson, lesson, resolvedLocal, aiAnalysis?.grammarPoints, baseHits]);
 
   const runAiAnalysis = useCallback(
     async (target: SentenceObj, forceRefresh = false) => {
@@ -330,10 +395,138 @@ export const SentenceAnalyzerDrawer: React.FC<SentenceAnalyzerDrawerProps> = ({
   const contractions = activeAnalysis.contractions || [];
   const walkthrough = activeAnalysis.stepByStepWalkthrough || [];
   const grammarDetails = activeAnalysis.grammarDetails || [];
-  const grammarPoints = activeAnalysis.grammarPoints || [];
   const commonMistakes = activeAnalysis.commonMistakes || [];
   const similarExamples = activeAnalysis.similarExamples || [];
   const usedTypes = Array.from(new Set(wbw.map((item) => inferWbwType(item))));
+
+  const renderInlineGrammarCard = (
+    hit: { refId: string; grammar: GrammarItem; lesson: LessonData },
+    compact = false
+  ) => {
+    const g = hit.grammar;
+    const rules = Array.isArray(g.rules) ? g.rules.filter(Boolean) : [];
+    const examples = Array.isArray(g.examples) ? g.examples.filter((ex) => ex?.de) : [];
+    const mistakes = Array.isArray(g.commonMistakes) ? g.commonMistakes.filter(Boolean) : [];
+
+    return (
+      <div
+        key={g.id}
+        className={`rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#0B0F17] ${
+          compact ? 'p-3.5' : 'p-4'
+        } space-y-3`}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 space-y-0.5">
+            <h4 className="text-[14px] font-extrabold text-slate-900 dark:text-slate-100 leading-snug">
+              {g.title}
+            </h4>
+            <p className="text-[11.5px] text-slate-500 dark:text-slate-400">
+              {hit.lesson.title}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onOpenGrammar(g, hit.lesson);
+              onClose();
+            }}
+            className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer pt-0.5"
+          >
+            صفحه کامل
+            <ArrowUpLeft className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {g.explanation && (
+          <p className="text-[13.5px] leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-line">
+            {g.explanation}
+          </p>
+        )}
+
+        {rules.length > 0 && (
+          <ul className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-[#232C3F]/70">
+            {rules.map((r, idx) => (
+              <li
+                key={idx}
+                className="text-[13px] leading-relaxed text-slate-700 dark:text-slate-200 flex items-start gap-2"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0 mt-2" />
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {examples.length > 0 && (
+          <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-[#232C3F]/70">
+            <p className="text-[11.5px] font-bold text-slate-500 dark:text-slate-400">
+              مثال‌های این قاعده
+            </p>
+            <div className="space-y-1.5">
+              {examples.map((ex, idx) => (
+                <div
+                  key={`${g.id}-ex-${idx}`}
+                  className="rounded-xl border border-slate-200/80 dark:border-[#232C3F] bg-slate-50/80 dark:bg-[#131926] px-3 py-2 flex items-start justify-between gap-2.5"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <p
+                      dir="ltr"
+                      className="font-de text-[13.5px] font-semibold text-slate-900 dark:text-slate-50 text-left"
+                    >
+                      {ex.de}
+                    </p>
+                    {ex.fa && (
+                      <p className="text-[12.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {ex.fa}
+                      </p>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-0.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => speakGerman(ex.de, ex.audio)}
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-500 cursor-pointer"
+                      title="پخش صوتی"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                    </button>
+                    {onAnalyzeSentence && normDe(ex.de) !== sentenceKey && (
+                      <button
+                        type="button"
+                        onClick={() => onAnalyzeSentence(ex, g.title)}
+                        className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline px-1.5 cursor-pointer"
+                      >
+                        تحلیل
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {mistakes.length > 0 && (
+          <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-[#232C3F]/70">
+            <p className="text-[11.5px] font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1">
+              <AlertTriangle className="w-3.5 h-3.5" />
+              نکات و اشتباهات رایج
+            </p>
+            <ul className="space-y-1">
+              {mistakes.map((m, idx) => (
+                <li
+                  key={idx}
+                  className="text-[12.5px] leading-relaxed text-amber-900 dark:text-amber-200/90 bg-amber-500/8 border border-amber-500/20 rounded-xl px-3 py-1.5"
+                >
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -546,39 +739,34 @@ export const SentenceAnalyzerDrawer: React.FC<SentenceAnalyzerDrawerProps> = ({
             </div>
           )}
 
-          {/* Immediately show full expanded book grammar cards when in instant JSON mode */}
-          {!aiAnalysis && bookGrammarContext.length > 0 && (
-            <section className="rounded-2xl border border-amber-500/25 bg-amber-500/6 dark:bg-amber-500/10 p-3.5 sm:p-4 space-y-2.5">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                <h3 className="text-[14px] font-extrabold text-slate-900 dark:text-slate-100">
-                  نکات گرامری مرتبط از درس کتاب (فوری از JSON)
-                </h3>
+          {/* Inline Book Grammar Notes right under the sentence when AI lessons haven't been loaded yet */}
+          {!aiLoading && grammarDetails.length === 0 && (matchedGrammarHits.length > 0 || unmatchedGrammarNotes.length > 0) && (
+            <section className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <h3 className="text-[14.5px] font-extrabold text-slate-900 dark:text-slate-100">
+                    نکات گرامری همین جمله
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void runAiAnalysis(sentence, false)}
+                  className="inline-flex items-center gap-1 text-[11.5px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  توضیح ساده‌تر با هوش مصنوعی
+                </button>
               </div>
-              <div className="space-y-2.5">
-                {bookGrammarContext.map((g) => (
+              <div className="space-y-3">
+                {matchedGrammarHits.map((hit) => renderInlineGrammarCard(hit))}
+                {unmatchedGrammarNotes.map((note, idx) => (
                   <div
-                    key={g.id}
-                    className="rounded-xl border border-amber-500/20 bg-white dark:bg-[#0B0F17] p-3 space-y-1.5"
+                    key={`${note}-${idx}`}
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-[#232C3F] bg-slate-50 dark:bg-[#0B0F17] px-3.5 py-2.5 text-[13px] text-slate-700 dark:text-slate-300"
                   >
-                    <p className="text-[13.5px] font-extrabold text-amber-800 dark:text-amber-300">
-                      {g.title}
-                    </p>
-                    {g.explanation && (
-                      <p className="text-[12.5px] text-slate-700 dark:text-slate-200 leading-relaxed">
-                        {g.explanation}
-                      </p>
-                    )}
-                    {g.rules.length > 0 && (
-                      <ul className="space-y-1 pt-1">
-                        {g.rules.map((r, idx) => (
-                          <li key={idx} className="text-[12px] text-slate-600 dark:text-slate-300 flex items-start gap-1.5">
-                            <span className="text-amber-500 font-bold">•</span>
-                            <span>{r}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{note}</span>
                   </div>
                 ))}
               </div>
@@ -1012,55 +1200,26 @@ export const SentenceAnalyzerDrawer: React.FC<SentenceAnalyzerDrawerProps> = ({
             </section>
           )}
 
-          {/* Book-linked Grammar Points (only as fallback if AI couldn't return detailed lessons) */}
-          {!aiLoading && grammarPoints.length > 0 && grammarDetails.length === 0 && (
-            <section className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <h3 className="text-[14.5px] font-bold text-slate-900 dark:text-slate-100">
-                  نکات گرامری مرتبط
+          {/* Inline AI fill prompt when sentence has NO grammar notes in JSON and NO AI grammar details yet */}
+          {!aiLoading && grammarDetails.length === 0 && matchedGrammarHits.length === 0 && unmatchedGrammarNotes.length === 0 && (
+            <section className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-slate-50 dark:bg-[#0B0F17] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5 min-w-0">
+                <h3 className="text-[14px] font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  نکات گرامری همین جمله
                 </h3>
+                <p className="text-[12.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  برای این جمله هنوز نکته گرامری در فایل کتاب ثبت نشده است. می‌توانید همین‌جا با هوش مصنوعی کاملش کنید.
+                </p>
               </div>
-              <div className="space-y-2">
-                {grammarPoints.map((gp, idx) => {
-                  const hit = findGrammarHit(gp, book, ownerLesson || lesson);
-                  if (hit) {
-                    return (
-                      <button
-                        key={`${gp}-${idx}`}
-                        type="button"
-                        onClick={() => {
-                          onOpenGrammar(hit.grammar, hit.lesson);
-                          onClose();
-                        }}
-                        className="w-full flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#0B0F17] hover:border-indigo-400 px-3.5 py-3 text-right transition-colors cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-[13.5px] font-semibold text-slate-900 dark:text-slate-100 truncate">
-                            {hit.grammar.title}
-                          </p>
-                          <p className="text-[12px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                            {hit.lesson.title} · {gp}
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-1 text-[12px] font-medium text-indigo-600 dark:text-indigo-400 shrink-0 whitespace-nowrap">
-                          باز کردن درس
-                          <ArrowUpLeft className="w-3.5 h-3.5" />
-                        </span>
-                      </button>
-                    );
-                  }
-                  return (
-                    <div
-                      key={`${gp}-${idx}`}
-                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-[#232C3F] bg-slate-50 dark:bg-[#0B0F17] px-3.5 py-2.5 text-[13px] text-slate-700 dark:text-slate-300"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed">{gp}</span>
-                    </div>
-                  );
-                })}
-              </div>
+              <button
+                type="button"
+                onClick={() => void runAiAnalysis(sentence, true)}
+                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                تکمیل با هوش مصنوعی
+              </button>
             </section>
           )}
 
@@ -1136,44 +1295,29 @@ export const SentenceAnalyzerDrawer: React.FC<SentenceAnalyzerDrawerProps> = ({
               </div>
             </section>
           )}
-          {/* Linked book grammar lessons (clickable jump links) */}
-          {!aiLoading && bookGrammarContext.length > 0 && (
-            <section className="space-y-2">
-              <h3 className="text-[13.5px] font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-emerald-500" />
-                درس‌های گرامر مرتبط در کتاب شما
-              </h3>
-              <div className="space-y-2">
-                {bookGrammarContext.map((bg) => {
-                  const hit = findGrammarHit(bg.id, book, ownerLesson || lesson);
-                  if (!hit) return null;
-                  return (
-                    <button
-                      key={bg.id}
-                      type="button"
-                      onClick={() => {
-                        onOpenGrammar(hit.grammar, hit.lesson);
-                        onClose();
-                      }}
-                      className="w-full flex items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/6 hover:bg-emerald-500/12 px-3 py-2.5 text-right transition-colors cursor-pointer"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-[13px] font-bold text-slate-900 dark:text-slate-100 truncate">
-                          {hit.grammar.title}
-                        </p>
-                        <p className="text-[11.5px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                          {hit.lesson.title}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1 text-[11.5px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
-                        رفتن به درس
-                        <ArrowUpLeft className="w-3.5 h-3.5" />
-                      </span>
-                    </button>
-                  );
-                })}
+          {/* Collapsible full book grammar reference when AI mini-lessons are already displayed */}
+          {!aiLoading && grammarDetails.length > 0 && (matchedGrammarHits.length > 0 || unmatchedGrammarNotes.length > 0) && (
+            <details className="rounded-2xl border border-slate-200 dark:border-[#232C3F] bg-slate-50/70 dark:bg-[#0B0F17] p-3.5">
+              <summary className="flex items-center justify-between gap-2 text-[13px] font-bold text-slate-800 dark:text-slate-100 cursor-pointer list-none">
+                <span className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  متن کامل نکته گرامری از کتاب ({matchedGrammarHits.length + unmatchedGrammarNotes.length})
+                </span>
+                <ChevronDown className="w-4 h-4 shrink-0 text-slate-400" />
+              </summary>
+              <div className="pt-3 mt-3 border-t border-slate-200 dark:border-[#232C3F] space-y-3">
+                {matchedGrammarHits.map((hit) => renderInlineGrammarCard(hit, true))}
+                {unmatchedGrammarNotes.map((note, idx) => (
+                  <div
+                    key={`${note}-${idx}`}
+                    className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-[#232C3F] bg-white dark:bg-[#131926] px-3.5 py-2.5 text-[13px] text-slate-700 dark:text-slate-300"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                    <span className="leading-relaxed">{note}</span>
+                  </div>
+                ))}
               </div>
-            </section>
+            </details>
           )}
 
           {/* Collapsible raw JSON analysis from book (keeps 100% of JSON capabilities accessible) */}

@@ -14,6 +14,7 @@ import type {
 } from '../types';
 import { uid } from './audio';
 import { idbGet, idbSet } from './idb';
+import { applyAnkiSrsRating } from './srsEngine';
 
 const STORAGE_KEY = 'jd_deutsch_modern_v1';
 const IDB_BOOKS_KEY = 'catalog:books';
@@ -86,86 +87,12 @@ export function ensureSrs(word: WordItem): SrsState {
   return word.srs;
 }
 
-export function applySrsRating(word: WordItem, rating: 'bad' | 'medium' | 'good'): WordItem {
-  const srs = ensureSrs({ ...word });
-  const now = Date.now();
-  const DAY = 24 * 60 * 60 * 1000;
-  let box = srs.box || 1;
-  let ease = srs.easeFactor ?? 2.5;
-  let streak = srs.streak || 0;
-  let intervalDays = srs.intervalDays || 0;
-  let status: WordStatus = word.status || 'new';
-
-  if (rating === 'bad') {
-    box = 1;
-    streak = 0;
-    intervalDays = 0;
-    ease = Math.max(1.3, ease - 0.2);
-    status = 'bad';
-    return {
-      ...word,
-      status,
-      srs: {
-        ...srs,
-        box,
-        streak,
-        easeFactor: Number(ease.toFixed(2)),
-        intervalDays,
-        wrongCount: (srs.wrongCount || 0) + 1,
-        lapses: (srs.lapses || 0) + 1,
-        lastRating: 'bad',
-        lastReview: now,
-        nextReview: now + 10 * 60 * 1000,
-      },
-    };
-  }
-
-  if (rating === 'medium') {
-    box = Math.min(5, Math.max(2, box));
-    streak += 1;
-    intervalDays = intervalDays ? Math.max(1, Math.round(intervalDays * 1.2)) : 1;
-    status = 'medium';
-    return {
-      ...word,
-      status,
-      srs: {
-        ...srs,
-        box,
-        streak,
-        easeFactor: Number(ease.toFixed(2)),
-        intervalDays,
-        correctCount: (srs.correctCount || 0) + 1,
-        repetitions: (srs.repetitions || 0) + 1,
-        lastRating: 'medium',
-        lastReview: now,
-        nextReview: now + intervalDays * DAY,
-      },
-    };
-  }
-
-  // good
-  box = Math.min(5, box + 1);
-  streak += 1;
-  ease = Math.min(3.0, ease + 0.1);
-  const intervals = [1, 2, 4, 8, 16];
-  intervalDays = intervalDays ? Math.round(intervalDays * ease) : intervals[Math.min(box - 1, intervals.length - 1)];
-  status = box >= 4 ? 'mastered' : 'good';
-  return {
-    ...word,
-    status,
-    srs: {
-      ...srs,
-      box,
-      streak,
-      easeFactor: Number(ease.toFixed(2)),
-      intervalDays,
-      correctCount: (srs.correctCount || 0) + 1,
-      repetitions: (srs.repetitions || 0) + 1,
-      lastRating: 'good',
-      lastReview: now,
-      nextReview: now + intervalDays * DAY,
-    },
-  };
+export function applySrsRating(
+  word: WordItem,
+  rating: 'bad' | 'medium' | 'good' | 'easy',
+  options?: { source?: 'flashcard' | 'duolingo' | 'review'; antiSpam?: boolean }
+): WordItem {
+  return applyAnkiSrsRating(word, rating, options);
 }
 
 export function normalizeBookPayload(raw: unknown): BookData | null {
@@ -217,9 +144,14 @@ export function normalizeBookPayload(raw: unknown): BookData | null {
 
   if (!lessons.length) return null;
 
+  const rawName = String(obj.name || obj.title || 'کتاب آلمانی');
+  const rawId = String(obj.id || uid());
+  const normalizedName =
+    rawId === 'idmxcvf0m91oi2gm' && rawName.trim() === 'Menschen' ? 'Menschen A1.2' : rawName;
+
   return {
-    id: String(obj.id || uid()),
-    name: String(obj.name || obj.title || 'کتاب آلمانی'),
+    id: rawId,
+    name: normalizedName,
     level: String(obj.level || 'A1.2'),
     description: obj.description ? String(obj.description) : undefined,
     coverImage: obj.coverImage ? String(obj.coverImage) : undefined,
@@ -235,9 +167,14 @@ export function loadInitialState(): AppState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<AppState>;
       if (parsed && Array.isArray(parsed.books)) {
+        const normalizedBooks = parsed.books.map((b) =>
+          b && b.id === 'idmxcvf0m91oi2gm' && b.name.trim() === 'Menschen'
+            ? { ...b, name: 'Menschen A1.2' }
+            : b
+        );
         return {
-          books: parsed.books,
-          activeBookId: parsed.activeBookId || parsed.books[0]?.id || null,
+          books: normalizedBooks,
+          activeBookId: parsed.activeBookId || normalizedBooks[0]?.id || null,
           activeLessonId: parsed.activeLessonId || null,
           folders: Array.isArray(parsed.folders) ? parsed.folders : [],
           grammarSeen: parsed.grammarSeen && typeof parsed.grammarSeen === 'object' ? parsed.grammarSeen : {},
@@ -295,7 +232,11 @@ export async function loadHydratedState(): Promise<AppState | null> {
       ? activeProfileId
       : safeProfiles[0].id;
   const profileSnap = await idbGet<ProfileSnapshot>(`profile:${resolvedProfileId}`);
-  const safeBooks = Array.isArray(books) ? books : [];
+  const safeBooks = (Array.isArray(books) ? books : []).map((b) =>
+    b && b.id === 'idmxcvf0m91oi2gm' && b.name.trim() === 'Menschen'
+      ? { ...b, name: 'Menschen A1.2' }
+      : b
+  );
 
   return {
     books: safeBooks,

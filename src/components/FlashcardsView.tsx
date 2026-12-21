@@ -25,9 +25,11 @@ import {
   Check,
   AlertCircle,
 } from 'lucide-react';
+import { ColorSwatchPicker } from './ColorSwatchPicker';
 import type {
   BookData,
   CustomFolder,
+  FolderScopeSection,
   LessonData,
   SavedBookmarkItem,
   SentenceObj,
@@ -52,7 +54,11 @@ interface FlashcardsViewProps {
   initialMode?: string;
   onRateWord: (wordId: string, lessonId: string, rating: 'bad' | 'medium' | 'good') => void;
   onAnalyze: (sentence: SentenceObj, sourceLabel?: string) => void;
-  onCreateFolder: (name: string, color: string) => void;
+  onCreateFolder: (
+    name: string,
+    color: string,
+    scope?: { section?: FolderScopeSection; bookId?: string; lessonId?: string }
+  ) => void;
   onBookmark: (item: Omit<SavedBookmarkItem, 'key'>) => void;
   onToggleMark: (wordId: string, lessonId: string, mark: 'heart' | 'star' | 'fire') => void;
 }
@@ -293,14 +299,16 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         count: lessonWords.filter((w) => (w.srs?.box || 1) === b).length,
         group: 'box' as const,
       })),
-      ...folders.map((f) => ({
-        id: `folder:${f.id}`,
-        label: f.name,
-        sub: 'پوشه شخصی',
-        count: f.items.length,
-        group: 'folder' as const,
-        color: f.color,
-      })),
+      ...folders
+        .filter((f) => !f.section || f.section === 'flashcards')
+        .map((f) => ({
+          id: `folder:${f.id}`,
+          label: f.name,
+          sub: 'پوشه شخصی',
+          count: f.items.length,
+          group: 'folder' as const,
+          color: f.color,
+        })),
     ];
     return list;
   }, [book, lesson, folders]);
@@ -342,7 +350,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   useEffect(() => {
     if (showHub || !autoRead || autoPlay || !current || flipped) return;
     if (currentDirection === 'de-fa') {
-      const full = current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de;
+      const full = isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de;
       speakGerman(current.speak || full, current.audioUrl, rate);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -359,7 +367,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         setIndex(i);
         setFlipped(false);
         const card = deck[i];
-        const fullDe = card.speak || (card.art && card.art !== '–' ? `${card.art} ${card.de}` : card.de);
+        const fullDe = card.speak || (isNounArticle(card.art) ? `${card.art} ${card.de}` : card.de);
         await speakGermanAsync(fullDe, card.audioUrl, rate);
         await waitMs(1200);
         if (autoPlayRunRef.current !== myRun) return;
@@ -427,10 +435,10 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
     const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
     const ans = norm(typedAnswer);
     const targetBare = norm(current.de);
-    const targetFull = current.art && current.art !== '–' ? norm(`${current.art} ${current.de}`) : targetBare;
+    const targetFull = isNounArticle(current.art) ? norm(`${current.art} ${current.de}`) : targetBare;
     if (ans === targetBare || ans === targetFull) {
       setTypeResult('correct');
-      const full = current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de;
+      const full = isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de;
       speakGerman(current.speak || full, current.audioUrl, rate);
     } else {
       setTypeResult('wrong');
@@ -465,7 +473,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         setFlipped(false);
         setIndex((i) => (i - 1 + deck.length) % deck.length);
       } else if (e.key.toLowerCase() === 's') {
-        const full = current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de;
+        const full = isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de;
         speakGerman(current.speak || full, current.audioUrl, rate);
       }
     };
@@ -476,7 +484,11 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const handleCreateFolderSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newFolderName.trim()) return;
-    onCreateFolder(newFolderName.trim(), newFolderColor);
+    onCreateFolder(newFolderName.trim(), newFolderColor, {
+      section: 'flashcards',
+      bookId: book?.id,
+      lessonId: lesson?.id,
+    });
     setNewFolderName('');
   };
 
@@ -608,30 +620,25 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               همه پوشه‌های شخصی شما ({folderDecks.length})
             </h2>
 
-            <form onSubmit={handleCreateFolderSubmit} className="flex items-center gap-2">
+            <form onSubmit={handleCreateFolderSubmit} className="flex items-center gap-2 w-full sm:w-auto sm:min-w-[290px]">
               <input
                 type="text"
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 placeholder="نام پوشه جدید..."
-                className="px-3 py-1.5 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white"
+                className="flex-1 min-w-[150px] h-8 px-3 rounded-xl text-[12.5px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/35"
               />
-              <div className="flex items-center gap-1">
-                {FOLDER_COLORS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setNewFolderColor(c)}
-                    className={`w-5 h-5 rounded-full border-2 cursor-pointer ${
-                      newFolderColor === c ? 'border-slate-900 dark:border-white scale-110' : 'border-transparent'
-                    }`}
-                    style={{ backgroundColor: c }}
-                  />
-                ))}
-              </div>
+              <ColorSwatchPicker
+                value={newFolderColor}
+                onChange={setNewFolderColor}
+                colors={FOLDER_COLORS}
+                size="sm"
+                label="رنگ پوشه"
+              />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[12.5px] font-bold bg-indigo-600 text-white cursor-pointer"
+                disabled={!newFolderName.trim()}
+                className="inline-flex items-center gap-1 h-8 px-3 rounded-xl text-[12.5px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
               >
                 <FolderPlus className="w-3.5 h-3.5" />
                 ساخت
@@ -804,7 +811,10 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const allExamples = current ? getWordExamples(current) : [];
   const activeDeckTitle =
     selectedDeckIds.length === 1
-      ? deckOptions.find((d) => d.id === selectedDeckIds[0])?.label || 'دسته'
+      ? deckOptions.find((d) => d.id === selectedDeckIds[0])?.label ||
+        (selectedDeckIds[0].startsWith('folder:')
+          ? folders.find((f) => f.id === selectedDeckIds[0].slice(7))?.name || 'پوشه'
+          : 'دسته')
       : `${selectedDeckIds.length} دسته ترکیبی`;
 
   return (
@@ -902,7 +912,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
             <button
               type="button"
               onClick={() => {
-                const full = current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de;
+                const full = isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de;
                 speakGerman(current.speak || full, current.audioUrl, rate);
               }}
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
@@ -916,7 +926,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
             <p className="text-[30px] sm:text-[36px] font-extrabold">{current.fa}</p>
             {showHint && (
               <p dir="ltr" className="font-mono-num text-[14px] text-amber-300">
-                راهنما: {current.art && current.art !== '–' ? `${current.art} ` : ''}
+                راهنما: {isNounArticle(current.art) ? `${current.art} ` : ''}
                 {current.de.slice(0, 2)}{'_'.repeat(Math.max(1, current.de.length - 2))}
               </p>
             )}
@@ -981,7 +991,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                 <p className="text-[14px] font-semibold">
                   {typeResult === 'correct'
                     ? 'آفرین! دقیقاً درست نوشتید.'
-                    : `پاسخ درست: ${current.art && current.art !== '–' ? `${current.art} ` : ''}${current.de}`}
+                    : `پاسخ درست: ${isNounArticle(current.art) ? `${current.art} ` : ''}${current.de}`}
                 </p>
               </div>
               <button
@@ -1089,7 +1099,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                   {currentDirection === 'de-fa' ? (
                     <>
                       <div className="flex items-center justify-center gap-3 flex-wrap" dir="ltr">
-                        {current.art && current.art !== '–' && (
+                        {isNounArticle(current.art) && (
                           <span className={`font-de text-[19px] font-bold px-3 py-1 rounded-xl ${artBadgeDark(current.art)}`}>
                             {current.art}
                           </span>
@@ -1137,7 +1147,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      const full = current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de;
+                      const full = isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de;
                       speakGerman(current.speak || full, current.audioUrl, rate);
                     }}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold bg-white/12 hover:bg-white/22 border border-white/15 text-white transition-colors cursor-pointer"
@@ -1155,7 +1165,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               <div className="fc-face fc-face-back absolute inset-0 rounded-[28px] border border-emerald-400/35 bg-gradient-to-br from-[#064e3b] via-[#065f46] to-[#0a3f38] text-white p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-emerald-950/35">
                 <div className="flex items-center justify-between text-[12.5px] text-emerald-100/85 shrink-0">
                   <span className="font-de font-bold text-white">
-                    {current.art && current.art !== '–' ? `${current.art} ${current.de}` : current.de}
+                    {isNounArticle(current.art) ? `${current.art} ${current.de}` : current.de}
                   </span>
                   <button
                     type="button"
