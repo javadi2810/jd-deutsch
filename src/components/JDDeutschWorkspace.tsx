@@ -33,6 +33,8 @@ import {
   ArrowRight,
   Crown,
   Bot,
+  Wallet,
+  Ban,
 } from 'lucide-react';
 import type {
   ActiveRoute,
@@ -75,6 +77,7 @@ import {
   deleteUserPlaylistCloud,
   deletePersonalBookCloud,
   fetchCatalogBookWithLessons,
+  fetchMyWallet,
   listCatalogBooks,
   listCatalogMedia,
   loadPersonalBooksCloud,
@@ -109,6 +112,7 @@ import { QuizView } from './QuizView';
 import { SavedFoldersView } from './SavedFoldersView';
 import { JsonStudioView } from './JsonStudioView';
 import { AdminView } from './AdminView';
+import { CreatorWalletView } from './CreatorWalletView';
 import { SettingsView } from './SettingsView';
 import { SentenceAnalyzerDrawer } from './SentenceAnalyzerDrawer';
 import { WordInspectorDrawer } from './WordInspectorDrawer';
@@ -199,6 +203,8 @@ export function JDDeutschWorkspace() {
     user,
     authReady,
     isAdmin,
+    isBlocked,
+    blockedReason,
     hasActiveSubscription,
     subscriptionInfo,
     refreshSubscription,
@@ -240,6 +246,7 @@ export function JDDeutschWorkspace() {
   const [cloudLoading, setCloudLoading] = useState(false);
   const [cloudMedia, setCloudMedia] = useState<GlobalMediaItem[]>([]);
   const [cloudSynced, setCloudSynced] = useState(false);
+  const [walletActive, setWalletActive] = useState(false);
 
   const [route, setRoute] = useState<ActiveRoute>('home');
   const [navHistory, setNavHistory] = useState<ActiveRoute[]>([]);
@@ -408,6 +415,30 @@ export function JDDeutschWorkspace() {
     if (!hydrated || !authReady) return;
     void refreshCloudCatalog();
   }, [hydrated, authReady, refreshCloudCatalog]);
+
+  useEffect(() => {
+    if (!user || !authReady) {
+      setWalletActive(false);
+      return;
+    }
+    let cancelled = false;
+    void fetchMyWallet()
+      .then((res) => {
+        if (!cancelled) setWalletActive(Boolean(res.isActive));
+      })
+      .catch(() => {
+        if (!cancelled) setWalletActive(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, authReady, cloudBooks.length]);
+
+  const hasCreatorWallet = useMemo(() => {
+    if (!user) return false;
+    if (walletActive) return true;
+    return cloudBooks.some((b) => b.authorUid === user.uid && b.accessTier === 'paid');
+  }, [user, walletActive, cloudBooks]);
 
   const handleLoadMoreCloud = async () => {
     if (!cloudHasMore || cloudLoading) return;
@@ -1768,11 +1799,21 @@ export function JDDeutschWorkspace() {
 
   const handlePublishBookToCloud = async (
     book: BookData,
-    opts: { category: string; accessTier: BookAccessTier; priceToman: number; isOfficial: boolean }
+    opts: {
+      category: string;
+      accessTier: BookAccessTier;
+      priceToman: number;
+      isOfficial: boolean;
+      termsAccepted?: boolean;
+    }
   ) => {
     if (!user) {
       setAuthModalOpen(true);
       showToast('برای انتشار کتاب در مارکت‌پلیس ابتدا وارد حساب خود شوید.');
+      return;
+    }
+    if (isBlocked && !isAdmin) {
+      showToast('حساب کاربری شما مسدود شده است و امکان انتشار کتاب ندارید.');
       return;
     }
     if (!user.emailVerified) {
@@ -1783,6 +1824,10 @@ export function JDDeutschWorkspace() {
       showToast('فقط مدیر سایت می‌تواند کتاب ویژه اشتراک منتشر کند.');
       return;
     }
+    if (!isAdmin && !opts.termsAccepted) {
+      showToast('لطفاً ابتدا شرایط و ضوابط انتشار کتاب را مطالعه و تأیید کنید.');
+      return;
+    }
     try {
       const meta = await publishBookToCatalog(book, user.uid, {
         category: opts.category || book.category || 'کتاب درسی',
@@ -1790,7 +1835,8 @@ export function JDDeutschWorkspace() {
         accessTier: opts.accessTier,
         priceToman: opts.accessTier === 'paid' ? Math.max(0, Math.round(opts.priceToman || 0)) : 0,
         isOfficial: isAdmin ? Boolean(opts.isOfficial) : false,
-        isPublished: true,
+        isPublished: isAdmin,
+        termsAccepted: isAdmin ? true : Boolean(opts.termsAccepted),
       });
       setState((prev) => ({
         ...prev,
@@ -1808,7 +1854,16 @@ export function JDDeutschWorkspace() {
         ),
       }));
       await refreshCloudCatalog();
-      showToast(`کتاب «${book.name}» با موفقیت در کاتالوگ عمومی منتشر شد.`);
+      if (opts.accessTier === 'paid') {
+        setWalletActive(true);
+      }
+      if (meta.pendingModeration) {
+        showToast(
+          `کتاب «${book.name}» برای بررسی مدیر ارسال شد و پس از تأیید در کتابخانه عمومی نمایش داده می‌شود.`
+        );
+      } else {
+        showToast(`کتاب «${book.name}» با موفقیت در کاتالوگ عمومی منتشر شد.`);
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'خطا در انتشار کتاب در کاتالوگ ابری.';
       showToast(msg);
@@ -2054,7 +2109,13 @@ export function JDDeutschWorkspace() {
     <div className="min-h-dvh bg-[#f8f9fc] dark:bg-[#0b0f1c] text-slate-900 dark:text-slate-100 flex flex-col">
       {/* Clean 3-Zone Top Bar */}
       <header className="sticky top-0 z-40 pt-safe border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b0f1c]/90 backdrop-blur-md">
-        <div className="h-15 sm:h-16 max-w-[1260px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-8">
+        <div
+          className={`h-15 sm:h-16 mx-auto px-3 sm:px-6 flex items-center justify-between gap-2.5 sm:gap-5 lg:gap-8 ${
+            route === 'admin' || route === 'wallet'
+              ? 'max-w-[1680px]'
+              : 'max-w-[1260px] 2xl:max-w-[1440px]'
+          }`}
+        >
           {/* Zone 1: Brand Wordmark (single text element) */}
           <button
             type="button"
@@ -2087,10 +2148,41 @@ export function JDDeutschWorkspace() {
                 </button>
               );
             })}
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => handleNavigate('admin')}
+                className={`relative py-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors inline-flex items-center gap-1 ${
+                  route === 'admin'
+                    ? 'text-indigo-600 dark:text-indigo-400 font-bold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                مدیریت
+                {route === 'admin' && (
+                  <span className="absolute -bottom-[19px] inset-x-0 h-[2px] bg-indigo-600 dark:bg-indigo-400 rounded-full" />
+                )}
+              </button>
+            )}
           </nav>
 
           {/* Zone 3: Primary Action (plus quiet theme & PWA install) */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0">
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => handleNavigate('admin')}
+                className={`md:hidden w-9 h-9 rounded-lg flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                  route === 'admin'
+                    ? 'bg-indigo-600/15 text-indigo-600 dark:text-indigo-400'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                }`}
+                aria-label="پنل مدیریت"
+              >
+                <ShieldCheck className="w-4 h-4" />
+              </button>
+            )}
             <PWAInstallButton />
             <button
               type="button"
@@ -2215,7 +2307,27 @@ export function JDDeutschWorkspace() {
       )}
 
       {/* Spacious Centered Main Content */}
-      <main className="flex-1 w-full max-w-[1260px] mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-10 lg:pb-12">
+      <main
+        className={`flex-1 w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-10 lg:pb-12 ${
+          route === 'admin' || route === 'wallet'
+            ? 'max-w-[1680px]'
+            : 'max-w-[1260px] 2xl:max-w-[1440px]'
+        }`}
+      >
+        {user && isBlocked && !isAdmin && (
+          <div className="mb-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3.5 flex items-start gap-3 text-rose-700 dark:text-rose-200">
+            <Ban className="w-5 h-5 shrink-0 mt-0.5 text-rose-500" />
+            <div className="text-[13px] leading-relaxed">
+              <p className="font-bold">حساب کاربری شما موقتاً مسدود شده است.</p>
+              {blockedReason && (
+                <p className="mt-0.5 text-[12.5px] opacity-90">دلیل: {blockedReason}</p>
+              )}
+              <p className="mt-1 text-[12px] opacity-80">
+                برای رفع مشکل و پیگیری حساب خود با پشتیبانی سایت تماس بگیرید.
+              </p>
+            </div>
+          </div>
+        )}
         {booting && state.books.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-12 text-center text-[14.5px] text-slate-500">
             در حال بارگذاری داده‌های آموزشی...
@@ -2556,6 +2668,14 @@ export function JDDeutschWorkspace() {
                 />
               )}
 
+              {route === 'wallet' && (
+                <CreatorWalletView
+                  userUid={user?.uid || null}
+                  onRequireSignIn={() => setAuthModalOpen(true)}
+                  onNotify={showToast}
+                />
+              )}
+
               {route === 'settings' && (
                 <SettingsView
                   theme={state.theme}
@@ -2691,6 +2811,19 @@ export function JDDeutschWorkspace() {
                   )}
                 </div>
 
+                {hasCreatorWallet && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthModalOpen(false);
+                      handleNavigate('wallet');
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-[13px] font-bold border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
+                  >
+                    <Wallet className="w-4 h-4" />
+                    کیف پول و فروش کتاب‌ها
+                  </button>
+                )}
                 {isAdmin && (
                   <button
                     type="button"
@@ -2701,7 +2834,7 @@ export function JDDeutschWorkspace() {
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4" />
-                    ورود به پنل مدیریت کاتالوگ
+                    ورود به پنل مدیریت جامع
                   </button>
                 )}
                 <button

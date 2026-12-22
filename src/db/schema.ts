@@ -21,6 +21,11 @@ export const users = pgTable('users', {
   role: text('role').notNull().default('learner'),
   initials: text('initials').notNull().default('JD'),
   avatarColor: text('avatar_color').notNull().default('#4f46e5'),
+  isBlocked: boolean('is_blocked').notNull().default(false),
+  blockedReason: text('blocked_reason').notNull().default(''),
+  blockedAt: timestamp('blocked_at', { withTimezone: true }),
+  phone: text('phone').notNull().default(''),
+  adminNote: text('admin_note').notNull().default(''),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });
@@ -188,12 +193,21 @@ export const catalogBooks = pgTable(
     accessTier: text('access_tier').notNull().default('free'),
     priceToman: bigint('price_toman', { mode: 'number' }).notNull().default(0),
     isOfficial: boolean('is_official').notNull().default(false),
+    reviewStatus: text('review_status').notNull().default('approved'),
+    reviewNote: text('review_note').notNull().default(''),
+    reviewedAt: timestamp('reviewed_at', { withTimezone: true }),
+    reviewedBy: text('reviewed_by').notNull().default(''),
+    aiReviewReport: jsonb('ai_review_report').$type<Record<string, unknown> | null>(),
+    termsAcceptedAt: timestamp('terms_accepted_at', { withTimezone: true }),
+    commissionPercent: integer('commission_percent').notNull().default(20),
+    salesCount: integer('sales_count').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [
     index('idx_catalog_books_pub_name').on(table.isPublished, table.name),
     index('idx_catalog_books_level').on(table.level),
+    index('idx_catalog_books_review').on(table.reviewStatus),
   ]
 );
 
@@ -394,3 +408,120 @@ export const dictionaryEntries = pgTable(
     index('idx_dictionary_usage').on(table.usageCount),
   ]
 );
+
+// ---------- Platform Settings, Moderation, Sales, Wallets & Finance ----------
+
+export const platformSettings = pgTable('platform_settings', {
+  id: text('id').primaryKey().default('default'),
+  commissionPercent: integer('commission_percent').notNull().default(20),
+  baleHandle: text('bale_handle').notNull().default(''),
+  paymentCardInfo: text('payment_card_info').notNull().default(''),
+  paymentInstructions: text('payment_instructions').notNull().default(''),
+  termsText: text('terms_text').notNull().default(''),
+  updatedBy: text('updated_by').notNull().default(''),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const bookSales = pgTable(
+  'book_sales',
+  {
+    id: text('id').primaryKey(),
+    saleKind: text('sale_kind').notNull().default('book'),
+    bookId: text('book_id').notNull().default(''),
+    bookName: text('book_name').notNull().default(''),
+    authorUid: text('author_uid').notNull().default(''),
+    authorName: text('author_name').notNull().default(''),
+    buyerUid: text('buyer_uid').notNull().default(''),
+    buyerEmail: text('buyer_email').notNull().default(''),
+    buyerName: text('buyer_name').notNull().default(''),
+    grossAmount: bigint('gross_amount', { mode: 'number' }).notNull().default(0),
+    commissionPercent: integer('commission_percent').notNull().default(20),
+    commissionAmount: bigint('commission_amount', { mode: 'number' }).notNull().default(0),
+    authorNetAmount: bigint('author_net_amount', { mode: 'number' }).notNull().default(0),
+    saleSource: text('sale_source').notNull().default('manual_bale'),
+    settlementStatus: text('settlement_status').notNull().default('pending'),
+    payoutId: text('payout_id').notNull().default(''),
+    receiptImage: text('receipt_image').notNull().default(''),
+    note: text('note').notNull().default(''),
+    soldAt: timestamp('sold_at', { withTimezone: true }).defaultNow().notNull(),
+    createdBy: text('created_by').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('idx_book_sales_sold_at').on(table.soldAt),
+    index('idx_book_sales_author').on(table.authorUid, table.soldAt),
+    index('idx_book_sales_status').on(table.settlementStatus),
+  ]
+);
+
+export const authorWallets = pgTable('author_wallets', {
+  uid: text('uid').primaryKey(),
+  displayName: text('display_name').notNull().default(''),
+  email: text('email').notNull().default(''),
+  pendingBalance: bigint('pending_balance', { mode: 'number' }).notNull().default(0),
+  totalEarned: bigint('total_earned', { mode: 'number' }).notNull().default(0),
+  totalPaidOut: bigint('total_paid_out', { mode: 'number' }).notNull().default(0),
+  cardNumber: text('card_number').notNull().default(''),
+  shabaNumber: text('shaba_number').notNull().default(''),
+  bankOwnerName: text('bank_owner_name').notNull().default(''),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const payoutRequests = pgTable(
+  'payout_requests',
+  {
+    id: text('id').primaryKey(),
+    authorUid: text('author_uid').notNull(),
+    authorName: text('author_name').notNull().default(''),
+    authorEmail: text('author_email').notNull().default(''),
+    amount: bigint('amount', { mode: 'number' }).notNull().default(0),
+    cardNumber: text('card_number').notNull().default(''),
+    shabaNumber: text('shaba_number').notNull().default(''),
+    bankOwnerName: text('bank_owner_name').notNull().default(''),
+    status: text('status').notNull().default('pending'),
+    receiptImage: text('receipt_image').notNull().default(''),
+    authorNote: text('author_note').notNull().default(''),
+    adminNote: text('admin_note').notNull().default(''),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).defaultNow().notNull(),
+    processedAt: timestamp('processed_at', { withTimezone: true }),
+    processedBy: text('processed_by').notNull().default(''),
+  },
+  (table) => [
+    index('idx_payout_requests_author').on(table.authorUid, table.requestedAt),
+    index('idx_payout_requests_status').on(table.status),
+  ]
+);
+
+export const walletTransactions = pgTable(
+  'wallet_transactions',
+  {
+    id: text('id').primaryKey(),
+    authorUid: text('author_uid').notNull(),
+    type: text('type').notNull().default('sale_credit'),
+    amount: bigint('amount', { mode: 'number' }).notNull().default(0),
+    balanceAfter: bigint('balance_after', { mode: 'number' }).notNull().default(0),
+    refId: text('ref_id').notNull().default(''),
+    description: text('description').notNull().default(''),
+    receiptImage: text('receipt_image').notNull().default(''),
+    createdBy: text('created_by').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('idx_wallet_tx_author').on(table.authorUid, table.createdAt)]
+);
+
+export const platformExpenses = pgTable(
+  'platform_expenses',
+  {
+    id: text('id').primaryKey(),
+    category: text('category').notNull().default('other'),
+    title: text('title').notNull().default(''),
+    amount: bigint('amount', { mode: 'number' }).notNull().default(0),
+    note: text('note').notNull().default(''),
+    receiptImage: text('receipt_image').notNull().default(''),
+    spentAt: timestamp('spent_at', { withTimezone: true }).defaultNow().notNull(),
+    createdBy: text('created_by').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('idx_platform_expenses_spent').on(table.spentAt)]
+);
+

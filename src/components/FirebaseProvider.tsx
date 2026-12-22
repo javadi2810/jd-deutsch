@@ -15,6 +15,8 @@ interface FirebaseContextValue {
   user: User | null;
   authReady: boolean;
   isAdmin: boolean;
+  isBlocked: boolean;
+  blockedReason: string;
   hasActiveSubscription: boolean;
   subscriptionInfo: UserSubscription | null;
   refreshSubscription: () => Promise<void>;
@@ -29,6 +31,8 @@ const FirebaseContext = createContext<FirebaseContextValue>({
   user: null,
   authReady: false,
   isAdmin: false,
+  isBlocked: false,
+  blockedReason: '',
   hasActiveSubscription: false,
   subscriptionInfo: null,
   refreshSubscription: async () => {},
@@ -43,6 +47,8 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isBlocked, setIsBlocked] = useState(false);
+  const [blockedReason, setBlockedReason] = useState('');
   const [subscriptionInfo, setSubscriptionInfo] = useState<UserSubscription | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -57,10 +63,13 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
       const res = await authFetch('/api/auth/me', { method: 'POST' });
       if (!res.ok) return;
       const data = (await res.json()) as {
+        user?: { isBlocked?: boolean; blockedReason?: string };
         isAdmin?: boolean;
         subscription?: UserSubscription | null;
       };
       setIsAdmin(Boolean(data.isAdmin));
+      setIsBlocked(!data.isAdmin && Boolean(data.user?.isBlocked));
+      setBlockedReason(!data.isAdmin ? String(data.user?.blockedReason || '') : '');
       setSubscriptionInfo(data.subscription ?? null);
     } catch (error) {
       console.warn('Backend user sync skipped:', error);
@@ -80,6 +89,8 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
         void syncUserWithBackend(nextUser);
       } else {
         setIsAdmin(false);
+        setIsBlocked(false);
+        setBlockedReason('');
         setSubscriptionInfo(null);
       }
       setAuthReady(true);
@@ -162,6 +173,8 @@ export function FirebaseProvider({ children }: { children: React.ReactNode }) {
         user,
         authReady,
         isAdmin,
+        isBlocked,
+        blockedReason,
         hasActiveSubscription,
         subscriptionInfo,
         refreshSubscription,

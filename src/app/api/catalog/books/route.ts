@@ -16,6 +16,7 @@ import {
   sbSelect,
   sbSelectOne,
 } from '@/lib/supabase-rest.ts';
+import { getPlatformSettingsServer, isUserBlockedServer } from '@/lib/platform-server.ts';
 
 export const runtime = 'nodejs';
 
@@ -92,6 +93,14 @@ export async function GET(req: Request) {
             b.access_tier === 'subscription' || b.access_tier === 'paid' ? b.access_tier : 'free',
           priceToman: Math.max(0, Number(b.price_toman || 0)),
           isOfficial: Boolean(b.is_official),
+          reviewStatus:
+            b.review_status === 'pending' || b.review_status === 'rejected'
+              ? b.review_status
+              : 'approved',
+          reviewNote: b.review_note ? String(b.review_note) : undefined,
+          aiReviewReport: allowUnpublished ? b.ai_review_report || null : undefined,
+          commissionPercent: Math.max(0, Math.min(90, Number(b.commission_percent ?? 20))),
+          salesCount: Math.max(0, Number(b.sales_count || 0)),
         })),
         lastDoc: hasMore ? String(offset + pageSize) : null,
         hasMore,
@@ -133,6 +142,14 @@ export async function GET(req: Request) {
         b.accessTier === 'subscription' || b.accessTier === 'paid' ? b.accessTier : 'free',
       priceToman: Math.max(0, Number(b.priceToman || 0)),
       isOfficial: Boolean(b.isOfficial),
+      reviewStatus:
+        b.reviewStatus === 'pending' || b.reviewStatus === 'rejected'
+          ? b.reviewStatus
+          : 'approved',
+      reviewNote: b.reviewNote || undefined,
+      aiReviewReport: allowUnpublished ? b.aiReviewReport || null : undefined,
+      commissionPercent: Math.max(0, Math.min(90, Number(b.commissionPercent ?? 20))),
+      salesCount: Math.max(0, Number(b.salesCount || 0)),
     }));
 
     return NextResponse.json({
@@ -175,6 +192,7 @@ export async function POST(req: Request) {
         priceToman?: number;
         isOfficial?: boolean;
         description?: string;
+        termsAccepted?: boolean;
       };
     };
 
@@ -185,6 +203,25 @@ export async function POST(req: Request) {
     }
 
     const isAdmin = await isTokenAdmin(decoded);
+    if (!isAdmin) {
+      const blk = await isUserBlockedServer(decoded.uid);
+      if (blk.blocked) {
+        return NextResponse.json(
+          {
+            error: blk.reason
+              ? `حساب کاربری شما مسدود شده است: ${blk.reason}`
+              : 'حساب کاربری شما توسط مدیر مسدود شده است.',
+          },
+          { status: 403 }
+        );
+      }
+      if (!opts.termsAccepted) {
+        return NextResponse.json(
+          { error: 'برای ارسال کتاب جهت بررسی، ابتدا باید شرایط و ضوابط انتشار را مطالعه و تأیید کنید.' },
+          { status: 400 }
+        );
+      }
+    }
     if (!isAdmin && book.source === 'downloaded') {
       return NextResponse.json(
         { error: 'کتاب‌های دانلودشده از کتابخانه عمومی امکان انتشار مجدد ندارند.' },
@@ -242,6 +279,11 @@ export async function POST(req: Request) {
     }, 0);
 
     const now = new Date();
+    const settings = await getPlatformSettingsServer();
+    const commissionPercent = Math.max(0, Math.min(90, Math.round(settings.commissionPercent)));
+    const reviewStatus = isAdmin ? 'approved' : 'pending';
+    const isPublished = isAdmin ? (opts.isPublished ?? true) : false;
+
     const record = {
       id: safeBookId,
       name: clampStr((book.name || 'کتاب آلمانی').trim(), 160),
@@ -258,12 +300,16 @@ export async function POST(req: Request) {
       coverColor: clampStr(book.coverColor || '#4f46e5', 32),
       lessonCount: clampInt(lessons.length, 0, 10000),
       wordCount: clampInt(totalWords, 0, 500000),
-      isPublished: opts.isPublished ?? true,
+      isPublished,
       authorUid: existing ? existing.authorUid : decoded.uid,
       authorName: clampStr((opts.authorName || book.author || 'کاربر JD Deutsch').trim(), 120),
       accessTier,
       priceToman,
       isOfficial,
+      reviewStatus,
+      reviewNote: isAdmin ? '' : 'در انتظار بررسی مدیر سایت',
+      termsAcceptedAt: opts.termsAccepted || isAdmin ? now : null,
+      commissionPercent,
       createdAt: existing ? existing.createdAt : now,
       updatedAt: now,
     };
@@ -288,6 +334,10 @@ export async function POST(req: Request) {
           access_tier: record.accessTier,
           price_toman: record.priceToman,
           is_official: record.isOfficial,
+          review_status: record.reviewStatus,
+          review_note: record.reviewNote,
+          terms_accepted_at: record.termsAcceptedAt ? record.termsAcceptedAt.toISOString() : null,
+          commission_percent: record.commissionPercent,
           created_at: record.createdAt.toISOString(),
           updated_at: nowIso,
         },
@@ -352,6 +402,10 @@ export async function POST(req: Request) {
               accessTier: record.accessTier,
               priceToman: record.priceToman,
               isOfficial: record.isOfficial,
+              reviewStatus: record.reviewStatus,
+              reviewNote: record.reviewNote,
+              termsAcceptedAt: record.termsAcceptedAt,
+              commissionPercent: record.commissionPercent,
               updatedAt: now,
             },
           });
@@ -444,6 +498,9 @@ export async function POST(req: Request) {
       accessTier: record.accessTier,
       priceToman: record.priceToman,
       isOfficial: record.isOfficial,
+      reviewStatus: record.reviewStatus,
+      commissionPercent: record.commissionPercent,
+      pendingModeration: !isAdmin,
     });
   } catch (error) {
     console.error('POST /api/catalog/books error:', error);

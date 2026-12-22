@@ -30,6 +30,7 @@ import {
 } from '@/lib/bookPermissions';
 import { BookReviewsSection } from './BookReviewsSection';
 import { CoverImagePicker } from './CoverImagePicker';
+import { PublishTermsSection } from './PublishTermsSection';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
 
 const BOOK_LEVELS = ['A1.1', 'A1.2', 'A2.1', 'A2.2', 'B1.1', 'B1.2', 'B2', 'C1', 'C2'];
@@ -60,7 +61,13 @@ interface BookWorkspaceViewProps {
   onDeleteLesson: (bookId: string, lessonId: string) => void;
   onPublishBook: (
     book: BookData,
-    opts: { category: string; accessTier: BookAccessTier; priceToman: number; isOfficial: boolean }
+    opts: {
+      category: string;
+      accessTier: BookAccessTier;
+      priceToman: number;
+      isOfficial: boolean;
+      termsAccepted?: boolean;
+    }
   ) => Promise<void>;
   onRequireSignIn: () => void;
   onNotify: (msg: string) => void;
@@ -121,6 +128,7 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
   const [pubTier, setPubTier] = useState<BookAccessTier>(book.accessTier || 'free');
   const [pubPrice, setPubPrice] = useState<number>(book.priceToman || 0);
   const [pubOfficial, setPubOfficial] = useState<boolean>(Boolean(book.isOfficial));
+  const [pubTermsAccepted, setPubTermsAccepted] = useState(false);
   const [publishing, setPublishing] = useState(false);
 
   // Confirm delete modal
@@ -178,6 +186,10 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
       onRequireSignIn();
       return;
     }
+    if (!isAdmin && !pubTermsAccepted) {
+      onNotify('لطفاً ابتدا شرایط و ضوابط انتشار را مطالعه و تأیید کنید.');
+      return;
+    }
     setPublishing(true);
     try {
       await onPublishBook(book, {
@@ -185,8 +197,10 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
         accessTier: pubTier,
         priceToman: pubTier === 'paid' ? Math.max(0, Number(pubPrice) || 0) : 0,
         isOfficial: isAdmin ? pubOfficial : false,
+        termsAccepted: isAdmin ? true : pubTermsAccepted,
       });
       setPublishOpen(false);
+      setPubTermsAccepted(false);
     } finally {
       setPublishing(false);
     }
@@ -743,7 +757,7 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
           <form
             onSubmit={handlePublishSubmit}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11172a] p-6 space-y-4 shadow-2xl"
+            className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11172a] p-5 sm:p-6 space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-[16px] font-bold text-slate-900 dark:text-white">
@@ -803,6 +817,14 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
                   نمایش به عنوان کتاب رسمی JD Deutsch
                 </label>
               )}
+
+              <PublishTermsSection
+                isAdmin={isAdmin}
+                isPaid={pubTier === 'paid'}
+                priceToman={pubPrice}
+                termsAccepted={pubTermsAccepted}
+                onTermsAcceptedChange={setPubTermsAccepted}
+              />
             </div>
 
             <div className="flex items-center justify-end gap-2 pt-2">
@@ -815,11 +837,15 @@ export const BookWorkspaceView: React.FC<BookWorkspaceViewProps> = ({
               </button>
               <button
                 type="submit"
-                disabled={publishing}
+                disabled={publishing || (!isAdmin && !pubTermsAccepted)}
                 className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-[13px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer disabled:opacity-50"
               >
                 {publishing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                {publishedMeta ? 'به‌روزرسانی انتشار' : 'انتشار کتاب'}
+                {isAdmin
+                  ? publishedMeta
+                    ? 'به‌روزرسانی انتشار'
+                    : 'انتشار کتاب'
+                  : 'ارسال برای بررسی مدیر'}
               </button>
             </div>
           </form>

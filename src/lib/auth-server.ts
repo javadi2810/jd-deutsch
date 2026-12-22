@@ -89,8 +89,10 @@ export async function upsertUserFromToken(decoded: DecodedIdToken) {
         role: string;
         avatar_color: string;
         created_at: string;
+        is_blocked?: boolean;
+        blocked_reason?: string;
       }>('users', {
-        select: 'uid,role,avatar_color,created_at',
+        select: 'uid,role,avatar_color,created_at,is_blocked,blocked_reason',
         uid: `eq.${decoded.uid}`,
       });
 
@@ -106,6 +108,8 @@ export async function upsertUserFromToken(decoded: DecodedIdToken) {
         role: string;
         initials: string;
         avatar_color: string;
+        is_blocked?: boolean;
+        blocked_reason?: string;
         created_at: string;
         updated_at: string;
       }>(
@@ -132,6 +136,8 @@ export async function upsertUserFromToken(decoded: DecodedIdToken) {
         role: saved?.role ?? role,
         initials: saved?.initials ?? initials,
         avatarColor: saved?.avatar_color ?? avatarColor,
+        isBlocked: Boolean(saved?.is_blocked ?? existing?.is_blocked),
+        blockedReason: String(saved?.blocked_reason ?? existing?.blocked_reason ?? ''),
         createdAt: saved?.created_at ? new Date(saved.created_at) : now,
         updatedAt: saved?.updated_at ? new Date(saved.updated_at) : now,
       };

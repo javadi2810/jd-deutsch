@@ -415,3 +415,163 @@ ALTER TABLE public.subscription_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.personal_books ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.personal_lessons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.dictionary_entries ENABLE ROW LEVEL SECURITY;
+
+-- ---------- 9. Server-Side Access Grants (service_role only) ----------
+-- Required so the Next.js backend using sb_secret_ / service_role key
+-- has full access while public anon/authenticated stay locked down by RLS.
+
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT ALL PRIVILEGES ON TABLES TO service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT ALL PRIVILEGES ON SEQUENCES TO service_role;
+
+-- ---------- 10. Moderation, Sales, Wallets, Payouts & Finance Upgrade ----------
+
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS is_blocked boolean NOT NULL DEFAULT false;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS blocked_reason text NOT NULL DEFAULT '';
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS blocked_at timestamptz;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS phone text NOT NULL DEFAULT '';
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS admin_note text NOT NULL DEFAULT '';
+
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS review_status text NOT NULL DEFAULT 'approved';
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS review_note text NOT NULL DEFAULT '';
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS reviewed_at timestamptz;
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS reviewed_by text NOT NULL DEFAULT '';
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS ai_review_report jsonb;
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS terms_accepted_at timestamptz;
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS commission_percent integer NOT NULL DEFAULT 20;
+ALTER TABLE public.catalog_books ADD COLUMN IF NOT EXISTS sales_count integer NOT NULL DEFAULT 0;
+
+CREATE INDEX IF NOT EXISTS idx_catalog_books_review
+  ON public.catalog_books (review_status);
+
+CREATE TABLE IF NOT EXISTS public.platform_settings (
+  id text PRIMARY KEY DEFAULT 'default',
+  commission_percent integer NOT NULL DEFAULT 20,
+  bale_handle text NOT NULL DEFAULT '',
+  payment_card_info text NOT NULL DEFAULT '',
+  payment_instructions text NOT NULL DEFAULT '',
+  terms_text text NOT NULL DEFAULT '',
+  updated_by text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.book_sales (
+  id text PRIMARY KEY,
+  sale_kind text NOT NULL DEFAULT 'book',
+  book_id text NOT NULL DEFAULT '',
+  book_name text NOT NULL DEFAULT '',
+  author_uid text NOT NULL DEFAULT '',
+  author_name text NOT NULL DEFAULT '',
+  buyer_uid text NOT NULL DEFAULT '',
+  buyer_email text NOT NULL DEFAULT '',
+  buyer_name text NOT NULL DEFAULT '',
+  gross_amount bigint NOT NULL DEFAULT 0,
+  commission_percent integer NOT NULL DEFAULT 20,
+  commission_amount bigint NOT NULL DEFAULT 0,
+  author_net_amount bigint NOT NULL DEFAULT 0,
+  sale_source text NOT NULL DEFAULT 'manual_bale',
+  settlement_status text NOT NULL DEFAULT 'pending',
+  payout_id text NOT NULL DEFAULT '',
+  receipt_image text NOT NULL DEFAULT '',
+  note text NOT NULL DEFAULT '',
+  sold_at timestamptz NOT NULL DEFAULT now(),
+  created_by text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_book_sales_sold_at
+  ON public.book_sales (sold_at DESC);
+CREATE INDEX IF NOT EXISTS idx_book_sales_author
+  ON public.book_sales (author_uid, sold_at DESC);
+CREATE INDEX IF NOT EXISTS idx_book_sales_status
+  ON public.book_sales (settlement_status);
+
+CREATE TABLE IF NOT EXISTS public.author_wallets (
+  uid text PRIMARY KEY,
+  display_name text NOT NULL DEFAULT '',
+  email text NOT NULL DEFAULT '',
+  pending_balance bigint NOT NULL DEFAULT 0,
+  total_earned bigint NOT NULL DEFAULT 0,
+  total_paid_out bigint NOT NULL DEFAULT 0,
+  card_number text NOT NULL DEFAULT '',
+  shaba_number text NOT NULL DEFAULT '',
+  bank_owner_name text NOT NULL DEFAULT '',
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS public.payout_requests (
+  id text PRIMARY KEY,
+  author_uid text NOT NULL,
+  author_name text NOT NULL DEFAULT '',
+  author_email text NOT NULL DEFAULT '',
+  amount bigint NOT NULL DEFAULT 0,
+  card_number text NOT NULL DEFAULT '',
+  shaba_number text NOT NULL DEFAULT '',
+  bank_owner_name text NOT NULL DEFAULT '',
+  status text NOT NULL DEFAULT 'pending',
+  receipt_image text NOT NULL DEFAULT '',
+  author_note text NOT NULL DEFAULT '',
+  admin_note text NOT NULL DEFAULT '',
+  requested_at timestamptz NOT NULL DEFAULT now(),
+  processed_at timestamptz,
+  processed_by text NOT NULL DEFAULT ''
+);
+
+CREATE INDEX IF NOT EXISTS idx_payout_requests_author
+  ON public.payout_requests (author_uid, requested_at DESC);
+CREATE INDEX IF NOT EXISTS idx_payout_requests_status
+  ON public.payout_requests (status);
+
+CREATE TABLE IF NOT EXISTS public.wallet_transactions (
+  id text PRIMARY KEY,
+  author_uid text NOT NULL,
+  type text NOT NULL DEFAULT 'sale_credit',
+  amount bigint NOT NULL DEFAULT 0,
+  balance_after bigint NOT NULL DEFAULT 0,
+  ref_id text NOT NULL DEFAULT '',
+  description text NOT NULL DEFAULT '',
+  receipt_image text NOT NULL DEFAULT '',
+  created_by text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_wallet_tx_author
+  ON public.wallet_transactions (author_uid, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.platform_expenses (
+  id text PRIMARY KEY,
+  category text NOT NULL DEFAULT 'other',
+  title text NOT NULL DEFAULT '',
+  amount bigint NOT NULL DEFAULT 0,
+  note text NOT NULL DEFAULT '',
+  receipt_image text NOT NULL DEFAULT '',
+  spent_at timestamptz NOT NULL DEFAULT now(),
+  created_by text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_platform_expenses_spent
+  ON public.platform_expenses (spent_at DESC);
+
+ALTER TABLE public.platform_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.book_sales ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.author_wallets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.payout_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.wallet_transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.platform_expenses ENABLE ROW LEVEL SECURITY;
+
+GRANT ALL PRIVILEGES ON public.platform_settings TO service_role;
+GRANT ALL PRIVILEGES ON public.book_sales TO service_role;
+GRANT ALL PRIVILEGES ON public.author_wallets TO service_role;
+GRANT ALL PRIVILEGES ON public.payout_requests TO service_role;
+GRANT ALL PRIVILEGES ON public.wallet_transactions TO service_role;
+GRANT ALL PRIVILEGES ON public.platform_expenses TO service_role;
+
+NOTIFY pgrst, 'reload schema';
+
+

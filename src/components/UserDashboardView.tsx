@@ -10,7 +10,6 @@ import {
   Settings,
   FileJson,
   Bot,
-  ShieldCheck,
   BookOpen,
   Globe,
   Lock,
@@ -790,7 +789,7 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
         <h2 className="text-[14px] font-semibold text-slate-500 dark:text-slate-400">
           ابزارها و تنظیمات حساب
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
             type="button"
             onClick={() => onNavigate('ai')}
@@ -817,17 +816,6 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
             <Settings className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
             تنظیمات
           </button>
-
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => onNavigate('admin')}
-              className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] hover:border-indigo-400 text-[13.5px] font-semibold text-slate-800 dark:text-slate-100 cursor-pointer transition-colors"
-            >
-              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              پنل مدیریت
-            </button>
-          )}
         </div>
       </section>
     </div>

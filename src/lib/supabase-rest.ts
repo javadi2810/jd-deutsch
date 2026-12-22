@@ -9,7 +9,8 @@
 export function getSupabaseConfig(): { url: string; key: string } | null {
   const rawUrl = (process.env['SUPABASE_URL'] || process.env['NEXT_PUBLIC_SUPABASE_URL'] || '')
     .trim()
-    .replace(/\/+$/, '');
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1$/i, '');
   const key = (
     process.env['SUPABASE_SERVICE_ROLE_KEY'] ||
     process.env['SUPABASE_SECRET_KEY'] ||

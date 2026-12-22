@@ -1,0 +1,903 @@
+
+Dec 22 03:19:02.18
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_books TO service_role;","message":"permission denied for table catalog_books"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:16:10.46
+/api/dictionary
+GET /api/dictionary error: Error: Supabase REST 403: 
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102012
+ 
+    at async Promise.all (index 1)
+ 
+    at async /var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:7276
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:3118)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:4178
+Dec 22 03:16:10.03
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_media TO service_role;","message":"permission denied for table catalog_media"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:16:09.63
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_books TO service_role;","message":"permission denied for table catalog_books"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:14:37.73
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_media TO service_role;","message":"permission denied for table catalog_media"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:14:37.70
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_books TO service_role;","message":"permission denied for table catalog_books"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:14:36.62
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_media TO service_role;","message":"permission denied for table catalog_media"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:14:36.57
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_books TO service_role;","message":"permission denied for table catalog_books"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:14:36.44
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_media TO service_role;","message":"permission denied for table catalog_media"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:14:36.41
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 403: {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.catalog_books TO service_role;","message":"permission denied for table catalog_books"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:07:29.73
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:07:29.50
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:07:29.42
+/api/user/personal-books
+GET /api/user/personal-books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:7824
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:3154)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4214
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4179
+Dec 22 03:07:29.41
+/api/auth/me
+Auth sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4166
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4131
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 03:07:29.41
+/api/auth/me
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 03:07:29.40
+/api/user/sync
+GET /api/user/sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4174
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4139
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 03:07:29.40
+/api/user/sync
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 03:06:34.26
+/api/user/personal-books
+GET /api/user/personal-books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:7824
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:3154)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4214
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4179
+Dec 22 03:06:34.18
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 03:06:33.57
+/api/auth/me
+Auth sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4166
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4131
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 03:06:33.57
+/api/auth/me
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 03:06:33.40
+/api/user/sync
+GET /api/user/sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4174
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4139
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 03:06:33.40
+/api/user/sync
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 03:06:33.35
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:06:24.15
+/api/dictionary
+GET /api/dictionary error: Error: Supabase REST 404: 
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102012
+ 
+    at async Promise.all (index 1)
+ 
+    at async /var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:7276
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:3118)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1sxye8-nk3pnm._.js:1:4178
+Dec 22 03:06:23.88
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 03:06:23.62
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 02:52:44.95
+/api/user/sync
+GET /api/user/sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4174
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:4139
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 02:52:44.95
+/api/user/sync
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:6747
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1jo6b4jd2a_0x._.js:1:3114)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 02:52:44.95
+/api/catalog/books
+GET /api/catalog/books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:7361
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_21bzyf4v_sg5k._.js:1:4155
+Dec 22 02:52:44.91
+/api/auth/me
+Auth sync error: Error: Database query failed. Please try again later.
+ 
+    at /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:2617
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    ... 3 lines matching cause stack trace ...
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4166
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:4131
+ 
+    at async handler (/var/task/___next_launcher.cjs:246:7) {
+ 
+  [cause]: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+      at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+      at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+      at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+      at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+      at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+      at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+      at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+      at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+}
+Dec 22 02:52:44.91
+/api/auth/me
+Database user upsert failed: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:102819
+ 
+    at async /var/task/.next/server/chunks/[root-of-the-server]__0f7fbb0s_g1j1._.js:1:1660
+ 
+    at async /var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:6733
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1-qm-wudm2t59._.js:1:3106)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+Dec 22 02:52:44.91
+/api/catalog/media
+GET /api/catalog/media error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:7318
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:3130)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4190
+ 
+    at async /var/task/.next/server/chunks/_04fhj2a_3qonx._.js:1:4155
+Dec 22 02:52:44.91
+/api/user/personal-books
+GET /api/user/personal-books error: Error: Supabase REST 404: {"code":"PGRST125","details":null,"hint":null,"message":"Invalid path specified in request URL"}
+ 
+    at d (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101742)
+ 
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+ 
+    at async e (/var/task/.next/server/chunks/[root-of-the-server]__0s_14qbzy9fl3._.js:8:101867)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:7824
+ 
+    at async r5.renderToResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:17069)
+ 
+    at async r5.executeRequest (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20226)
+ 
+    at async _ (/var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:3154)
+ 
+    at async r5.handleResponse (/var/task/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:130476)
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4214
+ 
+    at async /var/task/.next/server/chunks/_1uqjv2w98yf9a._.js:1:4179

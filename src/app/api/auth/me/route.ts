@@ -29,6 +29,8 @@ export async function POST(req: Request) {
           displayName: userRow.displayName,
           photoURL: userRow.photoUrl,
           role: isAdmin ? 'admin' : userRow.role,
+          isBlocked: !isAdmin && Boolean(userRow.isBlocked),
+          blockedReason: !isAdmin ? String(userRow.blockedReason || '') : '',
         },
         isAdmin,
         subscription: sub
@@ -61,6 +63,8 @@ export async function POST(req: Request) {
         displayName: userRow.displayName,
         photoURL: userRow.photoUrl,
         role: isAdmin ? 'admin' : userRow.role,
+        isBlocked: !isAdmin && Boolean(userRow.isBlocked),
+        blockedReason: !isAdmin ? String(userRow.blockedReason || '') : '',
       },
       isAdmin,
       subscription: sub

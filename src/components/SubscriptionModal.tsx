@@ -1,9 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Crown, X, CheckCircle2, Loader2, LogIn, Lock, ShoppingBag, Mail, Clock } from 'lucide-react';
-import { listMySubscriptionRequests, submitSubscriptionRequest } from '@/lib/cloudCatalog';
-import type { SubscriptionRequest } from '@/types';
+import { Crown, X, CheckCircle2, Loader2, LogIn, Lock, ShoppingBag, Mail, Clock, MessageCircle } from 'lucide-react';
+import {
+  fetchPlatformSettings,
+  listMySubscriptionRequests,
+  submitSubscriptionRequest,
+} from '@/lib/cloudCatalog';
+import type { PlatformSettings, SubscriptionRequest } from '@/types';
 
 interface SubscriptionModalProps {
   open: boolean;
@@ -46,6 +50,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [myRequests, setMyRequests] = useState<SubscriptionRequest[]>([]);
+  const [platformSettings, setPlatformSettings] = useState<PlatformSettings | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    void fetchPlatformSettings()
+      .then(setPlatformSettings)
+      .catch(() => {});
+  }, [open]);
 
   useEffect(() => {
     if (!open || !userUid) {
@@ -153,6 +165,37 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
             <p className="text-[14px] font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
               قیمت: {paidBookPrice > 0 ? `${paidBookPrice.toLocaleString('fa-IR')} تومان` : 'توافقی'}
             </p>
+          </div>
+        )}
+
+        {/* Bale Manual Payment Instructions */}
+        {(platformSettings?.baleHandle || platformSettings?.paymentInstructions) && (
+          <div className="rounded-xl border border-sky-500/25 bg-sky-500/8 p-3 space-y-1.5 text-[12px]">
+            <p className="font-bold text-sky-800 dark:text-sky-200 flex items-center gap-1.5">
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              هماهنگی و پرداخت از طریق پیام‌رسان بله
+            </p>
+            {platformSettings?.paymentInstructions && (
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+                {platformSettings.paymentInstructions}
+              </p>
+            )}
+            {platformSettings?.baleHandle && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="text-slate-500 dark:text-slate-400">شناسه بله مدیر:</span>
+                <span
+                  dir="ltr"
+                  className="font-mono-num font-bold text-sky-700 dark:text-sky-300 bg-white dark:bg-[#0d1224] px-2.5 py-1 rounded-lg border border-sky-500/25 select-all"
+                >
+                  {platformSettings.baleHandle}
+                </span>
+              </div>
+            )}
+            {platformSettings?.paymentCardInfo && (
+              <p className="text-[11.5px] text-slate-600 dark:text-slate-300 pt-1 border-t border-sky-500/15">
+                {platformSettings.paymentCardInfo}
+              </p>
+            )}
           </div>
         )}
 

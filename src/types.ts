@@ -371,6 +371,186 @@ export interface AdminUserSummary {
   displayName: string;
   photoURL?: string;
   role: string;
+  isBlocked?: boolean;
+  blockedReason?: string;
+  phone?: string;
+  adminNote?: string;
+  createdAt?: number;
+  updatedAt?: number;
+}
+
+export type BookReviewStatus = 'approved' | 'pending' | 'rejected';
+
+export interface BookAiReviewReport {
+  verdict: 'safe' | 'warning' | 'reject';
+  score: number;
+  summaryFa: string;
+  flags: string[];
+  recommendations: string[];
+  checkedAt: number;
+  model?: string;
+}
+
+export interface PlatformSettings {
+  commissionPercent: number;
+  baleHandle: string;
+  paymentCardInfo: string;
+  paymentInstructions: string;
+  termsText: string;
+  updatedAt?: number;
+}
+
+export interface BookSaleRecord {
+  id: string;
+  saleKind: 'book' | 'subscription';
+  bookId: string;
+  bookName: string;
+  authorUid: string;
+  authorName: string;
+  buyerUid: string;
+  buyerEmail: string;
+  buyerName: string;
+  grossAmount: number;
+  commissionPercent: number;
+  commissionAmount: number;
+  authorNetAmount: number;
+  saleSource: 'manual_bale' | 'admin';
+  settlementStatus: 'pending' | 'settled';
+  payoutId?: string;
+  receiptImage?: string;
+  note?: string;
+  soldAt: number;
+  createdAt: number;
+}
+
+export interface AuthorWallet {
+  uid: string;
+  displayName: string;
+  email: string;
+  pendingBalance: number;
+  totalEarned: number;
+  totalPaidOut: number;
+  cardNumber: string;
+  shabaNumber: string;
+  bankOwnerName: string;
+  updatedAt: number;
+}
+
+export interface PayoutRequest {
+  id: string;
+  authorUid: string;
+  authorName: string;
+  authorEmail: string;
+  amount: number;
+  cardNumber: string;
+  shabaNumber: string;
+  bankOwnerName: string;
+  status: 'pending' | 'paid' | 'rejected';
+  receiptImage?: string;
+  authorNote?: string;
+  adminNote?: string;
+  requestedAt: number;
+  processedAt?: number;
+  processedBy?: string;
+}
+
+export interface WalletTransaction {
+  id: string;
+  authorUid: string;
+  type: 'sale_credit' | 'payout' | 'adjustment';
+  amount: number;
+  balanceAfter: number;
+  refId?: string;
+  description: string;
+  receiptImage?: string;
+  createdBy?: string;
+  createdAt: number;
+}
+
+export type ExpenseCategory = 'server' | 'domain' | 'ai' | 'marketing' | 'payout_fee' | 'other';
+
+export interface PlatformExpense {
+  id: string;
+  category: ExpenseCategory;
+  title: string;
+  amount: number;
+  note?: string;
+  receiptImage?: string;
+  spentAt: number;
+  createdBy?: string;
+  createdAt: number;
+}
+
+export interface MonthlyFinancePoint {
+  monthKey: string;
+  label: string;
+  grossBookSales: number;
+  commissionRevenue: number;
+  subscriptionRevenue: number;
+  platformRevenue: number;
+  expenses: number;
+  netProfit: number;
+  authorNetEarned: number;
+  salesCount: number;
+}
+
+export interface AuthorRevenueSummary {
+  authorUid: string;
+  authorName: string;
+  salesCount: number;
+  grossTotal: number;
+  commissionTotal: number;
+  netEarned: number;
+  pendingSettlement: number;
+  settledTotal: number;
+  monthly: Array<{ monthKey: string; label: string; netEarned: number; salesCount: number }>;
+}
+
+export interface AdminFinanceSummary {
+  totals: {
+    grossBookSales: number;
+    commissionRevenue: number;
+    subscriptionRevenue: number;
+    platformRevenue: number;
+    totalExpenses: number;
+    netProfit: number;
+    authorPayables: number;
+    totalPaidToAuthors: number;
+    totalSalesCount: number;
+  };
+  monthly: MonthlyFinancePoint[];
+  perAuthor: AuthorRevenueSummary[];
+  expenses: PlatformExpense[];
+}
+
+export interface AdminUserDossier {
+  user: AdminUserSummary;
+  subscription: UserSubscription | null;
+  personalBooks: Array<{
+    id: string;
+    name: string;
+    level: string;
+    lessonCount: number;
+    wordCount: number;
+    updatedAt: number;
+  }>;
+  publishedBooks: Array<{
+    id: string;
+    name: string;
+    level: string;
+    accessTier: BookAccessTier;
+    priceToman: number;
+    isPublished: boolean;
+    reviewStatus: BookReviewStatus;
+    salesCount: number;
+  }>;
+  wallet: AuthorWallet | null;
+  stats: {
+    quizCount: number;
+    srsCount: number;
+    personalBookCount: number;
+    publishedBookCount: number;
+  };
 }
 
 export interface SavedBookmarkItem {
@@ -536,4 +716,5 @@ export type ActiveRoute =
   | 'json'
   | 'ai'
   | 'admin'
+  | 'wallet'
   | 'settings';

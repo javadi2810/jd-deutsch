@@ -20,15 +20,17 @@ export async function GET(req: Request) {
 
   try {
     if (isSupabaseRestConfigured()) {
-      const [books, media, userTotal, userRows] = await Promise.all([
+      const [books, media, userTotal, userRows, pendingBooks, pendingPayouts] = await Promise.all([
         sbCount('catalog_books'),
         sbCount('catalog_media'),
         sbCount('users'),
         sbSelect<Record<string, unknown>>('users', {
           select: '*',
-          limit: '200',
+          limit: '500',
           order: 'created_at.desc',
         }),
+        sbCount('catalog_books', { review_status: 'eq.pending' }).catch(() => 0),
+        sbCount('payout_requests', { status: 'eq.pending' }).catch(() => 0),
       ]);
 
       return NextResponse.json({
@@ -36,6 +38,8 @@ export async function GET(req: Request) {
           books,
           media,
           users: userTotal,
+          pendingBooks,
+          pendingPayouts,
         },
         users: userRows.map((u) => ({
           uid: String(u.uid || ''),
@@ -43,6 +47,10 @@ export async function GET(req: Request) {
           displayName: String(u.display_name || 'کاربر'),
           photoURL: u.photo_url ? String(u.photo_url) : undefined,
           role: String(u.role || 'learner'),
+          isBlocked: Boolean(u.is_blocked),
+          blockedReason: String(u.blocked_reason || ''),
+          phone: String(u.phone || ''),
+          adminNote: String(u.admin_note || ''),
           createdAt: toMillis(u.created_at),
           updatedAt: toMillis(u.updated_at),
         })),
@@ -53,7 +61,7 @@ export async function GET(req: Request) {
       db.select({ value: count() }).from(catalogBooks),
       db.select({ value: count() }).from(catalogMedia),
       db.select({ value: count() }).from(users),
-      db.select().from(users).limit(200),
+      db.select().from(users).limit(500),
     ]);
 
     return NextResponse.json({
@@ -61,6 +69,8 @@ export async function GET(req: Request) {
         books: Number(booksRow?.value || 0),
         media: Number(mediaRow?.value || 0),
         users: Number(usersRow?.value || 0),
+        pendingBooks: 0,
+        pendingPayouts: 0,
       },
       users: userRows.map((u) => ({
         uid: u.uid,
@@ -68,6 +78,10 @@ export async function GET(req: Request) {
         displayName: u.displayName,
         photoURL: u.photoUrl || undefined,
         role: u.role,
+        isBlocked: Boolean(u.isBlocked),
+        blockedReason: u.blockedReason || '',
+        phone: u.phone || '',
+        adminNote: u.adminNote || '',
         createdAt: u.createdAt.getTime(),
         updatedAt: u.updatedAt.getTime(),
       })),

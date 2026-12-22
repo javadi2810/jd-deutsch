@@ -1,7 +1,0 @@
-module.exports=["[project]/.next-internal/server/app/api/catalog/media/route/actions.mjs [app-rsc] (server actions loader, ecmascript)",((__turbopack_context__) => {
-"use strict";
-
-__turbopack_context__.s([]);
-})];
-
-//# sourceMappingURL=_next-internal_server_app_api_catalog_media_route_actions_mjs_01ivfrxilus_j._.js.map

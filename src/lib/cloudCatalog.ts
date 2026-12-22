@@ -2,18 +2,28 @@
 
 import { authFetch } from './firebase';
 import type {
+  AdminFinanceSummary,
+  AdminUserDossier,
   AdminUserSummary,
+  AuthorWallet,
   BookAccessTier,
+  BookAiReviewReport,
   BookData,
   BookReview,
+  BookReviewStatus,
+  BookSaleRecord,
   CustomFolder,
+  ExpenseCategory,
   GlobalMediaItem,
   MediaPlaylist,
+  PayoutRequest,
+  PlatformSettings,
   QuizHistoryEntry,
   SrsSource,
   SubscriptionRequest,
   UserSettings,
   UserSubscription,
+  WalletTransaction,
   WordItem,
   WordStatus,
 } from '@/types';
@@ -43,6 +53,12 @@ export interface CatalogBookMeta {
   accessTier: BookAccessTier;
   priceToman: number;
   isOfficial: boolean;
+  reviewStatus?: BookReviewStatus;
+  reviewNote?: string;
+  aiReviewReport?: BookAiReviewReport | null;
+  commissionPercent?: number;
+  salesCount?: number;
+  pendingModeration?: boolean;
 }
 
 export interface CatalogPage<T> {
@@ -154,6 +170,7 @@ export async function publishBookToCatalog(
     priceToman?: number;
     isOfficial?: boolean;
     description?: string;
+    termsAccepted?: boolean;
   } = {}
 ): Promise<CatalogBookMeta> {
   const res = await authFetch('/api/catalog/books', {
@@ -373,10 +390,18 @@ export async function fetchAdminStats(): Promise<{
   books: number;
   media: number;
   users: number;
+  pendingBooks?: number;
+  pendingPayouts?: number;
 }> {
   const res = await authFetch('/api/admin/overview');
   const data = await readJsonOrThrow<{
-    stats: { books: number; media: number; users: number };
+    stats: {
+      books: number;
+      media: number;
+      users: number;
+      pendingBooks?: number;
+      pendingPayouts?: number;
+    };
   }>(res, 'خطا در دریافت آمار');
   return data.stats;
 }
@@ -532,3 +557,267 @@ export async function saveWordToSharedDictionary(
     // non-fatal background dictionary contribution
   }
 }
+
+// ---------- PLATFORM SETTINGS (TERMS, BALE, COMMISSION) ----------
+
+export async function fetchPlatformSettings(): Promise<PlatformSettings> {
+  const res = await fetch('/api/platform/settings');
+  const data = await readJsonOrThrow<{ settings: PlatformSettings }>(
+    res,
+    'خطا در دریافت تنظیمات پلتفرم'
+  );
+  return data.settings;
+}
+
+export async function updatePlatformSettings(
+  settings: Partial<PlatformSettings>
+): Promise<PlatformSettings> {
+  const res = await authFetch('/api/platform/settings', {
+    method: 'PUT',
+    body: JSON.stringify(settings),
+  });
+  const data = await readJsonOrThrow<{ settings: PlatformSettings }>(
+    res,
+    'خطا در ذخیره تنظیمات پلتفرم'
+  );
+  return data.settings;
+}
+
+// ---------- ADMIN BOOK MODERATION & AI REVIEW ----------
+
+export async function inspectBookForAdmin(bookId: string): Promise<{
+  id: string;
+  name: string;
+  level: string;
+  category: string;
+  description: string;
+  authorUid: string;
+  authorName: string;
+  accessTier: BookAccessTier;
+  priceToman: number;
+  isOfficial: boolean;
+  isPublished: boolean;
+  reviewStatus: BookReviewStatus;
+  reviewNote: string;
+  aiReviewReport: BookAiReviewReport | null;
+  termsAcceptedAt: number | null;
+  commissionPercent: number;
+  salesCount: number;
+  lessons: Array<{
+    id: string;
+    title: string;
+    words: Array<Record<string, unknown>>;
+    stories: Array<Record<string, unknown>>;
+    dialogues: Array<Record<string, unknown>>;
+    chats: Array<Record<string, unknown>>;
+    letters: Array<Record<string, unknown>>;
+    grammar: Array<Record<string, unknown>>;
+    verbs: Array<Record<string, unknown>>;
+    exercises: Array<Record<string, unknown>>;
+  }>;
+}> {
+  const res = await authFetch(`/api/admin/books/${encodeURIComponent(bookId)}/inspect`);
+  const data = await readJsonOrThrow<{ book: ReturnType<typeof Object> }>(
+    res,
+    'خطا در دریافت محتوای کتاب'
+  );
+  return data.book as Awaited<ReturnType<typeof inspectBookForAdmin>>;
+}
+
+export async function reviewBookDecision(
+  bookId: string,
+  decision: 'approved' | 'rejected' | 'pending',
+  reviewNote: string
+): Promise<void> {
+  const res = await authFetch(`/api/admin/books/${encodeURIComponent(bookId)}/review`, {
+    method: 'POST',
+    body: JSON.stringify({ decision, reviewNote }),
+  });
+  await readJsonOrThrow(res, 'خطا در ثبت نتیجه بررسی کتاب');
+}
+
+export async function runAiBookReview(bookId: string): Promise<BookAiReviewReport> {
+  const res = await authFetch(`/api/admin/books/${encodeURIComponent(bookId)}/ai-review`, {
+    method: 'POST',
+  });
+  const data = await readJsonOrThrow<{ report: BookAiReviewReport }>(
+    res,
+    'خطا در بررسی هوشمند کتاب'
+  );
+  return data.report;
+}
+
+// ---------- ADMIN USER SUPPORT & BLOCKING ----------
+
+export async function fetchAdminUserDossier(uid: string): Promise<AdminUserDossier> {
+  const res = await authFetch(`/api/admin/users/${encodeURIComponent(uid)}`);
+  return readJsonOrThrow<AdminUserDossier>(res, 'خطا در دریافت اطلاعات کاربر');
+}
+
+export async function updateAdminUser(
+  uid: string,
+  patch: {
+    isBlocked?: boolean;
+    blockedReason?: string;
+    phone?: string;
+    adminNote?: string;
+  }
+): Promise<void> {
+  const res = await authFetch(`/api/admin/users/${encodeURIComponent(uid)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  });
+  await readJsonOrThrow(res, 'خطا در به‌روزرسانی وضعیت کاربر');
+}
+
+// ---------- ADMIN MANUAL SALES ----------
+
+export async function listAdminSales(): Promise<BookSaleRecord[]> {
+  const res = await authFetch('/api/admin/sales');
+  const data = await readJsonOrThrow<{ items: BookSaleRecord[] }>(
+    res,
+    'خطا در دریافت لیست فروش‌ها'
+  );
+  return data.items;
+}
+
+export async function recordAdminSale(payload: {
+  saleKind: 'book' | 'subscription';
+  bookId?: string;
+  bookName?: string;
+  buyerUid?: string;
+  buyerEmail?: string;
+  buyerName?: string;
+  grossAmount: number;
+  commissionPercent?: number;
+  receiptImage?: string;
+  note?: string;
+  soldAt?: string;
+}): Promise<{ id: string; commissionAmount: number; authorNetAmount: number }> {
+  const res = await authFetch('/api/admin/sales', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  return readJsonOrThrow(res, 'خطا در ثبت فروش');
+}
+
+export async function updateAdminSale(payload: {
+  id: string;
+  settlementStatus?: 'pending' | 'settled';
+  receiptImage?: string;
+  note?: string;
+}): Promise<void> {
+  const res = await authFetch('/api/admin/sales', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  await readJsonOrThrow(res, 'خطا در ویرایش فروش');
+}
+
+// ---------- CREATOR WALLET ----------
+
+export async function fetchMyWallet(): Promise<{
+  isActive: boolean;
+  paidBooksCount: number;
+  wallet: AuthorWallet;
+  sales: Array<{
+    id: string;
+    bookName: string;
+    buyerName: string;
+    grossAmount: number;
+    commissionPercent: number;
+    commissionAmount: number;
+    authorNetAmount: number;
+    settlementStatus: 'pending' | 'settled';
+    receiptImage?: string;
+    soldAt: number;
+  }>;
+  requests: PayoutRequest[];
+  transactions: WalletTransaction[];
+  monthlyTrend: Array<{ monthKey: string; label: string; netEarned: number; salesCount: number }>;
+}> {
+  const res = await authFetch('/api/wallet');
+  return readJsonOrThrow(res, 'خطا در دریافت اطلاعات کیف پول');
+}
+
+export async function saveMyBankInfo(payload: {
+  cardNumber: string;
+  shabaNumber: string;
+  bankOwnerName: string;
+}): Promise<void> {
+  const res = await authFetch('/api/wallet', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+  await readJsonOrThrow(res, 'خطا در ذخیره اطلاعات بانکی');
+}
+
+export async function requestWalletPayout(payload: {
+  amount?: number;
+  cardNumber?: string;
+  shabaNumber?: string;
+  bankOwnerName?: string;
+  authorNote?: string;
+}): Promise<void> {
+  const res = await authFetch('/api/wallet', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  await readJsonOrThrow(res, 'خطا در ثبت درخواست برداشت');
+}
+
+// ---------- ADMIN PAYOUTS & WALLETS ----------
+
+export async function fetchAdminPayouts(): Promise<{
+  wallets: AuthorWallet[];
+  requests: PayoutRequest[];
+  transactions: WalletTransaction[];
+}> {
+  const res = await authFetch('/api/admin/payouts');
+  return readJsonOrThrow(res, 'خطا در دریافت کیف پول‌ها و درخواست‌های تسویه');
+}
+
+export async function resolveAdminPayout(payload: {
+  mode?: 'request' | 'direct';
+  requestId?: string;
+  authorUid?: string;
+  decision?: 'paid' | 'rejected';
+  receiptImage?: string;
+  adminNote?: string;
+}): Promise<void> {
+  const res = await authFetch('/api/admin/payouts', {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  await readJsonOrThrow(res, 'خطا در ثبت تسویه حساب');
+}
+
+// ---------- ADMIN FINANCE & EXPENSES ----------
+
+export async function fetchAdminFinance(): Promise<AdminFinanceSummary> {
+  const res = await authFetch('/api/admin/finance');
+  return readJsonOrThrow<AdminFinanceSummary>(res, 'خطا در دریافت گزارش مالی');
+}
+
+export async function addPlatformExpense(payload: {
+  category: ExpenseCategory;
+  title: string;
+  amount: number;
+  note?: string;
+  receiptImage?: string;
+  spentAt?: string;
+}): Promise<void> {
+  const res = await authFetch('/api/admin/finance', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  await readJsonOrThrow(res, 'خطا در ثبت هزینه');
+}
+
+export async function deletePlatformExpense(id: string): Promise<void> {
+  const res = await authFetch(`/api/admin/finance?id=${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+  await readJsonOrThrow(res, 'خطا در حذف هزینه');
+}
+

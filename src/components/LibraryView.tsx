@@ -35,6 +35,7 @@ import {
 import type { ActiveRoute, BookAccessTier, BookData, CustomFolder } from '../types';
 import type { CatalogBookMeta } from '@/lib/cloudCatalog';
 import { BookReviewsSection } from './BookReviewsSection';
+import { PublishTermsSection } from './PublishTermsSection';
 import { canExportBookJson, canPublishBook, DOWNLOADED_LOCK_NOTICE } from '@/lib/bookPermissions';
 import { CoverImagePicker } from './CoverImagePicker';
 import { ColorSwatchPicker } from './ColorSwatchPicker';
@@ -74,7 +75,13 @@ interface LibraryViewProps {
   onOpenCloudBook: (meta: CatalogBookMeta) => Promise<void>;
   onPublishBook?: (
     book: BookData,
-    opts: { category: string; accessTier: BookAccessTier; priceToman: number; isOfficial: boolean }
+    opts: {
+      category: string;
+      accessTier: BookAccessTier;
+      priceToman: number;
+      isOfficial: boolean;
+      termsAccepted?: boolean;
+    }
   ) => Promise<void>;
   onRequireSubscription?: (reason: string) => void;
   onRequirePaidBook?: (meta: CatalogBookMeta) => void;
@@ -247,6 +254,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   const [pubPrice, setPubPrice] = useState('');
   const [pubOfficial, setPubOfficial] = useState(false);
   const [pubCategory, setPubCategory] = useState(BOOK_CATEGORIES[0]);
+  const [pubTermsAccepted, setPubTermsAccepted] = useState(false);
 
   useEffect(() => {
     if (initialTab) setViewTab(initialTab);
@@ -429,11 +437,16 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
     setPubTier(isAdmin ? book.accessTier || 'subscription' : 'free');
     setPubPrice(book.priceToman ? String(book.priceToman) : '');
     setPubOfficial(Boolean(isAdmin));
+    setPubTermsAccepted(false);
   };
 
   const handleConfirmPublish = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!publishModalBook || !onPublishBook) return;
+    if (!isAdmin && !pubTermsAccepted) {
+      onNotify?.('لطفاً ابتدا شرایط و ضوابط انتشار را مطالعه و تأیید کنید.');
+      return;
+    }
     setPublishingId(publishModalBook.id);
     try {
       await onPublishBook(publishModalBook, {
@@ -441,8 +454,10 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         accessTier: !isAdmin && pubTier === 'subscription' ? 'free' : pubTier,
         priceToman: pubTier === 'paid' ? Math.max(0, Math.floor(Number(pubPrice) || 0)) : 0,
         isOfficial: Boolean(isAdmin && pubOfficial),
+        termsAccepted: isAdmin ? true : pubTermsAccepted,
       });
       setPublishModalBook(null);
+      setPubTermsAccepted(false);
     } finally {
       setPublishingId(null);
     }
@@ -1084,7 +1099,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             <form
               onSubmit={handleConfirmPublish}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-4 shadow-2xl"
+              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131a30] p-4 sm:p-6 space-y-4 shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-[16px] font-extrabold text-slate-900 dark:text-white">
@@ -1164,6 +1179,14 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                     انتشار با نشان «کتاب رسمی JD Deutsch»
                   </label>
                 )}
+
+                <PublishTermsSection
+                  isAdmin={isAdmin}
+                  isPaid={pubTier === 'paid'}
+                  priceToman={Number(pubPrice) || 0}
+                  termsAccepted={pubTermsAccepted}
+                  onTermsAcceptedChange={setPubTermsAccepted}
+                />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
@@ -1176,13 +1199,13 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  disabled={publishingId === publishModalBook.id}
+                  disabled={publishingId === publishModalBook.id || (!isAdmin && !pubTermsAccepted)}
                   className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-[13px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer disabled:opacity-50"
                 >
                   {publishingId === publishModalBook.id && (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   )}
-                  ثبت و انتشار کتاب
+                  {isAdmin ? 'ثبت و انتشار کتاب' : 'ارسال برای بررسی مدیر'}
                 </button>
               </div>
             </form>
