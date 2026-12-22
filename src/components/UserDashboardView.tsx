@@ -142,6 +142,18 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
     }
   }, [subscriptionExpiresAt]);
 
+  const remainingSubLabel = useMemo(() => {
+    if (!hasActiveSubscription || !subscriptionExpiresAt) return null;
+    const msLeft = subscriptionExpiresAt - Date.now();
+    if (msLeft <= 0) return 'منقضی‌شده';
+    const dayMs = 24 * 60 * 60 * 1000;
+    if (msLeft < dayMs) {
+      const hours = Math.max(1, Math.ceil(msLeft / (60 * 60 * 1000)));
+      return `${hours} ساعت مانده`;
+    }
+    return `${Math.ceil(msLeft / dayMs)} روز مانده`;
+  }, [hasActiveSubscription, subscriptionExpiresAt]);
+
   const [duoProgress, setDuoProgress] = useState<DuolingoProgressMap>({});
   useEffect(() => {
     setDuoProgress(loadDuolingoProgress());
@@ -258,7 +270,13 @@ export const UserDashboardView: React.FC<UserDashboardViewProps> = ({
             {isAdmin
               ? 'دسترسی کامل مدیر'
               : hasActiveSubscription
-                ? `${subscriptionPlanName || 'اشتراک فعال'}${expiresLabel ? ` تا ${expiresLabel}` : ''}`
+                ? `${subscriptionPlanName || 'اشتراک فعال'}${
+                    remainingSubLabel
+                      ? ` · ${remainingSubLabel}`
+                      : expiresLabel
+                        ? ` تا ${expiresLabel}`
+                        : ''
+                  }`
                 : 'اشتراک ویژه'}
           </button>
         </div>

@@ -49,13 +49,14 @@ export async function GET(
           uid: `eq.${targetUid}`,
         }),
         sbSelect<Record<string, unknown>>('personal_books', {
-          select: 'id,name,level,lesson_count,word_count,updated_at',
+          select: 'id,name,level,cover_image,cover_color,lesson_count,word_count,updated_at',
           uid: `eq.${targetUid}`,
           order: 'updated_at.desc',
           limit: '100',
         }).catch(() => []),
         sbSelect<Record<string, unknown>>('catalog_books', {
-          select: 'id,name,level,access_tier,price_toman,is_published,review_status,sales_count',
+          select:
+            'id,name,level,cover_image,cover_color,access_tier,price_toman,is_published,review_status,sales_count',
           author_uid: `eq.${targetUid}`,
           order: 'updated_at.desc',
           limit: '100',
@@ -92,6 +93,9 @@ export async function GET(
               status:
                 sub.status === 'active' || sub.status === 'revoked' ? sub.status : 'expired',
               planName: String(sub.plan_name || 'اشتراک ویژه'),
+              startedAt: Number(sub.started_at || 0) || undefined,
+              durationDays: Number(sub.duration_days || 0) || undefined,
+              priceToman: Math.max(0, Number(sub.price_toman || 0)),
               expiresAt: Number(sub.expires_at || 0),
               note: sub.note ? String(sub.note) : undefined,
               updatedBy: String(sub.updated_by || ''),
@@ -102,6 +106,8 @@ export async function GET(
           id: String(b.id || ''),
           name: String(b.name || 'کتاب شخصی'),
           level: String(b.level || 'Other'),
+          coverImage: b.cover_image ? String(b.cover_image) : undefined,
+          coverColor: b.cover_color ? String(b.cover_color) : '#3b5bdb',
           lessonCount: Number(b.lesson_count || 0),
           wordCount: Number(b.word_count || 0),
           updatedAt: toMillis(b.updated_at),
@@ -110,6 +116,8 @@ export async function GET(
           id: String(b.id || ''),
           name: String(b.name || ''),
           level: String(b.level || 'Other'),
+          coverImage: b.cover_image ? String(b.cover_image) : undefined,
+          coverColor: b.cover_color ? String(b.cover_color) : '#3b5bdb',
           accessTier:
             b.access_tier === 'subscription' || b.access_tier === 'paid'
               ? b.access_tier
@@ -187,6 +195,9 @@ export async function GET(
             status: sub.status === 'active' || sub.status === 'revoked' ? sub.status : 'expired',
             planName: sub.planName,
             expiresAt: Number(sub.expiresAt || 0),
+            startedAt: Number(sub.startedAt || 0) || undefined,
+            durationDays: Number(sub.durationDays || 0) || undefined,
+            priceToman: Math.max(0, Number(sub.priceToman || 0)),
             note: sub.note || undefined,
             updatedBy: sub.updatedBy,
             updatedAt: sub.updatedAt.getTime(),
@@ -196,6 +207,8 @@ export async function GET(
         id: b.id,
         name: b.name,
         level: b.level,
+        coverImage: b.coverImage || undefined,
+        coverColor: b.coverColor || '#3b5bdb',
         lessonCount: b.lessonCount,
         wordCount: b.wordCount,
         updatedAt: b.updatedAt.getTime(),
@@ -204,6 +217,8 @@ export async function GET(
         id: b.id,
         name: b.name,
         level: b.level,
+        coverImage: b.coverImage || undefined,
+        coverColor: b.coverColor || '#3b5bdb',
         accessTier:
           b.accessTier === 'subscription' || b.accessTier === 'paid'
             ? b.accessTier

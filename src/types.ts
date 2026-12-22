@@ -346,6 +346,9 @@ export interface UserSubscription {
   displayName?: string;
   status: 'active' | 'expired' | 'revoked';
   planName: string;
+  startedAt?: number;
+  durationDays?: number;
+  priceToman?: number;
   expiresAt: number;
   note?: string;
   updatedBy: string;
@@ -393,6 +396,9 @@ export interface BookAiReviewReport {
 
 export interface PlatformSettings {
   commissionPercent: number;
+  subscriptionPrice30d?: number;
+  subscriptionPrice90d?: number;
+  subscriptionPrice365d?: number;
   baleHandle: string;
   paymentCardInfo: string;
   paymentInstructions: string;
@@ -510,6 +516,7 @@ export interface AdminFinanceSummary {
   totals: {
     grossBookSales: number;
     commissionRevenue: number;
+    directBookRevenue?: number;
     subscriptionRevenue: number;
     platformRevenue: number;
     totalExpenses: number;
@@ -530,6 +537,8 @@ export interface AdminUserDossier {
     id: string;
     name: string;
     level: string;
+    coverImage?: string;
+    coverColor?: string;
     lessonCount: number;
     wordCount: number;
     updatedAt: number;
@@ -538,6 +547,8 @@ export interface AdminUserDossier {
     id: string;
     name: string;
     level: string;
+    coverImage?: string;
+    coverColor?: string;
     accessTier: BookAccessTier;
     priceToman: number;
     isPublished: boolean;

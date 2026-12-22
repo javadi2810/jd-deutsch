@@ -269,15 +269,22 @@ export async function setUserSubscription(params: {
   displayName?: string;
   status: 'active' | 'expired' | 'revoked';
   planName: string;
+  durationDays?: number;
   expiresAt: number;
+  paidAmount?: number | null;
+  recordRevenue?: boolean;
   note?: string;
   adminUid: string;
-}): Promise<void> {
+}): Promise<{ durationDays?: number; recordedRevenue?: number; standardPrice?: number }> {
   const res = await authFetch('/api/subscriptions', {
     method: 'POST',
     body: JSON.stringify(params),
   });
-  await readJsonOrThrow(res, 'خطا در ذخیره اشتراک');
+  return readJsonOrThrow<{
+    durationDays?: number;
+    recordedRevenue?: number;
+    standardPrice?: number;
+  }>(res, 'خطا در ذخیره اشتراک');
 }
 
 export async function submitSubscriptionRequest(params: {
@@ -311,19 +318,26 @@ export async function resolveSubscriptionRequest(params: {
   req: SubscriptionRequest;
   decision: 'approved' | 'rejected';
   durationDays?: number;
+  paidAmount?: number | null;
+  recordRevenue?: boolean;
   adminUid: string;
   adminNote?: string;
-}): Promise<void> {
+}): Promise<{ durationDays?: number; recordedRevenue?: number }> {
   const res = await authFetch('/api/subscriptions/requests', {
     method: 'PATCH',
     body: JSON.stringify({
       id: params.req.id,
       decision: params.decision,
       durationDays: params.durationDays,
+      paidAmount: params.paidAmount,
+      recordRevenue: params.recordRevenue,
       adminNote: params.adminNote,
     }),
   });
-  await readJsonOrThrow(res, 'خطا در بررسی درخواست اشتراک');
+  return readJsonOrThrow<{ durationDays?: number; recordedRevenue?: number }>(
+    res,
+    'خطا در بررسی درخواست اشتراک'
+  );
 }
 
 export async function listMySubscriptionRequests(_uid: string): Promise<SubscriptionRequest[]> {

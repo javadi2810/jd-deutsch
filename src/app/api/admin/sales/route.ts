@@ -179,8 +179,10 @@ export async function POST(req: Request) {
           : clampInt(bookRow.commission_percent ?? settings.commissionPercent, 0, 90);
     }
 
+    // If the book belongs to the admin themselves, platform keeps the whole amount and marks settled
+    const isAdminBook = saleKind === 'book' && authorUid === decoded.uid;
     const split =
-      saleKind === 'subscription'
+      saleKind === 'subscription' || isAdminBook
         ? {
             grossAmount,
             commissionPercent: 100,
@@ -189,8 +191,6 @@ export async function POST(req: Request) {
           }
         : computeCommissionSplit(grossAmount, pct);
 
-    // If the book belongs to the admin themselves, platform keeps the whole amount and marks settled
-    const isAdminBook = saleKind === 'book' && authorUid === decoded.uid;
     const settlementStatus = saleKind === 'subscription' || isAdminBook ? 'settled' : 'pending';
 
     const buyerUid = body.buyerUid ? sanitizeId(body.buyerUid, 'buyer') : '';

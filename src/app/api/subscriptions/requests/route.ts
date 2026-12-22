@@ -1,8 +1,14 @@
 import { NextResponse } from 'next/server';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
-import { subscriptionRequests, subscriptions } from '@/db/schema.ts';
+import { bookSales, subscriptionRequests, subscriptions } from '@/db/schema.ts';
 import { clampStr, isTokenAdmin, sanitizeId, verifyBearerRequest } from '@/lib/auth-server.ts';
+import { generateSafeId, getPlatformSettingsServer } from '@/lib/platform-server.ts';
+import {
+  DAY_MS,
+  buildSubscriptionPlanName,
+  estimateSubscriptionPrice,
+} from '@/lib/subscriptionMath.ts';
 import {
   isSupabaseRestConfigured,
   sbInsert,
@@ -165,6 +171,8 @@ export async function PATCH(req: Request) {
       id?: string;
       decision?: 'approved' | 'rejected';
       durationDays?: number;
+      paidAmount?: number | null;
+      recordRevenue?: boolean;
       adminNote?: string;
     };
 
@@ -172,6 +180,27 @@ export async function PATCH(req: Request) {
     const decision = body.decision === 'approved' ? 'approved' : 'rejected';
     const note = clampStr(body.adminNote || '', 400);
     const now = new Date();
+    const nowMs = now.getTime();
+    const days = Math.max(1, Math.min(3650, Math.round(Number(body.durationDays) || 30)));
+    const expiresAt = nowMs + days * DAY_MS;
+    const planLabel = buildSubscriptionPlanName(days);
+
+    let recordedRevenue = 0;
+    let standardPrice = 0;
+    if (decision === 'approved' && body.recordRevenue !== false) {
+      const settings = await getPlatformSettingsServer();
+      standardPrice = estimateSubscriptionPrice(days, settings);
+      const hasCustomPaid =
+        body.paidAmount !== undefined &&
+        body.paidAmount !== null &&
+        String(body.paidAmount).trim() !== '' &&
+        Number.isFinite(Number(body.paidAmount));
+      recordedRevenue = hasCustomPaid
+        ? Math.max(0, Math.round(Number(body.paidAmount)))
+        : standardPrice;
+    }
+    const isDiscounted = standardPrice > 0 && recordedRevenue < standardPrice;
+    const saleId = generateSafeId('sale');
 
     if (isSupabaseRestConfigured()) {
       const existing = await sbSelectOne<Record<string, unknown>>('subscription_requests', {
@@ -187,25 +216,83 @@ export async function PATCH(req: Request) {
         { status: decision, admin_note: note, updated_at: now.toISOString() }
       );
       if (decision === 'approved') {
-        const days = Math.max(1, Math.floor(Number(body.durationDays) || 30));
-        const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
-        await sbInsert(
-          'subscriptions',
-          {
-            uid: String(existing.uid),
-            email: String(existing.email || ''),
-            display_name: String(existing.display_name || ''),
-            status: 'active',
-            plan_name: String(existing.plan_name || 'اشتراک ویژه'),
-            expires_at: expiresAt,
-            note: note || `تأیید درخواست ${String(existing.id)}`,
-            updated_by: decoded.uid,
-            updated_at: now.toISOString(),
-          },
-          { upsert: true, onConflict: 'uid' }
-        );
+        const basePayload = {
+          uid: String(existing.uid),
+          email: String(existing.email || ''),
+          display_name: String(existing.display_name || ''),
+          status: 'active',
+          plan_name: planLabel,
+          expires_at: expiresAt,
+          note: note || `تأیید درخواست ${String(existing.id)}`,
+          updated_by: decoded.uid,
+          updated_at: now.toISOString(),
+        };
+        try {
+          await sbInsert(
+            'subscriptions',
+            {
+              ...basePayload,
+              started_at: nowMs,
+              duration_days: days,
+              price_toman: recordedRevenue,
+            },
+            { upsert: true, onConflict: 'uid' }
+          );
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : '';
+          if (
+            msg.includes('started_at') ||
+            msg.includes('duration_days') ||
+            msg.includes('price_toman') ||
+            msg.includes('PGRST204')
+          ) {
+            await sbInsert('subscriptions', basePayload, { upsert: true, onConflict: 'uid' });
+          } else {
+            throw err;
+          }
+        }
+
+        if (recordedRevenue > 0) {
+          await sbInsert('book_sales', {
+            id: saleId,
+            sale_kind: 'subscription',
+            book_id: '',
+            book_name: `${planLabel}${isDiscounted ? ' (تخفیف‌دار)' : ''}`.slice(0, 160),
+            author_uid: '',
+            author_name: 'پلتفرم JD Deutsch',
+            buyer_uid: String(existing.uid),
+            buyer_email: String(existing.email || ''),
+            buyer_name: String(existing.display_name || existing.email || 'کاربر'),
+            gross_amount: recordedRevenue,
+            commission_percent: 100,
+            commission_amount: recordedRevenue,
+            author_net_amount: 0,
+            sale_source: 'admin',
+            settlement_status: 'settled',
+            payout_id: '',
+            receipt_image: '',
+            note: clampStr(
+              [
+                note || `تأیید درخواست ${String(existing.id)}`,
+                isDiscounted
+                  ? `(با تخفیف — تعرفه پایه: ${standardPrice.toLocaleString('fa-IR')} تومان)`
+                  : '',
+              ]
+                .filter(Boolean)
+                .join(' '),
+              800
+            ),
+            sold_at: now.toISOString(),
+            created_by: decoded.uid,
+            created_at: now.toISOString(),
+          });
+        }
       }
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({
+        ok: true,
+        durationDays: decision === 'approved' ? days : 0,
+        recordedRevenue,
+      });
     }
 
     const [existing] = await db
@@ -225,8 +312,6 @@ export async function PATCH(req: Request) {
         .where(eq(subscriptionRequests.id, safeReqId));
 
       if (decision === 'approved') {
-        const days = Math.max(1, Math.floor(Number(body.durationDays) || 30));
-        const expiresAt = Date.now() + days * 24 * 60 * 60 * 1000;
         await tx
           .insert(subscriptions)
           .values({
@@ -234,7 +319,10 @@ export async function PATCH(req: Request) {
             email: existing.email,
             displayName: existing.displayName,
             status: 'active',
-            planName: existing.planName,
+            planName: planLabel,
+            startedAt: nowMs,
+            durationDays: days,
+            priceToman: recordedRevenue,
             expiresAt,
             note: note || `تأیید درخواست ${existing.id}`,
             updatedBy: decoded.uid,
@@ -246,17 +334,60 @@ export async function PATCH(req: Request) {
               email: existing.email,
               displayName: existing.displayName,
               status: 'active',
-              planName: existing.planName,
+              planName: planLabel,
+              startedAt: nowMs,
+              durationDays: days,
+              priceToman: recordedRevenue,
               expiresAt,
               note: note || `تأیید درخواست ${existing.id}`,
               updatedBy: decoded.uid,
               updatedAt: now,
             },
           });
+
+        if (recordedRevenue > 0) {
+          await tx.insert(bookSales).values({
+            id: saleId,
+            saleKind: 'subscription',
+            bookId: '',
+            bookName: `${planLabel}${isDiscounted ? ' (تخفیف‌دار)' : ''}`.slice(0, 160),
+            authorUid: '',
+            authorName: 'پلتفرم JD Deutsch',
+            buyerUid: existing.uid,
+            buyerEmail: existing.email,
+            buyerName: existing.displayName || existing.email || 'کاربر',
+            grossAmount: recordedRevenue,
+            commissionPercent: 100,
+            commissionAmount: recordedRevenue,
+            authorNetAmount: 0,
+            saleSource: 'admin',
+            settlementStatus: 'settled',
+            payoutId: '',
+            receiptImage: '',
+            note: clampStr(
+              [
+                note || `تأیید درخواست ${existing.id}`,
+                isDiscounted
+                  ? `(با تخفیف — تعرفه پایه: ${standardPrice.toLocaleString('fa-IR')} تومان)`
+                  : '',
+              ]
+                .filter(Boolean)
+                .join(' '),
+              800
+            ),
+            soldAt: now,
+            createdBy: decoded.uid,
+            createdAt: now,
+          });
+        }
       }
     });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      durationDays: decision === 'approved' ? days : 0,
+      recordedRevenue,
+    });
   } catch (error) {
     console.error('PATCH /api/subscriptions/requests error:', error);
     return NextResponse.json({ error: 'Database update failed.' }, { status: 500 });

@@ -51,6 +51,7 @@ export const AdminFinanceTab: React.FC<AdminFinanceTabProps> = ({
   const totals = finance?.totals || {
     grossBookSales: 0,
     commissionRevenue: 0,
+    directBookRevenue: 0,
     subscriptionRevenue: 0,
     platformRevenue: 0,
     totalExpenses: 0,
@@ -108,7 +109,10 @@ export const AdminFinanceTab: React.FC<AdminFinanceTabProps> = ({
             {formatToman(totals.platformRevenue)}
           </p>
           <p className="text-[10.5px] sm:text-[11px] text-slate-500 tabular-nums break-words">
-            کارمزد: {formatToman(totals.commissionRevenue)} · اشتراک: {formatToman(totals.subscriptionRevenue)}
+            اشتراک: {formatToman(totals.subscriptionRevenue)} · کارمزد: {formatToman(totals.commissionRevenue)}
+            {(totals.directBookRevenue || 0) > 0
+              ? ` · کتاب‌های رسمی: ${formatToman(totals.directBookRevenue || 0)}`
+              : ''}
           </p>
         </div>
 

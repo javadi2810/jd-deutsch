@@ -59,6 +59,7 @@ interface AdminViewProps {
   localBooks: BookData[];
   onNotify: (msg: string) => void;
   onCatalogChanged: () => void;
+  onOpenBookForModeration: (meta: CatalogBookMeta) => Promise<void>;
 }
 
 type AdminTab = 'finance' | 'books' | 'users' | 'sales' | 'payouts' | 'media' | 'settings';
@@ -70,6 +71,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
   localBooks,
   onNotify,
   onCatalogChanged,
+  onOpenBookForModeration,
 }) => {
   const [tab, setTab] = useState<AdminTab>('finance');
   const [stats, setStats] = useState<{
@@ -351,6 +353,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
           onRefresh={refreshAll}
           onCatalogChanged={onCatalogChanged}
           onNotify={onNotify}
+          onOpenBookForModeration={onOpenBookForModeration}
         />
       )}
 
@@ -360,8 +363,12 @@ export const AdminView: React.FC<AdminViewProps> = ({
           allUsers={allUsers}
           subscriptions={subscriptions}
           requests={requests}
+          cloudBooks={cloudBooks}
+          settings={settings}
           onRefresh={refreshAll}
+          onCatalogChanged={onCatalogChanged}
           onNotify={onNotify}
+          onOpenBookForModeration={onOpenBookForModeration}
         />
       )}
 

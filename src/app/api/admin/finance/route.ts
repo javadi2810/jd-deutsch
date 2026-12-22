@@ -45,6 +45,7 @@ export async function GET(req: Request) {
       commissionAmount: number;
       authorNetAmount: number;
       settlementStatus: 'pending' | 'settled';
+      payoutId: string;
       soldAt: number;
     }> = [];
     let expenses: Array<{
@@ -65,7 +66,7 @@ export async function GET(req: Request) {
       const [sRows, eRows, wRows] = await Promise.all([
         sbSelect<Record<string, unknown>>('book_sales', {
           select:
-            'sale_kind,author_uid,author_name,gross_amount,commission_amount,author_net_amount,settlement_status,sold_at',
+            'sale_kind,author_uid,author_name,gross_amount,commission_amount,author_net_amount,settlement_status,payout_id,sold_at',
           order: 'sold_at.desc',
           limit: '1000',
         }).catch(() => []),
@@ -88,6 +89,7 @@ export async function GET(req: Request) {
         commissionAmount: Math.max(0, Number(s.commission_amount || 0)),
         authorNetAmount: Math.max(0, Number(s.author_net_amount || 0)),
         settlementStatus: (s.settlement_status === 'settled' ? 'settled' : 'pending') as 'pending' | 'settled',
+        payoutId: String(s.payout_id || ''),
         soldAt: toMillis(s.sold_at),
       }));
 
@@ -124,6 +126,7 @@ export async function GET(req: Request) {
         commissionAmount: Number(s.commissionAmount || 0),
         authorNetAmount: Number(s.authorNetAmount || 0),
         settlementStatus: s.settlementStatus === 'settled' ? 'settled' : 'pending',
+        payoutId: s.payoutId || '',
         soldAt: s.soldAt.getTime(),
       }));
 
@@ -166,6 +169,7 @@ export async function GET(req: Request) {
 
     let grossBookSales = 0;
     let commissionRevenue = 0;
+    let directBookRevenue = 0;
     let subscriptionRevenue = 0;
     let totalExpenses = 0;
     let totalSalesCount = 0;
@@ -185,17 +189,25 @@ export async function GET(req: Request) {
           mp.salesCount += 1;
         }
       } else {
+        // Admin-owned/official book sale: site keeps 100% of gross
+        const isSiteOwnedBook =
+          s.authorUid === decoded.uid || (s.settlementStatus === 'settled' && !s.payoutId && s.authorNetAmount === 0);
         grossBookSales += s.grossAmount;
-        commissionRevenue += s.commissionAmount;
+        if (isSiteOwnedBook) {
+          directBookRevenue += s.grossAmount;
+        } else {
+          commissionRevenue += s.commissionAmount;
+        }
+        const siteShareForSale = isSiteOwnedBook ? s.grossAmount : s.commissionAmount;
         if (mp) {
           mp.grossBookSales += s.grossAmount;
-          mp.commissionRevenue += s.commissionAmount;
-          mp.platformRevenue += s.commissionAmount;
-          mp.authorNetEarned += s.authorNetAmount;
+          mp.commissionRevenue += isSiteOwnedBook ? 0 : s.commissionAmount;
+          mp.platformRevenue += siteShareForSale;
+          mp.authorNetEarned += isSiteOwnedBook ? 0 : s.authorNetAmount;
           mp.salesCount += 1;
         }
 
-        if (s.authorUid) {
+        if (s.authorUid && !isSiteOwnedBook) {
           let a = authorMap.get(s.authorUid);
           if (!a) {
             a = {
@@ -244,7 +256,7 @@ export async function GET(req: Request) {
       return mp;
     });
 
-    const platformRevenue = commissionRevenue + subscriptionRevenue;
+    const platformRevenue = commissionRevenue + directBookRevenue + subscriptionRevenue;
     const netProfit = platformRevenue - totalExpenses;
     const perAuthor = Array.from(authorMap.values()).sort((a, b) => b.netEarned - a.netEarned);
 
@@ -252,6 +264,7 @@ export async function GET(req: Request) {
       totals: {
         grossBookSales,
         commissionRevenue,
+        directBookRevenue,
         subscriptionRevenue,
         platformRevenue,
         totalExpenses,

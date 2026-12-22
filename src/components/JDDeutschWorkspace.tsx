@@ -35,12 +35,17 @@ import {
   Bot,
   Wallet,
   Ban,
+  Trash2,
+  Loader2,
+  AlertTriangle,
+  ChevronUp,
 } from 'lucide-react';
 import type {
   ActiveRoute,
   AppState,
   AudioCollection,
   BookAccessTier,
+  BookAiReviewReport,
   BookData,
   ChatItem,
   DialogueItem,
@@ -73,6 +78,7 @@ import {
 import { cleanToken, findWordAnywhere } from '@/lib/analyzer';
 import { setPreferredGermanVoice, uid } from '@/lib/audio';
 import {
+  deleteCatalogBook,
   deleteUserFolderCloud,
   deleteUserPlaylistCloud,
   deletePersonalBookCloud,
@@ -83,6 +89,8 @@ import {
   loadPersonalBooksCloud,
   loadUserCloudBundle,
   publishBookToCatalog,
+  reviewBookDecision,
+  runAiBookReview,
   saveDuolingoBookOrderCloud,
   saveDuolingoProgressBatchCloud,
   saveDuolingoStageCloud,
@@ -96,6 +104,7 @@ import {
   type CatalogBookMeta,
 } from '@/lib/cloudCatalog';
 import { useFirebaseAuth } from './FirebaseProvider';
+import { BookCoverThumb } from './BookCoverThumb';
 import { HomeView } from './HomeView';
 import { UserDashboardView } from './UserDashboardView';
 import { LibraryShelfView } from './LibraryShelfView';
@@ -247,6 +256,19 @@ export function JDDeutschWorkspace() {
   const [cloudMedia, setCloudMedia] = useState<GlobalMediaItem[]>([]);
   const [cloudSynced, setCloudSynced] = useState(false);
   const [walletActive, setWalletActive] = useState(false);
+
+  // Admin full-book moderation preview state (never pollutes admin's personal library)
+  const [moderationTarget, setModerationTarget] = useState<{
+    meta: CatalogBookMeta;
+    book: BookData;
+    aiReport: BookAiReviewReport | null;
+    reviewNote: string;
+  } | null>(null);
+  const [moderationLessonId, setModerationLessonId] = useState<string | null>(null);
+  const [moderationBusy, setModerationBusy] = useState(false);
+  const [moderationAiBusy, setModerationAiBusy] = useState(false);
+  const [moderationAiOpen, setModerationAiOpen] = useState(false);
+  const [moderationDeleteConfirm, setModerationDeleteConfirm] = useState(false);
 
   const [route, setRoute] = useState<ActiveRoute>('home');
   const [navHistory, setNavHistory] = useState<ActiveRoute[]>([]);
@@ -663,22 +685,33 @@ export function JDDeutschWorkspace() {
     return copy;
   }, [isAdmin]);
 
+  const inModerationMode = Boolean(
+    isAdmin && moderationTarget && BOOK_CONTEXT_ROUTES.has(route)
+  );
+
   const activeBook = useMemo<BookData | null>(() => {
+    if (isAdmin && moderationTarget && BOOK_CONTEXT_ROUTES.has(route)) {
+      return moderationTarget.book;
+    }
     return (
       state.books.find((b) => b.id === state.activeBookId) ||
       state.books[0] ||
       null
     );
-  }, [state.books, state.activeBookId]);
+  }, [isAdmin, moderationTarget, route, state.books, state.activeBookId]);
 
   const activeLesson = useMemo<LessonData | null>(() => {
     if (!activeBook) return null;
+    const targetLessonId =
+      isAdmin && moderationTarget && BOOK_CONTEXT_ROUTES.has(route)
+        ? moderationLessonId
+        : state.activeLessonId;
     return (
-      activeBook.lessons.find((l) => l.id === state.activeLessonId) ||
+      activeBook.lessons.find((l) => l.id === targetLessonId) ||
       activeBook.lessons[0] ||
       null
     );
-  }, [activeBook, state.activeLessonId]);
+  }, [activeBook, isAdmin, moderationTarget, moderationLessonId, route, state.activeLessonId]);
 
   const mergedGlobalMedia = useMemo<GlobalMediaItem[]>(() => {
     const ids = new Set(state.globalMedia.map((m) => m.id));
@@ -740,6 +773,12 @@ export function JDDeutschWorkspace() {
     if (options?.readingTab !== undefined) setReadingTabHint(options.readingTab);
     if (options?.flashMode !== undefined) setFlashModeHint(options.flashMode);
     if (options?.practiceTab !== undefined) setPracticeTabHint(options.practiceTab);
+    if (moderationTarget && !BOOK_CONTEXT_ROUTES.has(next)) {
+      setModerationTarget(null);
+      setModerationLessonId(null);
+      setModerationAiOpen(false);
+      setModerationDeleteConfirm(false);
+    }
     if (next !== route) {
       setNavHistory((prev) => [...prev.slice(-15), route]);
       setRoute(next);
@@ -750,15 +789,110 @@ export function JDDeutschWorkspace() {
   const handleGoBack = () => {
     if (navHistory.length > 0) {
       const prevRoute = navHistory[navHistory.length - 1];
+      if (moderationTarget && !BOOK_CONTEXT_ROUTES.has(prevRoute)) {
+        setModerationTarget(null);
+        setModerationLessonId(null);
+        setModerationAiOpen(false);
+        setModerationDeleteConfirm(false);
+      }
       setNavHistory((prev) => prev.slice(0, -1));
       setRoute(prevRoute);
     } else {
+      setModerationTarget(null);
+      setModerationLessonId(null);
       setRoute('overview');
     }
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenBookForModeration = async (meta: CatalogBookMeta) => {
+    const full = await fetchCatalogBookWithLessons(meta);
+    setModerationTarget({
+      meta,
+      book: full,
+      aiReport: meta.aiReviewReport || null,
+      reviewNote: meta.reviewNote || '',
+    });
+    setModerationLessonId(full.lessons[0]?.id || null);
+    setModerationAiOpen(Boolean(meta.aiReviewReport));
+    setModerationDeleteConfirm(false);
+    setNavHistory((prev) => [...prev.slice(-15), route]);
+    setRoute('book');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleExitModeration = () => {
+    setModerationTarget(null);
+    setModerationLessonId(null);
+    setModerationAiOpen(false);
+    setModerationDeleteConfirm(false);
+    setRoute('admin');
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleModerationAiReview = async () => {
+    if (!moderationTarget) return;
+    setModerationAiBusy(true);
+    try {
+      const report = await runAiBookReview(moderationTarget.meta.id);
+      setModerationTarget((prev) => (prev ? { ...prev, aiReport: report } : null));
+      setModerationAiOpen(true);
+      showToast('بررسی هوشمند کتاب انجام و ذخیره شد.');
+      void refreshCloudCatalog();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'بررسی هوشمند ناموفق بود.');
+    } finally {
+      setModerationAiBusy(false);
+    }
+  };
+
+  const handleModerationDecision = async (decision: 'approved' | 'rejected') => {
+    if (!moderationTarget) return;
+    setModerationBusy(true);
+    try {
+      const note =
+        moderationTarget.reviewNote.trim() ||
+        (decision === 'approved' ? 'تأیید شده توسط مدیر' : 'نیاز به اصلاح دارد');
+      await reviewBookDecision(moderationTarget.meta.id, decision, note);
+      showToast(
+        decision === 'approved'
+          ? `کتاب «${moderationTarget.meta.name}» تأیید و در کتابخانه عمومی منتشر شد.`
+          : `کتاب «${moderationTarget.meta.name}» رد شد.`
+      );
+      void refreshCloudCatalog();
+      handleExitModeration();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'ثبت تصمیم ناموفق بود.');
+    } finally {
+      setModerationBusy(false);
+    }
+  };
+
+  const handleModerationDeletePublic = async () => {
+    if (!moderationTarget) return;
+    setModerationBusy(true);
+    try {
+      const name = moderationTarget.meta.name;
+      await deleteCatalogBook(moderationTarget.meta.id);
+      showToast(`کتاب «${name}» فقط از کتابخانه عمومی حذف شد.`);
+      void refreshCloudCatalog();
+      handleExitModeration();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'حذف کتاب ناموفق بود.');
+    } finally {
+      setModerationBusy(false);
+    }
+  };
+
+  const handleDeletePublicBookFromShelf = async (meta: CatalogBookMeta) => {
+    await deleteCatalogBook(meta.id);
+    showToast(`کتاب «${meta.name}» فقط از کتابخانه عمومی حذف شد.`);
+    void refreshCloudCatalog();
+  };
+
   const handleOpenCloudBook = async (meta: CatalogBookMeta) => {
+    setModerationTarget(null);
+    setModerationLessonId(null);
     const tier = meta.accessTier || 'free';
     const isOwner = Boolean(user?.uid && meta.authorUid && user.uid === meta.authorUid);
     if (!isAdmin && !isOwner) {
@@ -1770,6 +1904,8 @@ export function JDDeutschWorkspace() {
     lessonId?: string,
     subRoute: ActiveRoute = 'book'
   ) => {
+    setModerationTarget(null);
+    setModerationLessonId(null);
     const target = stateRef.current.books.find((b) => b.id === bookId);
     setState((prev) => ({
       ...prev,
@@ -2328,6 +2464,164 @@ export function JDDeutschWorkspace() {
             </div>
           </div>
         )}
+        {inModerationMode && moderationTarget && (
+          <section className="mb-5 rounded-2xl border border-indigo-500/35 bg-indigo-500/8 dark:bg-[#131b35] p-3.5 sm:p-4 space-y-3 shadow-xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <BookCoverThumb
+                  name={moderationTarget.meta.name}
+                  level={moderationTarget.meta.level}
+                  coverImage={moderationTarget.meta.coverImage}
+                  coverColor={moderationTarget.meta.coverColor || '#3b5bdb'}
+                  compact
+                  className="w-12 h-14 rounded-xl shadow-xs"
+                />
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10.5px] font-bold">
+                      حالت بررسی مدیر
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[10.5px] font-bold">
+                      <bdi dir="ltr">{moderationTarget.meta.level}</bdi>
+                    </span>
+                    {moderationTarget.meta.reviewStatus === 'pending' && (
+                      <span className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10.5px] font-bold">
+                        در انتظار تأیید
+                      </span>
+                    )}
+                    {moderationTarget.meta.reviewStatus === 'rejected' && (
+                      <span className="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-700 dark:text-rose-300 text-[10.5px] font-bold">
+                        رد شده
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-de text-[15px] font-extrabold text-slate-900 dark:text-white truncate">
+                    <bdi dir="auto">{moderationTarget.meta.name}</bdi>
+                  </p>
+                  <p className="text-[11.5px] text-slate-600 dark:text-slate-300 truncate">
+                    نویسنده: <bdi dir="auto">{moderationTarget.meta.authorName || 'کاربر'}</bdi> · {moderationTarget.book.lessons.length} درس
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleExitModeration}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-[12px] font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0d1224] text-slate-700 dark:text-slate-200 hover:bg-slate-50 cursor-pointer"
+                >
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>بازگشت به پنل مدیریت</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={moderationAiBusy}
+                  onClick={() => void handleModerationAiReview()}
+                  className="inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-[12px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer disabled:opacity-50"
+                >
+                  {moderationAiBusy ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span>بررسی هوشمند</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={moderationBusy}
+                  onClick={() => void handleModerationDecision('approved')}
+                  className="inline-flex items-center gap-1 h-9 px-3 rounded-xl text-[12px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer disabled:opacity-50"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  <span>تأیید و انتشار</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={moderationBusy}
+                  onClick={() => void handleModerationDecision('rejected')}
+                  className="inline-flex items-center gap-1 h-9 px-3 rounded-xl text-[12px] font-bold border border-rose-500/40 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer disabled:opacity-50"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>رد</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={moderationBusy}
+                  onClick={() => setModerationDeleteConfirm(true)}
+                  className="inline-flex items-center gap-1 h-9 px-2.5 rounded-xl text-[12px] font-bold border border-rose-500/35 bg-rose-500/10 text-rose-600 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer disabled:opacity-50"
+                  title="حذف فقط از کتابخانه عمومی"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">حذف از عمومی</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-2 border-t border-indigo-500/20">
+              <input
+                type="text"
+                value={moderationTarget.reviewNote}
+                onChange={(e) =>
+                  setModerationTarget((prev) =>
+                    prev ? { ...prev, reviewNote: e.target.value } : null
+                  )
+                }
+                placeholder="یادداشت بررسی (مثلاً دلیل رد یا پیام به نویسنده)..."
+                className="flex-1 h-9 px-3 rounded-xl text-[12px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0d1224] text-slate-900 dark:text-white"
+              />
+              {moderationTarget.aiReport && (
+                <button
+                  type="button"
+                  onClick={() => setModerationAiOpen((v) => !v)}
+                  className="h-9 px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-[11.5px] font-bold border border-indigo-500/30 bg-white dark:bg-[#0d1224] text-indigo-700 dark:text-indigo-300 cursor-pointer shrink-0"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>
+                    امتیاز هوشمند: {moderationTarget.aiReport.score}/۱۰۰
+                  </span>
+                  {moderationAiOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              )}
+            </div>
+
+            {moderationTarget.aiReport && moderationAiOpen && (
+              <div className="rounded-xl bg-white dark:bg-[#0d1224] border border-slate-200 dark:border-slate-800 p-3 text-[12px] space-y-2">
+                <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
+                  {moderationTarget.aiReport.summaryFa}
+                </p>
+                {moderationTarget.aiReport.flags.length > 0 && (
+                  <div className="space-y-0.5">
+                    <p className="font-bold text-rose-600 dark:text-rose-400">موارد هشدار:</p>
+                    <ul className="list-disc pr-5 text-slate-600 dark:text-slate-300 space-y-0.5">
+                      {moderationTarget.aiReport.flags.map((f, i) => (
+                        <li key={i}>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {moderationTarget.aiReport.recommendations.length > 0 && (
+                  <div className="space-y-0.5">
+                    <p className="font-bold text-indigo-600 dark:text-indigo-400">پیشنهادها:</p>
+                    <ul className="list-disc pr-5 text-slate-600 dark:text-slate-300 space-y-0.5">
+                      {moderationTarget.aiReport.recommendations.map((r, i) => (
+                        <li key={i}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
         {booting && state.books.length === 0 ? (
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11172a] p-12 text-center text-[14.5px] text-slate-500">
             در حال بارگذاری داده‌های آموزشی...
@@ -2411,6 +2705,7 @@ export function JDDeutschWorkspace() {
                 onRequireSubscription={(reason) =>
                   setSubModal({ mode: 'subscription', reason })
                 }
+                onDeletePublicBook={isAdmin ? handleDeletePublicBookFromShelf : undefined}
               />
             )}
 
@@ -2432,10 +2727,16 @@ export function JDDeutschWorkspace() {
                 isAdmin={isAdmin}
                 userUid={user?.uid || null}
                 userDisplayName={user?.displayName || user?.email?.split('@')[0] || 'کاربر'}
-                canDeleteBook={state.books.length > 1}
-                onBack={() => handleNavigate('library')}
+                canDeleteBook={inModerationMode ? false : state.books.length > 1}
+                onBack={() =>
+                  inModerationMode ? handleExitModeration() : handleNavigate('library')
+                }
                 onEnterLesson={(lessonId, subRoute) => {
-                  setState((prev) => ({ ...prev, activeLessonId: lessonId }));
+                  if (inModerationMode) {
+                    setModerationLessonId(lessonId);
+                  } else {
+                    setState((prev) => ({ ...prev, activeLessonId: lessonId }));
+                  }
                   handleNavigate(subRoute);
                 }}
                 onUpdateBook={handleUpdateBook}
@@ -2665,6 +2966,7 @@ export function JDDeutschWorkspace() {
                     void refreshCloudCatalog();
                     void refreshSubscription();
                   }}
+                  onOpenBookForModeration={handleOpenBookForModeration}
                 />
               )}
 
@@ -2927,6 +3229,67 @@ export function JDDeutschWorkspace() {
         onOpenWord={(w, l) => setInspectedWord({ wordId: w.id, lessonId: l.id })}
       />
 
+      {/* Admin Moderation Delete Public Catalog Confirmation Modal */}
+      {moderationDeleteConfirm && moderationTarget && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs"
+          onClick={() => !moderationBusy && setModerationDeleteConfirm(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131a30] p-5 space-y-4 shadow-2xl"
+          >
+            <div className="flex items-start gap-3">
+              <BookCoverThumb
+                name={moderationTarget.meta.name}
+                level={moderationTarget.meta.level}
+                coverImage={moderationTarget.meta.coverImage}
+                coverColor={moderationTarget.meta.coverColor || '#3b5bdb'}
+                compact
+                className="w-14 h-16 rounded-xl"
+              />
+              <div className="min-w-0 flex-1 space-y-1">
+                <h3 className="text-[15.5px] font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0" />
+                  <span>حذف از کتابخانه عمومی</span>
+                </h3>
+                <p className="font-de text-[13.5px] font-bold text-slate-800 dark:text-slate-100 truncate">
+                  <bdi dir="auto">{moderationTarget.meta.name}</bdi>
+                </p>
+                <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                  این کتاب <strong>فقط از کتابخانه عمومی</strong> حذف می‌شود. نسخه شخصی و خصوصی نویسنده در کتابخانه خودش کاملاً سالم باقی می‌ماند.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button
+                type="button"
+                disabled={moderationBusy}
+                onClick={() => setModerationDeleteConfirm(false)}
+                className="px-4 py-2 rounded-xl text-[12.5px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                انصراف
+              </button>
+              <button
+                type="button"
+                disabled={moderationBusy}
+                onClick={() => void handleModerationDeletePublic()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-[12.5px] font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer disabled:opacity-50"
+              >
+                {moderationBusy ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Trash2 className="w-3.5 h-3.5" />
+                )}
+                <span>بله، از عمومی حذف شود</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Book & Lesson Library Modal */}
       <BookLibraryModal
         open={libraryOpen}
@@ -2935,6 +3298,8 @@ export function JDDeutschWorkspace() {
         activeLessonId={activeLesson?.id || null}
         onClose={() => setLibraryOpen(false)}
         onSelect={(bId, lId) => {
+          setModerationTarget(null);
+          setModerationLessonId(null);
           setState((prev) => ({ ...prev, activeBookId: bId, activeLessonId: lId }));
           setRoute('overview');
         }}

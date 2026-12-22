@@ -2,6 +2,11 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/db/index.ts';
 import { platformSettings, users } from '@/db/schema.ts';
 import { isSupabaseRestConfigured, sbSelectOne, toMillis } from '@/lib/supabase-rest.ts';
+import {
+  DEFAULT_SUB_PRICE_30D,
+  DEFAULT_SUB_PRICE_90D,
+  DEFAULT_SUB_PRICE_365D,
+} from '@/lib/subscriptionMath.ts';
 import type { PlatformSettings } from '@/types';
 
 export const DEFAULT_COMMISSION_PERCENT = 20;
@@ -55,26 +60,41 @@ export function computeCommissionSplit(
 }
 
 export async function getPlatformSettingsServer(): Promise<PlatformSettings> {
+  const defaults: PlatformSettings = {
+    commissionPercent: DEFAULT_COMMISSION_PERCENT,
+    subscriptionPrice30d: DEFAULT_SUB_PRICE_30D,
+    subscriptionPrice90d: DEFAULT_SUB_PRICE_90D,
+    subscriptionPrice365d: DEFAULT_SUB_PRICE_365D,
+    baleHandle: '',
+    paymentCardInfo: '',
+    paymentInstructions: DEFAULT_PAYMENT_INSTRUCTIONS,
+    termsText: DEFAULT_TERMS_TEXT,
+  };
+
   try {
     if (isSupabaseRestConfigured()) {
       const row = await sbSelectOne<Record<string, unknown>>('platform_settings', {
         select: '*',
         id: 'eq.default',
       });
-      if (!row) {
-        return {
-          commissionPercent: DEFAULT_COMMISSION_PERCENT,
-          baleHandle: '',
-          paymentCardInfo: '',
-          paymentInstructions: DEFAULT_PAYMENT_INSTRUCTIONS,
-          termsText: DEFAULT_TERMS_TEXT,
-        };
-      }
+      if (!row) return defaults;
       return {
         commissionPercent: Math.max(
           0,
           Math.min(90, Math.round(Number(row.commission_percent ?? DEFAULT_COMMISSION_PERCENT)))
         ),
+        subscriptionPrice30d:
+          row.subscription_price_30d !== undefined && row.subscription_price_30d !== null
+            ? Math.max(0, Math.round(Number(row.subscription_price_30d)))
+            : DEFAULT_SUB_PRICE_30D,
+        subscriptionPrice90d:
+          row.subscription_price_90d !== undefined && row.subscription_price_90d !== null
+            ? Math.max(0, Math.round(Number(row.subscription_price_90d)))
+            : DEFAULT_SUB_PRICE_90D,
+        subscriptionPrice365d:
+          row.subscription_price_365d !== undefined && row.subscription_price_365d !== null
+            ? Math.max(0, Math.round(Number(row.subscription_price_365d)))
+            : DEFAULT_SUB_PRICE_365D,
         baleHandle: String(row.bale_handle || ''),
         paymentCardInfo: String(row.payment_card_info || ''),
         paymentInstructions: String(row.payment_instructions || DEFAULT_PAYMENT_INSTRUCTIONS),
@@ -89,18 +109,13 @@ export async function getPlatformSettingsServer(): Promise<PlatformSettings> {
       .where(eq(platformSettings.id, 'default'))
       .limit(1);
 
-    if (!row) {
-      return {
-        commissionPercent: DEFAULT_COMMISSION_PERCENT,
-        baleHandle: '',
-        paymentCardInfo: '',
-        paymentInstructions: DEFAULT_PAYMENT_INSTRUCTIONS,
-        termsText: DEFAULT_TERMS_TEXT,
-      };
-    }
+    if (!row) return defaults;
 
     return {
       commissionPercent: Math.max(0, Math.min(90, Math.round(Number(row.commissionPercent)))),
+      subscriptionPrice30d: Math.max(0, Math.round(Number(row.subscriptionPrice30d ?? DEFAULT_SUB_PRICE_30D))),
+      subscriptionPrice90d: Math.max(0, Math.round(Number(row.subscriptionPrice90d ?? DEFAULT_SUB_PRICE_90D))),
+      subscriptionPrice365d: Math.max(0, Math.round(Number(row.subscriptionPrice365d ?? DEFAULT_SUB_PRICE_365D))),
       baleHandle: row.baleHandle || '',
       paymentCardInfo: row.paymentCardInfo || '',
       paymentInstructions: row.paymentInstructions || DEFAULT_PAYMENT_INSTRUCTIONS,
@@ -109,13 +124,7 @@ export async function getPlatformSettingsServer(): Promise<PlatformSettings> {
     };
   } catch (error) {
     console.warn('getPlatformSettingsServer fallback:', error);
-    return {
-      commissionPercent: DEFAULT_COMMISSION_PERCENT,
-      baleHandle: '',
-      paymentCardInfo: '',
-      paymentInstructions: DEFAULT_PAYMENT_INSTRUCTIONS,
-      termsText: DEFAULT_TERMS_TEXT,
-    };
+    return defaults;
   }
 }
 

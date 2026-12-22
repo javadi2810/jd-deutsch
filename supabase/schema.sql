@@ -572,6 +572,15 @@ GRANT ALL PRIVILEGES ON public.payout_requests TO service_role;
 GRANT ALL PRIVILEGES ON public.wallet_transactions TO service_role;
 GRANT ALL PRIVILEGES ON public.platform_expenses TO service_role;
 
+-- Section 11: Subscription Duration Tracking & Standard Plan Pricing
+ALTER TABLE public.subscriptions
+  ADD COLUMN IF NOT EXISTS started_at bigint NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS duration_days integer NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS price_toman bigint NOT NULL DEFAULT 0;
+
+ALTER TABLE public.platform_settings
+  ADD COLUMN IF NOT EXISTS subscription_price_30d bigint NOT NULL DEFAULT 99000,
+  ADD COLUMN IF NOT EXISTS subscription_price_90d bigint NOT NULL DEFAULT 249000,
+  ADD COLUMN IF NOT EXISTS subscription_price_365d bigint NOT NULL DEFAULT 790000;
+
 NOTIFY pgrst, 'reload schema';
-
-

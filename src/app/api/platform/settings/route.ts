@@ -7,6 +7,11 @@ import {
   DEFAULT_TERMS_TEXT,
   getPlatformSettingsServer,
 } from '@/lib/platform-server.ts';
+import {
+  DEFAULT_SUB_PRICE_30D,
+  DEFAULT_SUB_PRICE_90D,
+  DEFAULT_SUB_PRICE_365D,
+} from '@/lib/subscriptionMath.ts';
 import { isSupabaseRestConfigured, sbInsert } from '@/lib/supabase-rest.ts';
 
 export const runtime = 'nodejs';
@@ -20,6 +25,9 @@ export async function GET() {
     return NextResponse.json({
       settings: {
         commissionPercent: 20,
+        subscriptionPrice30d: DEFAULT_SUB_PRICE_30D,
+        subscriptionPrice90d: DEFAULT_SUB_PRICE_90D,
+        subscriptionPrice365d: DEFAULT_SUB_PRICE_365D,
         baleHandle: '',
         paymentCardInfo: '',
         paymentInstructions: DEFAULT_PAYMENT_INSTRUCTIONS,
@@ -38,6 +46,9 @@ export async function PUT(req: Request) {
   try {
     const body = (await req.json()) as {
       commissionPercent?: number;
+      subscriptionPrice30d?: number;
+      subscriptionPrice90d?: number;
+      subscriptionPrice365d?: number;
       baleHandle?: string;
       paymentCardInfo?: string;
       paymentInstructions?: string;
@@ -45,6 +56,9 @@ export async function PUT(req: Request) {
     };
 
     const commissionPercent = clampInt(body.commissionPercent ?? 20, 0, 90);
+    const subscriptionPrice30d = clampInt(body.subscriptionPrice30d ?? DEFAULT_SUB_PRICE_30D, 0, 100_000_000);
+    const subscriptionPrice90d = clampInt(body.subscriptionPrice90d ?? DEFAULT_SUB_PRICE_90D, 0, 200_000_000);
+    const subscriptionPrice365d = clampInt(body.subscriptionPrice365d ?? DEFAULT_SUB_PRICE_365D, 0, 500_000_000);
     const baleHandle = clampStr(String(body.baleHandle || '').trim(), 160);
     const paymentCardInfo = clampStr(String(body.paymentCardInfo || '').trim(), 400);
     const paymentInstructions = clampStr(
@@ -55,26 +69,44 @@ export async function PUT(req: Request) {
     const now = new Date();
 
     if (isSupabaseRestConfigured()) {
-      await sbInsert(
-        'platform_settings',
-        {
-          id: 'default',
-          commission_percent: commissionPercent,
-          bale_handle: baleHandle,
-          payment_card_info: paymentCardInfo,
-          payment_instructions: paymentInstructions,
-          terms_text: termsText,
-          updated_by: decoded.uid,
-          updated_at: now.toISOString(),
-        },
-        { upsert: true, onConflict: 'id' }
-      );
+      const basePayload = {
+        id: 'default',
+        commission_percent: commissionPercent,
+        bale_handle: baleHandle,
+        payment_card_info: paymentCardInfo,
+        payment_instructions: paymentInstructions,
+        terms_text: termsText,
+        updated_by: decoded.uid,
+        updated_at: now.toISOString(),
+      };
+      try {
+        await sbInsert(
+          'platform_settings',
+          {
+            ...basePayload,
+            subscription_price_30d: subscriptionPrice30d,
+            subscription_price_90d: subscriptionPrice90d,
+            subscription_price_365d: subscriptionPrice365d,
+          },
+          { upsert: true, onConflict: 'id' }
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg.includes('subscription_price_') || msg.includes('PGRST204')) {
+          await sbInsert('platform_settings', basePayload, { upsert: true, onConflict: 'id' });
+        } else {
+          throw err;
+        }
+      }
     } else {
       await db
         .insert(platformSettings)
         .values({
           id: 'default',
           commissionPercent,
+          subscriptionPrice30d,
+          subscriptionPrice90d,
+          subscriptionPrice365d,
           baleHandle,
           paymentCardInfo,
           paymentInstructions,
@@ -86,6 +118,9 @@ export async function PUT(req: Request) {
           target: platformSettings.id,
           set: {
             commissionPercent,
+            subscriptionPrice30d,
+            subscriptionPrice90d,
+            subscriptionPrice365d,
             baleHandle,
             paymentCardInfo,
             paymentInstructions,
@@ -99,6 +134,9 @@ export async function PUT(req: Request) {
     return NextResponse.json({
       settings: {
         commissionPercent,
+        subscriptionPrice30d,
+        subscriptionPrice90d,
+        subscriptionPrice365d,
         baleHandle,
         paymentCardInfo,
         paymentInstructions,
